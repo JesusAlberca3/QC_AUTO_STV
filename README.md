@@ -30,6 +30,7 @@ npm run empaquetar                                         # zip para el equipo
 | [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Componentes, drivers, flujo, estructura de evidencias, base de conocimiento, API del panel |
 | [docs/AGENTES.md](docs/AGENTES.md) | LangGraph: analista de evidencia (párrafo para el ticket) y siguientes agentes |
 | [docs/ANDROID_TV.md](docs/ANDROID_TV.md) | Detalle de Android TV: emulador, selectores, hallazgos |
+| [docs/TRAZA_RED.md](docs/TRAZA_RED.md) | Traza de red `.har`/`.chls`, video, VPN primero y reinstalación en cada corrida |
 | [docs/PROPUESTA_REGIONES_SO.md](docs/PROPUESTA_REGIONES_SO.md) | Varias regiones en paralelo y nuevos sistemas operativos (Tizen, webOS, Roku) |
 | [knowledge/regiones.json](knowledge/regiones.json) | Contexto por región (MX, PE, NI): menús, servidores, comportamientos; `npm run kb:regiones` suma lo observado |
 | [features/tickets/README.md](features/tickets/README.md) | Cómo escribir tickets como Gherkin y estado de los tickets NI |

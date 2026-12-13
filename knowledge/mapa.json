@@ -2488,22 +2488,22 @@
   },
   "android/landing": {
     "hash": "android/landing",
-    "visitas": 14,
+    "visitas": 16,
     "focos": {
-      "register_bt \"REGÍSTRATE\"": 7,
-      "signIn_bt \"INICIA SESIÓN\"": 7
+      "register_bt \"REGÍSTRATE\"": 8,
+      "signIn_bt \"INICIA SESIÓN\"": 8
     },
     "transiciones": {
       "ArrowDown desde register_bt \"REGÍSTRATE\"": {
         "foco signIn_bt \"INICIA SESIÓN\"": {
-          "veces": 7,
-          "ms_promedio": 2585
+          "veces": 8,
+          "ms_promedio": 2577
         }
       },
       "Enter desde signIn_bt \"INICIA SESIÓN\"": {
         "pantalla android/loginForm": {
-          "veces": 7,
-          "ms_promedio": 4701
+          "veces": 8,
+          "ms_promedio": 4685
         }
       }
     },
@@ -2512,34 +2512,39 @@
   },
   "android/loginForm": {
     "hash": "android/loginForm",
-    "visitas": 29,
+    "visitas": 36,
     "focos": {
-      "emailIdText \"Ingresa tu correo electrónico\"": 7,
-      "login_btn \"SIGUIENTE\"": 13,
-      "passwordtext \"••••••••\"": 6,
-      "emailIdText \"qc_hntv_mx@outlook.com\"": 3
+      "emailIdText \"Ingresa tu correo electrónico\"": 8,
+      "login_btn \"SIGUIENTE\"": 16,
+      "passwordtext \"••••••••\"": 8,
+      "emailIdText \"qc_hntv_mx@outlook.com\"": 3,
+      "emailIdText \"qc_hntv_ar@outlook.com\"": 1
     },
     "transiciones": {
       "Enter desde emailIdText \"Ingresa tu correo electrónico\"": {
         "pantalla android/email": {
-          "veces": 7,
-          "ms_promedio": 6271
+          "veces": 8,
+          "ms_promedio": 6299
         }
       },
       "Enter desde login_btn \"SIGUIENTE\"": {
         "foco passwordtext \"••••••••\"": {
-          "veces": 4,
-          "ms_promedio": 3356
+          "veces": 5,
+          "ms_promedio": 3337
         },
         "pantalla android/profiles": {
-          "veces": 6,
-          "ms_promedio": 8719
+          "veces": 7,
+          "ms_promedio": 8658
         }
       },
       "ArrowUp desde passwordtext \"••••••••\"": {
         "foco emailIdText \"qc_hntv_mx@outlook.com\"": {
           "veces": 3,
           "ms_promedio": 2564
+        },
+        "foco emailIdText \"qc_hntv_ar@outlook.com\"": {
+          "veces": 1,
+          "ms_promedio": 2543
         }
       },
       "Enter desde emailIdText \"qc_hntv_mx@outlook.com\"": {
@@ -2550,14 +2555,20 @@
       },
       "ArrowUp desde login_btn \"SIGUIENTE\"": {
         "foco passwordtext \"••••••••\"": {
-          "veces": 3,
-          "ms_promedio": 2519
+          "veces": 4,
+          "ms_promedio": 2522
         }
       },
       "Enter desde passwordtext \"••••••••\"": {
         "pantalla android/password": {
-          "veces": 3,
-          "ms_promedio": 6998
+          "veces": 4,
+          "ms_promedio": 6875
+        }
+      },
+      "Enter desde emailIdText \"qc_hntv_ar@outlook.com\"": {
+        "pantalla android/email": {
+          "veces": 1,
+          "ms_promedio": 7712
         }
       }
     },
@@ -2566,19 +2577,19 @@
   },
   "android/email": {
     "hash": "android/email",
-    "visitas": 10,
+    "visitas": 12,
     "focos": {
-      "next \"SIGUIENTE\"": 10
+      "next \"SIGUIENTE\"": 12
     },
     "transiciones": {
       "Enter desde next \"SIGUIENTE\"": {
         "pantalla android/password": {
-          "veces": 7,
-          "ms_promedio": 5585
+          "veces": 8,
+          "ms_promedio": 5602
         },
         "pantalla android/loginForm": {
-          "veces": 3,
-          "ms_promedio": 4548
+          "veces": 4,
+          "ms_promedio": 4545
         }
       }
     },
@@ -2587,15 +2598,15 @@
   },
   "android/password": {
     "hash": "android/password",
-    "visitas": 10,
+    "visitas": 12,
     "focos": {
-      "register \"SIGUIENTE\"": 10
+      "register \"SIGUIENTE\"": 12
     },
     "transiciones": {
       "Enter desde register \"SIGUIENTE\"": {
         "pantalla android/loginForm": {
-          "veces": 10,
-          "ms_promedio": 4619
+          "veces": 12,
+          "ms_promedio": 4602
         }
       }
     },

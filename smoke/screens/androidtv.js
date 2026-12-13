@@ -1,6 +1,6 @@
 const { norm } = require('../knowledge');
 const { AndroidKnowledge, shortId } = require('../knowledge-android');
-const { rememberedLogin, rememberLogin } = require('../account');
+const { rememberedLogin, rememberLogin, isAdminProfile } = require('../account');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -270,7 +270,7 @@ class AndroidTvScreens {
     if (screen !== 'profiles') return;
     const names = nodes.filter((node) => idIs(node, 'profile_name')).map((node) => node.text);
     let label;
-    if (name == null) {
+    if (name == null || isAdminProfile(name)) {
       label = names.find((item) => !/agregar|añadir|nuevo perfil/i.test(item));
       if (!label) throw new Error(`La cuenta no tiene perfiles para elegir (${names.join(', ') || 'ninguno'})`);
     } else {

@@ -250,7 +250,27 @@
         }
       ],
       "region": "PE"
+    },
+    "2036_acceso-a-claro-video-en-android-tv@2026-12-13T02:36:19.580Z": {
+      "fecha": "2026-12-13T02:36:19.580Z",
+      "plataforma": "androidtv",
+      "version": "3.11.0",
+      "regionElegida": "AR",
+      "regionDetectada": "MX",
+      "coincide": false,
+      "vpn": null,
+      "escenarios": 3,
+      "ok": 1,
+      "fallos": 0,
+      "noConcluyentes": 2,
+      "pendientes": 0,
+      "menus": {},
+      "jankPercent": 72.48,
+      "crashes": 0,
+      "anr": 0,
+      "servidores": [],
+      "region": "AR"
     }
   },
-  "actualizado": "2026-12-13T02:07:47.766Z"
+  "actualizado": "2026-12-13T02:38:28.030Z"
 }

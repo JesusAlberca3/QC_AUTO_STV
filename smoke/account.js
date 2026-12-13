@@ -52,4 +52,10 @@ function requirePayment() {
   throw error;
 }
 
-module.exports = { loginEmail, applyAccount, hasPaymentMethod, requirePayment, rememberedLogin, rememberLogin };
+// "Administrador" en los Gherkin es el primer perfil (o el único) de la lista de perfiles, aunque la cuenta lo
+// haya renombrado: el primero en aparecer es el administrador.
+function isAdminProfile(name) {
+  return /^(administrador|administradora|admin|administrator)$/i.test(String(name || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+}
+
+module.exports = { isAdminProfile, loginEmail, applyAccount, hasPaymentMethod, requirePayment, rememberedLogin, rememberLogin };

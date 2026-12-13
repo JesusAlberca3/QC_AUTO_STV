@@ -108,7 +108,7 @@ function startJob(body) {
   if (body.cuenta) tv.cuenta.save(body.cuenta);
   const account = tv.cuenta.publicView();
   const extra = {};
-  for (const key of ['PRUEBAS', 'NODOS', 'EVIDENCE', 'RENTA', 'MAX_ADDONS', 'TRACE', 'VIDEO']) {
+  for (const key of ['PRUEBAS', 'NODOS', 'EVIDENCE', 'RENTA', 'MAX_ADDONS', 'TRACE', 'VIDEO', 'NET_CAPTURE']) {
     if (body.env && body.env[key] !== undefined && body.env[key] !== '') extra[key] = String(body.env[key]);
   }
   if (account.configurada && !account.pago) extra.RENTA = '0';

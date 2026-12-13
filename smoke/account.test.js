@@ -51,3 +51,9 @@ test('sin método de pago el paso de renta se omite', () => {
     if (prev !== undefined) process.env.TV_PAGO = prev;
   }
 });
+
+test('"Administrador" es el primer perfil, con o sin acento y en cualquier caso', () => {
+  const { isAdminProfile } = require('./account');
+  for (const name of ['Administrador', 'administrador', ' ADMINISTRADOR ', 'Admin', 'Administradora']) assert.equal(isAdminProfile(name), true, name);
+  for (const name of ['Kids', 'Juan', '', null, undefined]) assert.equal(isAdminProfile(name), false, String(name));
+});

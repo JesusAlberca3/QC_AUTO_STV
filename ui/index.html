@@ -114,6 +114,7 @@
         <select id="plataforma"><option value="vidaa">Hisense VIDAA</option><option value="androidtv">Android TV</option></select></div>
       <div><label>Dirección</label><input id="destino" placeholder="http://192.168.x.x:9226"></div>
       <div><label>Región (VPN)</label><select id="region"></select></div>
+      <div id="apk-wrap"><label>APK de la app (se borra y reinstala en cada prueba)</label><input id="apk" placeholder="/Users/…/Downloads/3.11.0_ADR_TV.apk"></div>
       <button id="conectar">Conectar</button>
       <button id="escanear" class="ghost">Buscar TVs en la red</button>
     </div>
@@ -123,7 +124,7 @@
       <button id="vpn-desconectar" type="button" class="ghost">Desconectar</button>
       <span class="hint" id="vpninfo"></span>
     </div>
-    <div class="hint" id="tvinfo">La TV debe estar en la misma red (hotspot) que este equipo. Al elegir una VPN se ajusta la región; el robot confirma el país con el tráfico de la app. El emulador toma el DNS de la Mac al arrancar: conecta la VPN antes de abrirlo.</div>
+    <div class="hint" id="tvinfo">La TV debe estar en la misma red (hotspot) que este equipo. Al elegir una VPN se ajusta la región; el robot confirma el país con el tráfico de la app. Al ejecutar, el robot conecta la VPN primero y la vigila toda la prueba; el emulador debe abrirse después de la VPN (toma el DNS de la Mac al arrancar).</div>
     <div id="scan" class="scan"></div>
     <h2 style="margin-top:16px">Cuenta de prueba</h2>
     <div class="cuenta">
@@ -174,8 +175,9 @@
           <div class="check"><input type="checkbox" id="renta" checked> Incluir renta (solo si la cuenta tiene método de pago)</div>
         </div>
         <div class="check"><input type="checkbox" id="todo" checked> Captura de cada paso</div>
-        <div class="check" id="opt-video"><input type="checkbox" id="video"> Grabar video de la pantalla (Android TV)</div>
-        <div class="check"><input type="checkbox" id="traza" checked> Traza (Perfetto + logcat en Android, DevTools + HAR en VIDAA)</div>
+        <div class="check" id="opt-video"><input type="checkbox" id="video" checked> Grabar video de la pantalla (Android TV; se parte en archivos de 3 min)</div>
+        <div class="check" id="opt-red"><input type="checkbox" id="red" checked> Traza de red en .har y .chls (Android TV)</div>
+        <div class="check"><input type="checkbox" id="traza" checked> Traza de rendimiento (Perfetto + logcat en Android, DevTools + HAR en VIDAA)</div>
         <div class="check"><input type="checkbox" id="analista" checked> Al terminar, el agente redacta el "Análisis de traza" de cada escenario</div>
         <div class="row" style="margin-top:14px">
           <button id="run">Ejecutar</button>
@@ -320,6 +322,8 @@ function applyPlatform(value) {
   [...$('tipo').options].forEach((o) => { o.hidden = Boolean(o.dataset.solo) && o.dataset.solo !== value; });
   if ($('tipo').selectedOptions[0]?.hidden) $('tipo').value = 'gherkin';
   $('opt-video').hidden = value !== 'androidtv';
+  $('opt-red').hidden = value !== 'androidtv';
+  $('apk-wrap').hidden = value !== 'androidtv';
   renderFeatures();
   syncOptions();
 }
@@ -327,7 +331,7 @@ function applyPlatform(value) {
 async function refreshStatus() {
   try {
     const s = await api('/api/estado');
-    const editing = [$('destino'), $('plataforma'), $('region')].includes(document.activeElement);
+    const editing = [$('destino'), $('plataforma'), $('region'), $('apk')].includes(document.activeElement);
     if (!editing) {
       if (s.target.plataforma !== platform) applyPlatform(s.target.plataforma);
       $('destino').value = s.target.destino || '';
@@ -405,7 +409,7 @@ $('guardar-cuenta').onclick = async () => {
 $('conectar').onclick = async () => {
   $('tvinfo').textContent = 'Conectando…';
   try {
-    const r = await api('/api/tv', { method: 'POST', body: JSON.stringify({ plataforma: $('plataforma').value, destino: $('destino').value, region: $('region').value }) });
+    const r = await api('/api/tv', { method: 'POST', body: JSON.stringify({ plataforma: $('plataforma').value, destino: $('destino').value, region: $('region').value, apk: $('apk').value, vpn: $('vpn').value }) });
     $('destino').value = r.target.destino || '';
     $('tvinfo').innerHTML = r.tv.ok
       ? `<span class="ok">Conectada</span>: ${esc(r.tv.browser || '')}${r.tv.app ? ` · ${esc(r.tv.app)}` : ''}${r.tv.warning ? ` · <span class="warn">${esc(r.tv.warning)}</span>` : ''}`
@@ -432,7 +436,7 @@ async function loadVpns() {
   }
   const keep = vpnList.some((v) => v.nombre === $('vpn').value) ? $('vpn').value : '';
   const selected = vpnConnected()?.nombre || keep || r.sugerida || '';
-  $('vpn').innerHTML = '<option value="">Sin VPN</option>' + vpnList.map((v) => `<option value="${esc(v.nombre)}">${esc(v.nombre)}${v.conectada ? ' · conectada' : ''}</option>`).join('');
+  $('vpn').innerHTML = '<option value="">Automática (la de la región)</option>' + vpnList.map((v) => `<option value="${esc(v.nombre)}">${esc(v.nombre)}${v.conectada ? ' · conectada' : ''}</option>`).join('');
   $('vpn').value = selected;
   renderVpn();
 }
@@ -459,7 +463,7 @@ $('region').addEventListener('change', () => {
   loadVpns();
 });
 async function saveRegion() {
-  await api('/api/tv', { method: 'POST', body: JSON.stringify({ plataforma: $('plataforma').value, destino: $('destino').value, region: $('region').value }) }).catch(() => {});
+  await api('/api/tv', { method: 'POST', body: JSON.stringify({ plataforma: $('plataforma').value, destino: $('destino').value, region: $('region').value, apk: $('apk').value, vpn: $('vpn').value }) }).catch(() => {});
 }
 async function vpnAction(accion) {
   const nombre = accion === 'conectar' ? $('vpn').value : vpnConnected()?.nombre;
@@ -618,7 +622,8 @@ $('run').onclick = async () => {
     if (!$('renta').checked) body.env.RENTA = '0';
   }
   if ($('todo').checked) body.env.EVIDENCE = 'todo';
-  if (platform === 'androidtv' && $('video').checked) body.env.VIDEO = '1';
+  if (platform === 'androidtv' && !$('video').checked) body.env.VIDEO = '0';
+  if (platform === 'androidtv' && !$('red').checked) body.env.NET_CAPTURE = '0';
   if (!$('traza').checked) body.env.TRACE = '0';
   if ($('analista').checked) body.analista = true;
   if (tipo === 'gherkin') {
@@ -902,7 +907,7 @@ $('zoom').onclick = () => $('zoom').close();
   const t = await api('/api/tv').catch(() => null);
   applyCuenta(await api('/api/cuenta').catch(() => null), true);
   applyPlatform(t ? t.target.plataforma : 'vidaa');
-  if (t) { $('destino').value = t.target.destino || ''; $('region').value = t.target.region || ''; }
+  if (t) { $('destino').value = t.target.destino || ''; $('region').value = t.target.region || ''; $('apk').value = t.target.apk || ''; }
   loadVpns();
   $('gherkin').value = EXAMPLES[platform];
   connectLog();

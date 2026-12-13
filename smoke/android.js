@@ -127,28 +127,7 @@ async function shot(driver) {
   console.log(path.relative(config.root, file));
 }
 
-// Desinstala (borra datos y caché) e instala el APK de cero. La sesión que el robot recordaba se olvida.
-async function reinstall(driver, apk) {
-  if (!apk) throw new Error('Indica el APK: npm run android:reinstalar -- ruta/al/app.apk');
-  const file = path.resolve(apk);
-  await fs.access(file);
-  await driver.connect();
-  const pkg = await driver.findPackage();
-  if (pkg) {
-    console.log(`desinstalando ${pkg} (datos y caché)...`);
-    await driver.run(['uninstall', pkg], { timeoutMs: 60000 });
-  }
-  console.log(`instalando ${path.basename(file)}...`);
-  await driver.run(['install', file], { timeoutMs: 300000 });
-  driver.package = '';
-  const installed = await driver.findPackage();
-  const info = await driver.appInfo();
-  const sessions = path.join(config.root, '.robot-sesion.json');
-  const memory = JSON.parse(await fs.readFile(sessions, 'utf8').catch(() => '{}'));
-  for (const key of Object.keys(memory)) if (key.startsWith(`${driver.serial}|`)) delete memory[key];
-  await fs.writeFile(sessions, `${JSON.stringify(memory, null, 2)}\n`);
-  console.log(`listo: ${installed} versión ${info.versionName || '?'} (${info.versionCode || '?'}), sin sesión ni caché`);
-}
+const reinstall = (driver, apk) => require('./android-app').reinstall(driver, apk).then(() => undefined);
 
 async function main() {
   const [command = 'check', ...args] = process.argv.slice(2);

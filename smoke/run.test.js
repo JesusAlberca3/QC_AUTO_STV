@@ -46,3 +46,15 @@ test('classifyFailure: solo una verificación fallida o un cierre de la app cuen
   assert.equal(classifyFailure({ status: 'failed', failedPhase: 'accion', crashes: { fatal: ['FATAL EXCEPTION'], anr: [] } }), 'failed');
   assert.equal(classifyFailure({ status: 'passed' }), 'passed');
 });
+
+test('parseArgs reconoce --vpn, --apk, --sin-vpn y --sin-reinstalar', () => {
+  const { parseArgs } = require('./run');
+  const options = parseArgs(['features/tickets/PE', '--region=PE', '--vpn=PE_IPTV', '--apk=/tmp/app.apk', '--sin-vpn', '--sin-reinstalar', '--plataforma=androidtv']);
+  assert.equal(options.target, 'features/tickets/PE');
+  assert.equal(options.region, 'PE');
+  assert.equal(options.vpn, 'PE_IPTV');
+  assert.equal(options.apk, '/tmp/app.apk');
+  assert.equal(options.platform, 'androidtv');
+  assert.equal(options.sinVpn, true);
+  assert.equal(options.sinReinstalar, true);
+});

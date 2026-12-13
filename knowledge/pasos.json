@@ -48,11 +48,11 @@
     "ejemplos": [
       "que el dispositivo Android TV está conectado"
     ],
-    "ejecuciones": 53,
-    "pasaron": 49,
+    "ejecuciones": 57,
+    "pasaron": 53,
     "fallaron": 4,
     "omitidos": 0,
-    "ms_promedio": 466,
+    "ms_promedio": 433,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/loginForm",
@@ -68,11 +68,11 @@
     "ejemplos": [
       "la app de Claro Video está abierta"
     ],
-    "ejecuciones": 49,
-    "pasaron": 46,
+    "ejecuciones": 52,
+    "pasaron": 49,
     "fallaron": 3,
     "omitidos": 0,
-    "ms_promedio": 6687,
+    "ms_promedio": 6657,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/profiles",
@@ -419,20 +419,21 @@
     "ejemplos": [
       "estoy en la home"
     ],
-    "ejecuciones": 36,
+    "ejecuciones": 37,
     "pasaron": 33,
-    "fallaron": 3,
+    "fallaron": 4,
     "omitidos": 0,
-    "ms_promedio": 4503,
+    "ms_promedio": 4491,
     "teclas_ultima_vez": [
       "Enter"
     ],
     "pantallas": [
       "#/home",
       "android/loginForm",
-      "android/home"
+      "android/home",
+      "android/profiles"
     ],
-    "ultimo_error": "No hay sesión iniciada (pantalla loginForm); inicia sesión antes de ir a la home"
+    "ultimo_error": "La app está en la selección de perfil, no en la home"
   },
   {
     "id": "paso-24",
@@ -807,15 +808,16 @@
       "inicio sesión con \"ni-voc-201-monitoreo@claro.com.ni\"",
       "inicio sesión con \"qc_hntv_pe@outlook.com\""
     ],
-    "ejecuciones": 30,
-    "pasaron": 25,
+    "ejecuciones": 31,
+    "pasaron": 26,
     "fallaron": 5,
     "omitidos": 0,
-    "ms_promedio": 19072,
+    "ms_promedio": 19763,
     "teclas_ultima_vez": [
-      "ArrowDown",
+      "ArrowUp",
       "Enter",
       "Enter",
+      "ArrowUp",
       "Enter",
       "Enter",
       "Enter"
@@ -838,11 +840,11 @@
       "inicio sesión con \"qc_hntv_ar@outlook.com\" y una contraseña inválida",
       "inicio sesión con \"qc_hntv_mx@outlook.com\" y una contraseña inválida"
     ],
-    "ejecuciones": 9,
-    "pasaron": 9,
+    "ejecuciones": 10,
+    "pasaron": 10,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 37248,
+    "ms_promedio": 38006,
     "teclas_ultima_vez": [
       "ArrowDown",
       "Enter",
@@ -864,20 +866,21 @@
       "entro con el perfil \"adminARG\"",
       "entro con el perfil \"Administrador\""
     ],
-    "ejecuciones": 10,
+    "ejecuciones": 11,
     "pasaron": 10,
-    "fallaron": 0,
+    "fallaron": 1,
     "omitidos": 0,
-    "ms_promedio": 6490,
+    "ms_promedio": 6084,
     "teclas_ultima_vez": [
       "Enter"
     ],
     "pantallas": [
       "#/home",
       "android/home",
-      "android/tutorial"
+      "android/tutorial",
+      "android/profiles"
     ],
-    "ultimo_error": null
+    "ultimo_error": "No existe el perfil \"Administrador\". Perfiles: adminARG, p1, p2, p3, p4"
   },
   {
     "id": "paso-46",
@@ -973,11 +976,11 @@
     "ejemplos": [
       "estoy en la pantalla de entrada"
     ],
-    "ejecuciones": 11,
-    "pasaron": 9,
+    "ejecuciones": 12,
+    "pasaron": 10,
     "fallaron": 0,
     "omitidos": 2,
-    "ms_promedio": 7652,
+    "ms_promedio": 7183,
     "teclas_ultima_vez": null,
     "pantallas": [
       "#/home",

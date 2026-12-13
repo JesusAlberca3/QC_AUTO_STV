@@ -34,7 +34,8 @@ function harFacts(file) {
   const entries = har?.log?.entries || [];
   if (!entries.length) return [];
   const facts = [];
-  const api = entries.map((entry, i) => ({ n: i + 1, entry })).filter(({ entry }) => !MEDIA.test(entry.request.url));
+  // Los túneles HTTPS sin descifrar (CONNECT) duran lo que dura la conexión: no son "consultas lentas"
+  const api = entries.map((entry, i) => ({ n: i + 1, entry })).filter(({ entry }) => !MEDIA.test(entry.request.url) && !entry._tunel);
 
   const slow = api.filter(({ entry }) => entry.time >= 3000).sort((a, b) => b.entry.time - a.entry.time).slice(0, 6);
   if (slow.length) {
@@ -56,12 +57,25 @@ function harFacts(file) {
     if (status !== 0 && status < 400) return;
     let host = '';
     try { host = new URL(entry.request.url).host; } catch {}
-    const label = status === 0 ? `sin respuesta (${entry.response?._error || 'abortada'})` : `HTTP ${status}`;
+    const label = status === 0 ? `sin respuesta (${entry._error || entry.response?._error || 'abortada'})` : `HTTP ${status}`;
     const key = `${host} · ${label}`;
     (failed[key] = failed[key] || []).push(i + 1);
   });
   for (const [key, list] of Object.entries(failed).sort((a, b) => b[1].length - a[1].length).slice(0, 4)) {
     facts.push({ tipo: 'red', texto: `${list.length} peticiones fallidas a ${key} (${list.slice(0, 5).map((n) => `#${n}`).join(', ')}${list.length > 5 ? ', …' : ''})` });
+  }
+
+  const tunnels = entries.filter((entry) => entry._tunel);
+  if (tunnels.length) {
+    const byHost = {};
+    for (const entry of tunnels) {
+      const slot = byHost[entry._host] || (byHost[entry._host] = { conexiones: 0, bytes: 0 });
+      slot.conexiones += 1;
+      slot.bytes += entry._bytesRecibidos || 0;
+    }
+    const top = Object.entries(byHost).sort((a, b) => b[1].bytes - a[1].bytes).slice(0, 3);
+    const mb = (bytes) => `${(bytes / 1048576).toFixed(1)} MB`;
+    facts.push({ tipo: 'red', texto: `Traza de red: ${tunnels.length} conexiones HTTPS a ${Object.keys(byHost).length} servidores (sin descifrar: solo se ven host, tiempos y bytes). Los que más datos recibieron: ${top.map(([host, info]) => `${host} (${mb(info.bytes)} en ${info.conexiones} conexiones)`).join(', ')}` });
   }
 
   entries.forEach((entry, i) => {

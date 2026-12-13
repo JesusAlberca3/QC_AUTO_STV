@@ -313,7 +313,7 @@ function summaryMarkdown(record) {
     if (item.ruta) lines.push(`Evidencia: ${item.ruta}`);
     lines.push('');
   }
-  lines.push('Contenido de cada carpeta: pasos/ (captura de cada paso), screenshot (pantalla final), video, trace.pftrace o trace.json (traza), logcat.txt o network.har (registro), result.json (detalle).', '');
+  lines.push('Contenido de cada carpeta: pasos/ (captura de cada paso), screenshot (pantalla final), video, trace.pftrace o trace.json (traza de rendimiento), network.har y network.chls (traza de red para Charles), logcat.txt (registro de la app), result.json (detalle).', '');
   return lines.filter((line, index, all) => line !== '' || all[index - 1] !== '').join('\n');
 }
 

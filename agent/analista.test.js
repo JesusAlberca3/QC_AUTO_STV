@@ -83,3 +83,21 @@ test('si el modelo insiste en inventar, se guarda la redacción por plantilla', 
 test('numbers normaliza decimales para comparar cifras', () => {
   assert.deepEqual([...numbers('5,7 s y #12 y 3.0')], ['5.7', '12', '3']);
 });
+
+test('harFacts no trata un túnel HTTPS de larga duración como consulta lenta y resume los servidores', () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const { harFacts } = require('./hechos');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'har-')), 'network.har');
+  const tunnel = (host, ms, bytes, extra = {}) => ({ startedDateTime: '2026-12-12T00:00:00Z', time: ms, request: { method: 'CONNECT', url: `https://${host}:443/` }, response: { status: 200, content: { size: bytes } }, _tunel: true, _host: host, _bytesRecibidos: bytes, ...extra });
+  fs.writeFileSync(file, JSON.stringify({ log: { entries: [
+    tunnel('mfwkandroidtv-api.clarovideo.net', 90000, 2048),
+    tunnel('pelivechannelsdash-5.clarovideo.com', 60000, 5 * 1048576),
+    { startedDateTime: '2026-12-12T00:00:01Z', time: 40, request: { method: 'CONNECT', url: 'https://caido.example:443/' }, response: { status: 0 }, _tunel: true, _host: 'caido.example', _bytesRecibidos: 0, _error: 'getaddrinfo ENOTFOUND caido.example' }
+  ] } }));
+  const texts = harFacts(file).map((fact) => fact.texto);
+  assert.ok(!texts.some((text) => /tardaron 3 s o más/.test(text)));
+  assert.ok(texts.some((text) => /3 conexiones HTTPS a 3 servidores/.test(text) && /pelivechannelsdash-5\.clarovideo\.com \(5\.0 MB/.test(text)));
+  assert.ok(texts.some((text) => /caido\.example/.test(text) && /ENOTFOUND/.test(text)));
+});

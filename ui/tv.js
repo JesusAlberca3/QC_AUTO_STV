@@ -27,7 +27,9 @@ function defaults() {
   return {
     plataforma,
     destino: plataforma === 'androidtv' ? (process.env.ANDROID_SERIAL || '') : config.resolveCdp(),
-    region: regionOf(process.env.REGION)
+    region: regionOf(process.env.REGION),
+    apk: process.env.ANDROID_APK || '',
+    vpn: process.env.TV_VPN || ''
   };
 }
 
@@ -39,7 +41,7 @@ function regionOf(value) {
 let current = (() => {
   try {
     const saved = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
-    if (platformOf(saved.plataforma)) return { plataforma: platformOf(saved.plataforma), destino: String(saved.destino || ''), region: regionOf(saved.region) };
+    if (platformOf(saved.plataforma)) return { plataforma: platformOf(saved.plataforma), destino: String(saved.destino || ''), region: regionOf(saved.region), apk: String(saved.apk || ''), vpn: String(saved.vpn || '') };
   } catch {}
   return defaults();
 })();
@@ -63,11 +65,11 @@ function getTarget() {
   return { ...current, label: PLATFORMS[current.plataforma].label };
 }
 
-function setTarget({ plataforma, destino, region }) {
+function setTarget({ plataforma, destino, region, apk, vpn }) {
   const platform = platformOf(plataforma);
   if (!platform) throw Object.assign(new Error('Tipo de TV desconocido: usa vidaa o androidtv'), { status: 400 });
   if (region && !regionOf(region)) throw Object.assign(new Error(`Región desconocida: ${region}`), { status: 400 });
-  current = { plataforma: platform, destino: normalizeTarget(platform, destino), region: regionOf(region) };
+  current = { plataforma: platform, destino: normalizeTarget(platform, destino), region: regionOf(region), apk: String(apk ?? current.apk ?? '').trim(), vpn: String(vpn ?? current.vpn ?? '').trim() };
   fs.writeFileSync(STATE_FILE, `${JSON.stringify(current, null, 2)}\n`);
   return getTarget();
 }
@@ -75,10 +77,11 @@ function setTarget({ plataforma, destino, region }) {
 function jobEnv() {
   const region = current.region ? { REGION: current.region } : {};
   const account = cuenta.envForJob();
+  const vpn = current.vpn ? { TV_VPN: current.vpn } : {};
   if (current.plataforma === 'androidtv') {
-    return { PLATFORM: 'androidtv', ...region, ...(current.destino ? { ANDROID_SERIAL: current.destino } : {}), ...account };
+    return { PLATFORM: 'androidtv', ...region, ...vpn, ...(current.apk ? { ANDROID_APK: current.apk } : {}), ...(current.destino ? { ANDROID_SERIAL: current.destino } : {}), ...account };
   }
-  return { PLATFORM: 'vidaa', ...region, TV_CDP: current.destino || config.resolveCdp(), ...account };
+  return { PLATFORM: 'vidaa', ...region, ...vpn, TV_CDP: current.destino || config.resolveCdp(), ...account };
 }
 
 async function vidaaStatus(endpoint) {

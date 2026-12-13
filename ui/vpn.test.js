@@ -33,3 +33,16 @@ test('suggest elige la VPN por región y ambiente del Gherkin', () => {
   assert.equal(suggest(vpns, 'SV', null).nombre, 'SV_OPE');
   assert.equal(suggest(vpns, 'NI', 'PROD'), null);
 });
+
+test('parsePppdStart lee la hora de arranque del pppd de esa VPN', () => {
+  const { parsePppdStart } = require('./vpn');
+  const ps = [
+    '  100 Sat Dec 12 18:00:00 2026     /usr/sbin/cfprefsd',
+    '42770 Sat Dec 12 20:50:13 2026     pppd serviceid 2A97274E-09E7-4388-9013-88FB54775F6C controlled'
+  ].join('\n');
+  const date = parsePppdStart(ps, '2A97274E-09E7-4388-9013-88FB54775F6C');
+  assert.equal(date.getFullYear(), 2026);
+  assert.equal(date.getHours(), 20);
+  assert.equal(date.getMinutes(), 50);
+  assert.equal(parsePppdStart(ps, 'OTRA'), null);
+});

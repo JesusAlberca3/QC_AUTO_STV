@@ -6,12 +6,16 @@ const { runStep, missingOn } = require('./steps');
 const { applyAccount } = require('./account');
 const { RunEvidence } = require('./evidence');
 
-// Uso: node smoke/run.js <feature o carpeta> [--plataforma=androidtv|vidaa] [--region=NI]
+// Uso: node smoke/run.js <feature o carpeta> [--plataforma=androidtv|vidaa] [--region=NI] [--vpn=NI_OPE] [--apk=ruta] [--sin-vpn] [--sin-reinstalar]
 function parseArgs(argv) {
   const options = { target: null };
   for (const arg of argv) {
-    const match = arg.match(/^--(plataforma|platform|region)=(.*)$/i);
-    if (match) options[match[1].toLowerCase() === 'region' ? 'region' : 'platform'] = match[2];
+    const match = arg.match(/^--(plataforma|platform|region|vpn|apk)=(.*)$/i);
+    if (match) {
+      const key = match[1].toLowerCase();
+      options[key === 'plataforma' || key === 'platform' ? 'platform' : key] = match[2];
+    } else if (/^--sin-vpn$/i.test(arg)) options.sinVpn = true;
+    else if (/^--sin-reinstalar$/i.test(arg)) options.sinReinstalar = true;
     else if (!options.target) options.target = arg;
   }
   return options;
@@ -59,7 +63,7 @@ function classifyFailure({ status, failedPhase, crashes }) {
   return 'blocked';
 }
 
-async function runScenario(session, feature, scenario, dir) {
+async function runScenario(session, feature, scenario, dir, guard) {
   console.log(`\n  Escenario: ${scenario.name}`);
   await session.beginScenario(scenario.name, dir);
   if (session.journal) session.journal.setScenario(`${feature.name} / ${scenario.name}`);
@@ -75,7 +79,9 @@ async function runScenario(session, feature, scenario, dir) {
     const started = Date.now();
     if (session.journal) session.journal.setStep(text);
     try {
+      if (guard) guard.assertAlive();
       await runStep(session, text);
+      if (guard) guard.assertAlive();
       const ms = Date.now() - started;
       steps.push({
         line: step.line,
@@ -114,7 +120,8 @@ async function runScenario(session, feature, scenario, dir) {
       console.log(`      ${error.message}`);
       status = 'failed';
       failure = error;
-      failedPhase = step.phase;
+      // Si se cayó la VPN, el robot no pudo verificar nada: siempre no concluyente
+      failedPhase = guard?.lost ? 'preparacion' : step.phase;
       break;
     }
   }
@@ -140,8 +147,11 @@ async function runScenario(session, feature, scenario, dir) {
   }
   if (finished.android) {
     const a = finished.android;
-    const files = [a.trace && 'trace.pftrace', a.logcat && 'logcat.txt', ...(a.videos || [])].filter(Boolean);
+    const files = [a.network?.har, a.network?.chls, a.trace && 'trace.pftrace', a.logcat && 'logcat.txt', ...(a.videos || [])].filter(Boolean);
     if (files.length) console.log(`      ${files.join(' · ')}`);
+    if (a.network?.entries != null) console.log(`      red: ${a.network.entries} conexiones/peticiones en el HAR${a.network.chlsError ? ` (sin .chls: ${a.network.chlsError})` : ''}`);
+    if (a.network?.error) console.log(`      red: ${a.network.error}`);
+    if (!(a.videos || []).length && process.env.VIDEO !== '0') console.log('      aviso: no se generó video de pantalla');
     if (a.traceError) console.log(`      traza: ${a.traceError}`);
     if (a.crashes?.fatal?.length || a.crashes?.anr?.length) console.log(`      ⚠ crashes ${a.crashes.fatal.length}, ANR ${a.crashes.anr.length}`);
   } else {
@@ -168,10 +178,32 @@ function inferPlatform(options, target, features) {
     || 'vidaa';
 }
 
+// Antes de abrir la sesión: el emulador debe haber arrancado después de la VPN y la app se instala limpia.
+async function prepareApp({ guard, apk, skip }) {
+  const { AndroidTvDriver } = require('./drivers/androidtv');
+  const driver = new AndroidTvDriver();
+  try {
+    await driver.connect();
+    await driver.setProxy(null).catch(() => {}); // un proxy olvidado de otra corrida dejaría la TV sin internet
+    await require('./vpn-guard').assertEmulatorAfterVpn(driver, guard);
+    if (skip) {
+      console.log('App: no se reinstala (--sin-reinstalar / ANDROID_REINSTALL=0); la prueba arrastra la sesión y la caché que haya');
+      return null;
+    }
+    if (!apk) {
+      throw new Error('Falta el APK: en cada revisión la app se desinstala e instala de nuevo. Indica la ruta con --apk=, ANDROID_APK o el campo "APK" del panel');
+    }
+    return await require('./android-app').reinstall(driver, apk, (line) => console.log(`App: ${line}`));
+  } finally {
+    await driver.close().catch(() => {});
+  }
+}
+
 async function main() {
   if (process.argv.slice(2).some((arg) => ['--help', '-h', '--ayuda'].includes(arg))) {
-    console.log('Uso: node smoke/run.js <feature o carpeta> [--plataforma=androidtv|vidaa] [--region=NI]');
-    console.log('Variables: EVIDENCE=todo (captura de cada paso) | EVIDENCE=fallos (solo fallos), VIDEO=1, TRACE=0, TV_USER, TV_PASSWORD, TV_PAGO=1|0');
+    console.log('Uso: node smoke/run.js <feature o carpeta> [--plataforma=androidtv|vidaa] [--region=NI] [--vpn=NI_OPE] [--apk=ruta] [--sin-vpn] [--sin-reinstalar]');
+    console.log('Orden: primero la VPN de la región (se conecta sola), luego el APK se desinstala e instala de nuevo (Android), luego la prueba.');
+    console.log('Variables: EVIDENCE=todo (captura de cada paso) | EVIDENCE=fallos (solo fallos), VIDEO=0 (sin video en Android), NET_CAPTURE=0 (sin .har/.chls), TRACE=0, TV_VPN, ANDROID_APK, TV_USER, TV_PASSWORD, TV_PAGO=1|0');
     return;
   }
   const options = parseArgs(process.argv.slice(2));
@@ -189,11 +221,22 @@ async function main() {
   const region = (options.region || process.env.REGION || features.map((feature) => tagInfo(feature.tags).region).find(Boolean) || '').toUpperCase() || null;
   if (region && !REGIONS.includes(region)) throw new Error(`Región desconocida "${region}". Usa: ${REGIONS.join(', ')}`);
 
+  // 1) La VPN primero: antes de tocar la TV, el emulador o la app
+  const guard = await require('./vpn-guard').ensure({
+    nombre: options.vpn || process.env.TV_VPN || null,
+    region,
+    ambiente: features.map((feature) => tagInfo(feature.tags).environment).find(Boolean) || null,
+    sinVpn: Boolean(options.sinVpn) || process.env.SIN_VPN === '1'
+  });
+  guard.watch((message) => console.log(`\n⚠ ${message}`));
+  // 2) La app se borra e instala de nuevo en cada revisión (Android)
+  let installed = null;
+  if (platform === 'androidtv') installed = await prepareApp({ guard, apk: options.apk || process.env.ANDROID_APK, skip: options.sinReinstalar || process.env.ANDROID_REINSTALL === '0' });
+
   const { TvSession } = require('./session');
   const session = await TvSession.open();
   const runName = files.length === 1 ? features[0].name : path.basename(target);
-  const vpn = await require('../ui/vpn').connected();
-  if (vpn) console.log(`VPN: ${vpn.nombre} (salida por ${vpn.salida})`);
+  const vpn = guard.nombre ? { nombre: guard.nombre, region: guard.region, salida: guard.salida } : null;
   const evidence = new RunEvidence({ name: runName, file: files.length === 1 ? files[0] : target, platform, region, vpn });
   const accountLine = [
     process.env.TV_USER ? `cuenta ${process.env.TV_USER}` : '',
@@ -215,7 +258,7 @@ async function main() {
         const plan = scenarioPlan(feature, scenario, platform);
         let finished;
         if (plan.status === 'run') {
-          finished = await runScenario(session, feature, scenario, evidence.scenarioDir(index, scenario, info.tickets));
+          finished = await runScenario(session, feature, scenario, evidence.scenarioDir(index, scenario, info.tickets), guard);
         } else {
           console.log(`\n  Escenario: ${scenario.name}`);
           console.log(`    ○ ${plan.reason}`);
@@ -255,6 +298,7 @@ async function main() {
       device = session.driver.describe().device?.model || device;
     }
     await session.disconnect();
+    guard.stop();
     const record = evidence.finalize({ version, device });
     for (const item of summary) item.evidence = item.dirName ? `${record.ruta}/${item.dirName}` : null;
 

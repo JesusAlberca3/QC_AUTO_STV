@@ -12,7 +12,8 @@ const { harToChls } = require('./charles');
 const content = require('./content');
 const { Journal, snapshot } = require('./journal');
 const { RepeatWatch } = require('./repeats');
-const { requirePayment } = require('./account');
+const { requirePayment, isAdminProfile } = require('./account');
+const { NetCapture, hostFor } = require('./net-capture');
 const {
   slug,
   norm,
@@ -263,8 +264,50 @@ class TvSession {
     await fs.mkdir(this.dir, { recursive: true });
     if (this.screens) {
       this.androidTrace = false;
+      await this.startNetCapture();
       await this.startTrace().catch(() => {});
-      if (process.env.VIDEO === '1') await this.startRecording().catch(() => {});
+      // En Android el video de pantalla va siempre (VIDEO=0 lo apaga); en VIDAA sigue siendo opcional (VIDEO=1)
+      if (process.env.VIDEO !== '0') {
+        await this.startRecording().catch((error) => console.log(`      aviso: no pude iniciar el video de pantalla: ${error.message}`));
+      }
+    }
+  }
+
+  // Traza de red (.har y .chls): proxy local anotando el tráfico de la TV. Se apaga con NET_CAPTURE=0.
+  async startNetCapture() {
+    if (!this.screens || process.env.NET_CAPTURE === '0') return;
+    if (!this.endpoint) await this.connect();
+    if (this.netWarning) return;
+    if (!this.net) {
+      const host = hostFor(this.driver.serial);
+      if (!host) {
+        this.netWarning = `No encontré la IP de esta Mac en la red de la TV (${this.driver.serial}); sigo sin traza de red`;
+        console.log(`      aviso: ${this.netWarning}`);
+        return;
+      }
+      const deviceIp = String(this.driver.serial || '').split(':')[0];
+      this.net = await new NetCapture({ allow: /^\d+\.\d+\.\d+\.\d+$/.test(deviceIp) ? [deviceIp] : [] }).start();
+      await this.driver.setProxy(`${host}:${this.net.port}`);
+      this.registerProxyCleanup();
+    }
+    this.net.clear();
+  }
+
+  // Si el proceso se corta, la TV no se puede quedar apuntando a un proxy que ya no existe.
+  registerProxyCleanup() {
+    if (this.proxyCleanup) return;
+    const { spawnSync } = require('child_process');
+    const { adb, serial } = this.driver;
+    this.proxyCleanup = () => {
+      if (!this.net) return;
+      spawnSync(adb, [...(serial ? ['-s', serial] : []), 'shell', 'settings', 'put', 'global', 'http_proxy', ':0'], { timeout: 8000 });
+    };
+    process.once('exit', this.proxyCleanup);
+    for (const signal of ['SIGINT', 'SIGTERM']) {
+      process.once(signal, () => {
+        this.proxyCleanup();
+        process.exit(signal === 'SIGINT' ? 130 : 143);
+      });
     }
   }
 
@@ -1532,20 +1575,21 @@ class TvSession {
 
   async chooseProfile(name) {
     if (this.screens) return this.screens.chooseProfile(name);
+    if (isAdminProfile(name)) name = null; // el primer perfil de la lista
     this.requirePage();
     if (this.hash().startsWith('#/home')) return;
     await this.waitFor(() => /^#\/(watchprofile|prewelcome|chooseprofile)/.test(this.hash()), 30000, 'la pantalla de perfiles');
     await this.waitFor(() => this.hash().startsWith('#/watchprofile'), 30000, 'la lista de perfiles');
     const found = await this.page.evaluate((wanted) => {
       const buttons = [...document.querySelectorAll('button.user-profile-image')];
-      const button = buttons.find((el) => String(el.innerText || '').trim().toLowerCase() === wanted.toLowerCase());
+      const button = wanted == null ? buttons[0] : buttons.find((el) => String(el.innerText || '').trim().toLowerCase() === wanted.toLowerCase());
       if (!button) return buttons.map((el) => String(el.innerText || '').trim());
       button.focus();
       return true;
     }, name);
-    if (found !== true) throw new Error(`No existe el perfil "${name}". Perfiles: ${found.join(', ')}`);
+    if (found !== true) throw new Error(name == null ? 'La cuenta no tiene perfiles para elegir' : `No existe el perfil "${name}". Perfiles: ${found.join(', ')}`);
     await this.pressKey('Enter');
-    await this.waitFor(() => !this.hash().startsWith('#/watchprofile'), 40000, `entrar con el perfil "${name}"`);
+    await this.waitFor(() => !this.hash().startsWith('#/watchprofile'), 40000, `entrar con el perfil "${name || 'Administrador'}"`);
   }
 
   async passTutorial() {
@@ -1676,6 +1720,12 @@ class TvSession {
       android.crashes = await this.driver.crashes().catch(() => null);
       android.tutorial = this.tutorial || null;
       android.menuTimes = this.menuTimes || null;
+      if (this.net) {
+        const saved = await this.net.save(this.dir).catch((netError) => ({ error: netError.message }));
+        android.network = saved.error
+          ? { error: saved.error }
+          : { har: path.basename(saved.har), chls: saved.chls ? path.basename(saved.chls) : null, chlsError: saved.chlsError, entries: saved.entries };
+      }
       if (this.androidTrace) {
         this.androidTrace = false;
         const traced = await this.driver.stopTrace(this.dir);
@@ -1816,6 +1866,11 @@ class TvSession {
   }
 
   async disconnect() {
+    if (this.net) {
+      await this.driver.setProxy(null).catch(() => {});
+      await this.net.stop().catch(() => {});
+      this.net = null;
+    }
     if (this.trace) await this.stopTrace().catch(() => {});
     else if (this.cdp) await ensureTracingStopped(this.cdp, config.traceTimeout).catch(() => {});
     if (this.recorder) {

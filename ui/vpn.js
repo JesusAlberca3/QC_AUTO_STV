@@ -127,6 +127,34 @@ async function disconnect(nombre) {
   return list();
 }
 
+// Hora en que macOS levantó la conexión de esta VPN: arranque de su proceso pppd ("serviceid <UUID>").
+function parsePppdStart(psOutput, id) {
+  for (const line of String(psOutput).split('\n')) {
+    if (!line.includes(`serviceid ${id}`)) continue;
+    const match = line.match(/^\s*\d+\s+(\w{3}\s+\w{3}\s+\d+\s+[\d:]{8}\s+\d{4})/);
+    const date = match && new Date(match[1]);
+    if (date && !Number.isNaN(date.getTime())) return date;
+  }
+  return null;
+}
+
+function connectedSince(vpn) {
+  return new Promise((resolve) => {
+    execFile('/bin/ps', ['-axo', 'pid,lstart,command'], { timeout: 5000, maxBuffer: 8 * 1024 * 1024 }, (error, stdout) => {
+      resolve(error ? null : parsePppdStart(stdout, vpn.id));
+    });
+  });
+}
+
+// Interfaz por la que sale el tráfico hacia internet (ppp0/utun… cuando va por la VPN).
+function routeInterface() {
+  return new Promise((resolve) => {
+    execFile('/sbin/route', ['-n', 'get', '8.8.8.8'], { timeout: 5000 }, (error, stdout) => {
+      resolve(error ? null : (String(stdout).match(/interface:\s*(\S+)/) || [])[1] || null);
+    });
+  });
+}
+
 // VPN conectada ahora mismo (null si no hay, o si el sistema no la puede listar).
 async function connected() {
   try {
@@ -138,4 +166,4 @@ async function connected() {
   }
 }
 
-module.exports = { SALIDA_PRUEBAS, connected, parseList, suggest, supported, list, status, connect, disconnect };
+module.exports = { SALIDA_PRUEBAS, connected, connectedSince, parsePppdStart, routeInterface, parseList, suggest, supported, list, status, connect, disconnect };
