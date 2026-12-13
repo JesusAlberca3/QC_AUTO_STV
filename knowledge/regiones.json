@@ -93,7 +93,7 @@
           "PE_IPTV",
           "PE_BERC"
         ],
-        "nota": "PE_PROD se conectó y la app respondió como Perú (pais=peru, countryCode=PE). Sale por AWS EE. UU."
+        "nota": "PE_PROD y PE_IPTV se probaron con la app 3.11.0 en emulador: con ambas la app responde como Perú (pais=peru, countryCode=PE, region=peru) y la TV en vivo usa pelivechannelsdash-5.clarovideo.com (Lima). Ambas salen por AWS EE. UU. con IP distinta (PE_PROD 34.231.50.24, PE_IPTV 3.227.189.165). PE_BERC no se ha probado."
       },
       "cuentas": [
         "qc_hntv_pe@outlook.com",
@@ -138,6 +138,12 @@
               "id": "pe-atv-tiempos",
               "texto": "Referencia en emulador (cuenta PE con PE_PROD, app 3.11.0): cada menú muestra contenido entre 3.4 y 5.6 segundos. Una pestaña lejana puede tardar medio minuto en el paso por el desplazamiento de la barra, no por la carga del contenido.",
               "analisis": false
+            },
+            {
+              "id": "pe-atv-vpn-iptv-vs-prod",
+              "texto": "Con PE_IPTV el caso de navegación por el menú también pasó sin cierres ni bloqueos, igual que con PE_PROD. Los 403 de iconos y cintas se vieron 370 veces con PE_PROD y casi ninguno con PE_IPTV, pero no es por la VPN: la URL de prueba (liga1max_icon.png) responde 403 con las dos VPN, y con PE_IPTV la app pidió muchas menos imágenes de ese tipo (47 peticiones a la ruta de Perú contra 151).",
+              "analisis": true,
+              "cuando": "chapita|icono|ícono|ribbon|cinta|imagen|403|vpn"
             }
           ]
         }
@@ -156,7 +162,7 @@
       ],
       "pendientes": [
         "Automatizar TV en vivo, trickplay, 'Ir al en vivo', llaves de idioma y texto de renta (7 de los 8 casos ADTV-PE siguen pendientes).",
-        "Probar la reproducción de TV en vivo en una TV real."
+        "Probar la reproducción de TV en vivo en una TV real (con PE_IPTV el reproductor también tardó en arrancar: stall sin primer fotograma en el emulador)."
       ]
     },
     "NI": {

@@ -45,6 +45,8 @@ Detalles que se descubrieron al implementarlo:
 - **Conectar la VPN antes de arrancar el emulador.** El emulador toma DNS y rutas de la Mac al arrancar; si la VPN se conecta después, la app sigue saliendo por la red anterior. Para cambiar de VPN: desconectar, conectar la nueva, reiniciar el emulador (arranque en frío) y reinstalar la app.
 - **Las VPN de prueba salen por AWS en EE. UU.** (por ejemplo `PE_PROD` termina en Ashburn, Virginia). Por eso la IP pública aparece como EE. UU. aunque el servidor asigne el país de la VPN (`pais=peru`), y los servidores Akamai de imágenes y APIs responden desde EE. UU. Es esperado en el ambiente de pruebas y el resumen de evidencia lo marca.
 
+Probadas con la app 3.11.0 en emulador: `PE_PROD` y `PE_IPTV` (Perú). Con las dos la app responde como Perú y usa la misma CDN de TV en vivo en Lima; salen por AWS EE. UU. con IP distinta. `PE_BERC` y las demás regiones siguen sin probar.
+
 Después de conectar, el robot ya confirma la región con el país que el servidor deduce de la IP (`pais=` en el registro de la app). Falta probarlo en Windows y Linux, y que compartir internet (hotspot) siga funcionando con la VPN arriba.
 
 ### Fase 2: un "nodo de región" por país, evidencia central

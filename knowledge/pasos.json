@@ -48,18 +48,18 @@
     "ejemplos": [
       "que el dispositivo Android TV está conectado"
     ],
-    "ejecuciones": 51,
-    "pasaron": 48,
-    "fallaron": 3,
+    "ejecuciones": 53,
+    "pasaron": 49,
+    "fallaron": 4,
     "omitidos": 0,
-    "ms_promedio": 484,
+    "ms_promedio": 466,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/loginForm",
       "android/home",
       "android/profiles"
     ],
-    "ultimo_error": "No hay DevTools en http://192.168.2.7:9226. The operation was aborted due to timeout"
+    "ultimo_error": "No hay dispositivos Android conectados (adb devices vacío). Abre el emulador o haz adb connect IP:5555"
   },
   {
     "id": "paso-04",
@@ -68,11 +68,11 @@
     "ejemplos": [
       "la app de Claro Video está abierta"
     ],
-    "ejecuciones": 48,
-    "pasaron": 45,
+    "ejecuciones": 49,
+    "pasaron": 46,
     "fallaron": 3,
     "omitidos": 0,
-    "ms_promedio": 6627,
+    "ms_promedio": 6687,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/profiles",
@@ -111,11 +111,11 @@
     "ejemplos": [
       "la app no se cerró ni se reinició"
     ],
-    "ejecuciones": 2,
-    "pasaron": 2,
+    "ejecuciones": 3,
+    "pasaron": 3,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 83,
+    "ms_promedio": 88,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/home"
@@ -129,11 +129,11 @@
     "ejemplos": [
       "no aparece la pantalla de error"
     ],
-    "ejecuciones": 2,
-    "pasaron": 2,
+    "ejecuciones": 3,
+    "pasaron": 3,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 2155,
+    "ms_promedio": 2121,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/home"
@@ -358,16 +358,17 @@
       "espero 5 segundos",
       "espero 15 segundos"
     ],
-    "ejecuciones": 6,
-    "pasaron": 6,
+    "ejecuciones": 7,
+    "pasaron": 7,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 5169,
+    "ms_promedio": 6573,
     "teclas_ultima_vez": null,
     "pantallas": [
       "#/home",
       "#/livePlayer",
-      "android/auto-77275814"
+      "android/auto-77275814",
+      "android/auto-58cfdd26"
     ],
     "ultimo_error": null
   },
@@ -398,15 +399,16 @@
       "tomo una captura \"ficha-de-renta\"",
       "tomo una captura \"tv-en-vivo\""
     ],
-    "ejecuciones": 2,
-    "pasaron": 2,
+    "ejecuciones": 3,
+    "pasaron": 3,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 466,
+    "ms_promedio": 401,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/home",
-      "android/auto-77275814"
+      "android/auto-77275814",
+      "android/auto-58cfdd26"
     ],
     "ultimo_error": null
   },
@@ -443,11 +445,11 @@
       "navego al menú \"Inicio\"",
       "navego al menú \"Alquiler\""
     ],
-    "ejecuciones": 53,
-    "pasaron": 51,
+    "ejecuciones": 62,
+    "pasaron": 60,
     "fallaron": 2,
     "omitidos": 0,
-    "ms_promedio": 15604,
+    "ms_promedio": 17064,
     "teclas_ultima_vez": [
       "ArrowRight",
       "Enter"
@@ -457,7 +459,8 @@
       "android/home",
       "#/livePlayer",
       "android/auto-9fe8a681",
-      "android/auto-77275814"
+      "android/auto-77275814",
+      "android/auto-58cfdd26"
     ],
     "ultimo_error": "Tiempo agotado esperando la home (pantalla actual: unknown)"
   },
@@ -804,11 +807,11 @@
       "inicio sesión con \"ni-voc-201-monitoreo@claro.com.ni\"",
       "inicio sesión con \"qc_hntv_pe@outlook.com\""
     ],
-    "ejecuciones": 29,
-    "pasaron": 24,
+    "ejecuciones": 30,
+    "pasaron": 25,
     "fallaron": 5,
     "omitidos": 0,
-    "ms_promedio": 18137,
+    "ms_promedio": 19072,
     "teclas_ultima_vez": [
       "ArrowDown",
       "Enter",
@@ -883,11 +886,11 @@
     "ejemplos": [
       "entro con el primer perfil"
     ],
-    "ejecuciones": 14,
-    "pasaron": 6,
+    "ejecuciones": 15,
+    "pasaron": 7,
     "fallaron": 8,
     "omitidos": 0,
-    "ms_promedio": 2177,
+    "ms_promedio": 2529,
     "teclas_ultima_vez": [
       "Enter"
     ],
@@ -905,11 +908,11 @@
     "ejemplos": [
       "paso el tutorial si aparece"
     ],
-    "ejecuciones": 16,
-    "pasaron": 14,
+    "ejecuciones": 17,
+    "pasaron": 15,
     "fallaron": 2,
     "omitidos": 0,
-    "ms_promedio": 28316,
+    "ms_promedio": 29298,
     "teclas_ultima_vez": [
       "Enter",
       "Enter"

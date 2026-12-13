@@ -8,44 +8,44 @@
     "profiles": {
       "nombre": "profiles",
       "conocida": true,
-      "visitas": 10,
+      "visitas": 11,
       "primeraVez": "2026-12-11T19:57:00.750Z",
       "ids": {
         "content": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 62
+          "vecesVisto": 65
         },
         "activity_notification_compose_view": {
           "clase": "ComposeView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 62
+          "vecesVisto": 65
         },
         "content_main": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 62
+          "vecesVisto": 65
         },
         "nav_host_fragment_content_main": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 62
+          "vecesVisto": 65
         },
         "profile_fragment": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 62
+          "vecesVisto": 65
         },
         "profile_tabs_fragment_header_layout": {
           "clase": "View",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 62
+          "vecesVisto": 65
         },
         "home_tabs_app_icon_image_view": {
           "clase": "ImageView",
@@ -53,7 +53,7 @@
             "ImageView Content Description"
           ],
           "enfocable": false,
-          "vecesVisto": 62
+          "vecesVisto": 65
         },
         "profile_title": {
           "clase": "TextView",
@@ -61,25 +61,25 @@
             "¿Quién está viendo ahora?"
           ],
           "enfocable": false,
-          "vecesVisto": 62
+          "vecesVisto": 65
         },
         "profile_list": {
           "clase": "RecyclerView",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 62
+          "vecesVisto": 65
         },
         "profile_card_layout": {
           "clase": "View",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 145
+          "vecesVisto": 151
         },
         "roundedimag": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 145
+          "vecesVisto": 151
         },
         "profile_name": {
           "clase": "TextView",
@@ -89,7 +89,7 @@
             "Agregar perfil"
           ],
           "enfocable": false,
-          "vecesVisto": 145
+          "vecesVisto": 151
         },
         "edit_profile": {
           "clase": "Button",
@@ -97,11 +97,11 @@
             "ADMINISTRAR PERFILES"
           ],
           "enfocable": true,
-          "vecesVisto": 62
+          "vecesVisto": 65
         }
       },
       "focos": {
-        "ViewGroup": 62
+        "ViewGroup": 65
       },
       "pasos": [
         "la app de Claro Video está abierta",
@@ -112,49 +112,49 @@
         "inicio sesión con \"qc_hntv_pe@outlook.com\"",
         "entro con el primer perfil"
       ],
-      "ultimaVez": "2026-12-13T01:31:56.673Z"
+      "ultimaVez": "2026-12-13T02:01:55.626Z"
     },
     "home": {
       "nombre": "home",
       "conocida": true,
-      "visitas": 12,
+      "visitas": 14,
       "primeraVez": "2026-12-11T19:57:13.507Z",
       "ids": {
         "content": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "activity_notification_compose_view": {
           "clase": "ComposeView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "content_main": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "nav_host_fragment_content_main": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "home_tabs_fragment_root_layout": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "home_tabs_fragment_header_layout": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "home_tab_app_icon_image_view": {
           "clase": "ImageView",
@@ -162,19 +162,19 @@
             "ImageView Content Description"
           ],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "home_tabs_container_layout": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "home_tabs_search_image_view_bg": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "home_tabs_search_image_view": {
           "clase": "ImageView",
@@ -182,19 +182,19 @@
             "ImageView Content Description"
           ],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "home_tabs_layout": {
           "clase": "HorizontalScrollView",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "home_tabs_top_menu_1": {
           "clase": "LinearLayout",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 189
+          "vecesVisto": 218
         },
         "custom_tab_text": {
           "clase": "TextView",
@@ -206,109 +206,109 @@
             "Catálogo"
           ],
           "enfocable": false,
-          "vecesVisto": 1220
+          "vecesVisto": 1664
         },
         "home_tabs_top_menu_2": {
           "clase": "LinearLayout",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 213
+          "vecesVisto": 249
         },
         "custom_tab_icon": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 621
+          "vecesVisto": 737
         },
         "home_tabs_top_menu_3": {
           "clase": "LinearLayout",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 233
+          "vecesVisto": 286
         },
         "home_tabs_top_menu_4": {
           "clase": "LinearLayout",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "home_tabs_top_menu_5": {
           "clase": "LinearLayout",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "home_tabs_top_menu_6": {
           "clase": "LinearLayout",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "home_tabs_top_menu_7": {
           "clase": "LinearLayout",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "avatar_image_card_bg": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "avatar_image_card": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "roundedimag": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "home_tabs_frame_containerView": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "containerStackHost": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 526
+          "vecesVisto": 686
         },
         "claro_vertical_fragment_av_from_code": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 22
+          "vecesVisto": 32
         },
         "claro_vertical_fragment_vgv": {
           "clase": "GridView",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 263
+          "vecesVisto": 343
         },
         "banner_presenter_viewpager": {
           "clase": "RelativeLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 226
+          "vecesVisto": 283
         },
         "mzbanner_vp": {
           "clase": "ViewPager",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 226
+          "vecesVisto": 283
         },
         "banners_scrolling_fragment_root": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 657
+          "vecesVisto": 807
         },
         "banners_scrolling_fragment_background_image_view": {
           "clase": "ImageView",
@@ -316,37 +316,37 @@
             "ImageView Content Description"
           ],
           "enfocable": true,
-          "vecesVisto": 657
+          "vecesVisto": 807
         },
         "banners_scrolling_fragment_tag_rootView": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 657
+          "vecesVisto": 807
         },
         "banners_scrolling_fragment_tag_image_view": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 276
+          "vecesVisto": 312
         },
         "premium_channel_child_adapter_hgv": {
           "clase": "GridView",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 86
+          "vecesVisto": 101
         },
         "gradient_view": {
           "clase": "View",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 1130
+          "vecesVisto": 1393
         },
         "img_premium": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 344
+          "vecesVisto": 404
         },
         "premium_channel_child_adapter_title_textView": {
           "clase": "TextView",
@@ -354,13 +354,13 @@
             "Incluido en Claro video"
           ],
           "enfocable": false,
-          "vecesVisto": 86
+          "vecesVisto": 101
         },
         "kids_favourite_child_adapter_hgv": {
           "clase": "GridView",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 86
+          "vecesVisto": 101
         },
         "kids_favourite_child_adapter_title_textView": {
           "clase": "TextView",
@@ -369,19 +369,19 @@
             "Premium"
           ],
           "enfocable": false,
-          "vecesVisto": 86
+          "vecesVisto": 101
         },
         "genre_child_adapter_layout_hgv": {
           "clase": "GridView",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 140
+          "vecesVisto": 182
         },
         "genres_layout_root_view": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 608
+          "vecesVisto": 742
         },
         "genres_title": {
           "clase": "TextView",
@@ -393,31 +393,31 @@
             "CINE DE ORO"
           ],
           "enfocable": true,
-          "vecesVisto": 608
+          "vecesVisto": 742
         },
         "vertical_child_adapter_hgv": {
           "clase": "GridView",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 100
+          "vecesVisto": 109
         },
         "vertical_layout_base": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 600
+          "vecesVisto": 654
         },
         "img_cover_art": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 786
+          "vecesVisto": 989
         },
         "tag_image": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 548
+          "vecesVisto": 625
         },
         "vertical_child_adapter_title_textView": {
           "clase": "TextView",
@@ -426,7 +426,7 @@
             "Claro Video te recomienda"
           ],
           "enfocable": false,
-          "vecesVisto": 100
+          "vecesVisto": 109
         },
         "super_banner_focus_view": {
           "clase": "View",
@@ -440,43 +440,43 @@
             "ALQUILA"
           ],
           "enfocable": false,
-          "vecesVisto": 65
+          "vecesVisto": 122
         },
         "home_tabs_top_menu_8": {
           "clase": "LinearLayout",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 95
+          "vecesVisto": 151
         },
         "home_tabs_top_menu_9": {
           "clase": "LinearLayout",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 73
+          "vecesVisto": 123
         },
         "home_tabs_top_menu_10": {
           "clase": "LinearLayout",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 45
+          "vecesVisto": 84
         },
         "horizontal_view_layout": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 31
+          "vecesVisto": 54
         },
         "horizontal_child_adapter_hgv": {
           "clase": "GridView",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 31
+          "vecesVisto": 54
         },
         "type_one_parent_layout": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 153
+          "vecesVisto": 268
         },
         "tag_textview": {
           "clase": "TextView",
@@ -484,7 +484,7 @@
             "ALQUILA"
           ],
           "enfocable": false,
-          "vecesVisto": 115
+          "vecesVisto": 210
         },
         "horizontal_child_adapter_title_textView": {
           "clase": "TextView",
@@ -493,19 +493,19 @@
             "HBO"
           ],
           "enfocable": false,
-          "vecesVisto": 30
+          "vecesVisto": 53
         },
         "adult_tag": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 34
         },
         "typeone_thumbnail_present_unfocused_layout": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 35
+          "vecesVisto": 55
         },
         "un_focused_meta_data_textView": {
           "clase": "TextView",
@@ -517,43 +517,43 @@
             "Cómplices del Engaño"
           ],
           "enfocable": false,
-          "vecesVisto": 35
+          "vecesVisto": 55
         },
         "sections_frame_layout": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 12
+          "vecesVisto": 24
         },
         "continue_watching_child_adapter_hgv": {
           "clase": "GridView",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 21
+          "vecesVisto": 43
         },
         "layout_item_parent": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 33
+          "vecesVisto": 67
         },
         "layout_continue_watching_sub": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 33
+          "vecesVisto": 67
         },
         "img_cover_art_gradient": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 33
+          "vecesVisto": 67
         },
         "episodes_progress_bar": {
           "clase": "ProgressBar",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 33
+          "vecesVisto": 67
         },
         "txt_original_title": {
           "clase": "TextView",
@@ -562,7 +562,7 @@
             "El Mofles en Acapulco"
           ],
           "enfocable": false,
-          "vecesVisto": 24
+          "vecesVisto": 48
         },
         "continue_watching_child_adapter_title_textView": {
           "clase": "TextView",
@@ -571,28 +571,29 @@
             "Continúa Viendo"
           ],
           "enfocable": false,
-          "vecesVisto": 21
+          "vecesVisto": 43
         },
         "carousal_title": {
           "clase": "TextView",
           "textos": [
             "Mis canales favoritos",
-            "Mis grabaciones"
+            "Mis grabaciones",
+            "Por grabar"
           ],
           "enfocable": false,
-          "vecesVisto": 24
+          "vecesVisto": 48
         },
         "no_content_item_layout": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 24
+          "vecesVisto": 48
         },
         "background_layout": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 24
+          "vecesVisto": 48
         },
         "desc_view": {
           "clase": "TextView",
@@ -604,13 +605,13 @@
             "Añadí tus canales de TV favoritos desde la  guía de programación y accedé a ello"
           ],
           "enfocable": false,
-          "vecesVisto": 24
+          "vecesVisto": 48
         },
         "item_1": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 24
+          "vecesVisto": 48
         },
         "text_item1": {
           "clase": "TextView",
@@ -618,13 +619,13 @@
             "TV"
           ],
           "enfocable": false,
-          "vecesVisto": 12
+          "vecesVisto": 23
         },
         "item_2": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 24
+          "vecesVisto": 48
         },
         "text_item2": {
           "clase": "TextView",
@@ -632,22 +633,22 @@
             "TV"
           ],
           "enfocable": false,
-          "vecesVisto": 12
+          "vecesVisto": 23
         }
       },
       "focos": {
-        "home_tabs_top_menu_1": 72,
-        "home_tabs_top_menu_2": 12,
-        "home_tabs_top_menu_3": 47,
+        "home_tabs_top_menu_1": 76,
+        "home_tabs_top_menu_2": 14,
+        "home_tabs_top_menu_3": 60,
         "banners_scrolling_fragment_root": 3,
-        "home_tabs_top_menu_4": 49,
-        "home_tabs_top_menu_5": 27,
-        "home_tabs_top_menu_6": 8,
-        "home_tabs_top_menu_7": 17,
-        "home_tabs_top_menu_8": 14,
-        "home_tabs_top_menu_9": 5,
-        "home_tabs_top_menu_10": 7,
-        "avatar_image_card_bg": 2
+        "home_tabs_top_menu_4": 58,
+        "home_tabs_top_menu_5": 36,
+        "home_tabs_top_menu_6": 13,
+        "home_tabs_top_menu_7": 31,
+        "home_tabs_top_menu_8": 24,
+        "home_tabs_top_menu_9": 10,
+        "home_tabs_top_menu_10": 14,
+        "avatar_image_card_bg": 4
       },
       "pasos": [
         "entro con el perfil \"Administrador\"",
@@ -671,49 +672,49 @@
         "entro con el primer perfil",
         "no aparece la pantalla de error"
       ],
-      "ultimaVez": "2026-12-13T01:43:40.420Z"
+      "ultimaVez": "2026-12-13T02:06:55.341Z"
     },
     "auto-c0a05bfc": {
       "nombre": null,
       "conocida": false,
-      "visitas": 6,
+      "visitas": 7,
       "primeraVez": "2026-12-11T20:24:43.083Z",
       "ids": {
         "content": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 9
+          "vecesVisto": 13
         },
         "activity_notification_compose_view": {
           "clase": "ComposeView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 9
+          "vecesVisto": 13
         },
         "content_main": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 9
+          "vecesVisto": 13
         },
         "nav_host_fragment_content_main": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 9
+          "vecesVisto": 13
         },
         "splash_parent_layout": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 9
+          "vecesVisto": 13
         },
         "animation": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 9
+          "vecesVisto": 13
         },
         "img_logo": {
           "clase": "ImageView",
@@ -721,64 +722,65 @@
             "ImageView Content Description"
           ],
           "enfocable": false,
-          "vecesVisto": 9
+          "vecesVisto": 13
         }
       },
       "focos": {},
       "pasos": [
         "la app de Claro Video está abierta",
         "estoy en la pantalla de entrada",
-        "inicio sesión con \"qc_hntv_mx@outlook.com\""
+        "inicio sesión con \"qc_hntv_mx@outlook.com\"",
+        "inicio sesión con \"qc_hntv_pe@outlook.com\""
       ],
-      "ultimaVez": "2026-12-13T01:31:12.678Z"
+      "ultimaVez": "2026-12-13T02:01:10.354Z"
     },
     "landing": {
       "nombre": "landing",
       "conocida": true,
-      "visitas": 6,
+      "visitas": 7,
       "primeraVez": "2026-12-11T21:31:20.487Z",
       "ids": {
         "content": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 27
+          "vecesVisto": 30
         },
         "activity_notification_compose_view": {
           "clase": "ComposeView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 27
+          "vecesVisto": 30
         },
         "content_main": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 27
+          "vecesVisto": 30
         },
         "nav_host_fragment_content_main": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 27
+          "vecesVisto": 30
         },
         "welcomeScreen_Parent": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 27
+          "vecesVisto": 30
         },
         "parent_img_view": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 27
+          "vecesVisto": 30
         },
         "claro_image_view": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 27
+          "vecesVisto": 30
         },
         "landing_menu_title_label": {
           "clase": "TextView",
@@ -786,7 +788,7 @@
             "¡Todo lo que te gusta en un sólo lugar!"
           ],
           "enfocable": false,
-          "vecesVisto": 27
+          "vecesVisto": 30
         },
         "landing_menu_description_label": {
           "clase": "TextView",
@@ -794,7 +796,7 @@
             "El mejor contenido, canales de TV, películas y series."
           ],
           "enfocable": false,
-          "vecesVisto": 27
+          "vecesVisto": 30
         },
         "register_bt": {
           "clase": "Button",
@@ -802,7 +804,7 @@
             "REGÍSTRATE"
           ],
           "enfocable": true,
-          "vecesVisto": 27
+          "vecesVisto": 30
         },
         "signIn_bt": {
           "clase": "Button",
@@ -810,7 +812,7 @@
             "INICIA SESIÓN"
           ],
           "enfocable": true,
-          "vecesVisto": 27
+          "vecesVisto": 30
         },
         "watch_Free_bt": {
           "clase": "Button",
@@ -818,12 +820,12 @@
             "VER GRATIS"
           ],
           "enfocable": true,
-          "vecesVisto": 4
+          "vecesVisto": 7
         }
       },
       "focos": {
-        "register_bt": 21,
-        "signIn_bt": 6
+        "register_bt": 23,
+        "signIn_bt": 7
       },
       "pasos": [
         "estoy en la pantalla de entrada",
@@ -832,37 +834,37 @@
         "inicio sesión con \"qc_hntv_pe@outlook.com\"",
         "inicio sesión con \"qc_hntv_mx@outlook.com\""
       ],
-      "ultimaVez": "2026-12-13T01:31:22.656Z"
+      "ultimaVez": "2026-12-13T02:01:18.886Z"
     },
     "loginForm": {
       "nombre": "loginForm",
       "conocida": true,
-      "visitas": 19,
+      "visitas": 21,
       "primeraVez": "2026-12-11T21:31:32.779Z",
       "ids": {
         "content": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "activity_notification_compose_view": {
           "clase": "ComposeView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "content_main": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "nav_host_fragment_content_main": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "tabs_app_icon_image_view": {
           "clase": "ImageView",
@@ -870,7 +872,7 @@
             "ImageView Content Description"
           ],
           "enfocable": false,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "how_to_login__title_text": {
           "clase": "TextView",
@@ -878,13 +880,13 @@
             "Elige cómo iniciar sesión:"
           ],
           "enfocable": false,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "fragView": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "enter_email_text": {
           "clase": "TextView",
@@ -892,7 +894,7 @@
             "Inicia sesión con correo y contraseña:"
           ],
           "enfocable": false,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "emailIdText": {
           "clase": "TextView",
@@ -902,7 +904,7 @@
             "qc_hntv_pe@outlook.com"
           ],
           "enfocable": true,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "passwordtext": {
           "clase": "TextView",
@@ -910,13 +912,13 @@
             "Ingresa tu contraseña"
           ],
           "enfocable": true,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "password_tooltip": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 77
+          "vecesVisto": 84
         },
         "login_btn": {
           "clase": "Button",
@@ -924,7 +926,7 @@
             "SIGUIENTE"
           ],
           "enfocable": true,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "login_cancel": {
           "clase": "Button",
@@ -932,7 +934,7 @@
             "CANCELAR"
           ],
           "enfocable": true,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "forgot_password": {
           "clase": "Button",
@@ -940,13 +942,13 @@
             "¿Olvidaste tu contraseña?\nRecupérala aquí"
           ],
           "enfocable": true,
-          "vecesVisto": 80
+          "vecesVisto": 87
         },
         "email_tooltip": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 68
+          "vecesVisto": 73
         },
         "password_tooltip_textBox": {
           "clase": "TextView",
@@ -966,12 +968,12 @@
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 6
+          "vecesVisto": 9
         }
       },
       "focos": {
-        "emailIdText": 15,
-        "login_btn": 30,
+        "emailIdText": 17,
+        "login_btn": 35,
         "passwordtext": 35
       },
       "pasos": [
@@ -982,37 +984,37 @@
         "estoy en la home",
         "inicio sesión con \"qc_hntv_pe@outlook.com\""
       ],
-      "ultimaVez": "2026-12-13T01:31:49.288Z"
+      "ultimaVez": "2026-12-13T02:01:48.005Z"
     },
     "email": {
       "nombre": "email",
       "conocida": true,
-      "visitas": 9,
+      "visitas": 10,
       "primeraVez": "2026-12-11T21:31:37.674Z",
       "ids": {
         "content": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "activity_notification_compose_view": {
           "clase": "ComposeView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "content_main": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "nav_host_fragment_content_main": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "signIn_tabs_app_icon_image_view": {
           "clase": "ImageView",
@@ -1020,7 +1022,7 @@
             "ImageView Content Description"
           ],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "please_enter_email_text": {
           "clase": "TextView",
@@ -1028,7 +1030,7 @@
             "Ingresa tu correo electrónico"
           ],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "emailIdText": {
           "clase": "EditText",
@@ -1037,7 +1039,7 @@
             "qc_hntv_pe@outlook.com"
           ],
           "enfocable": true,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "next": {
           "clase": "Button",
@@ -1045,55 +1047,55 @@
             "SIGUIENTE"
           ],
           "enfocable": true,
-          "vecesVisto": 18
+          "vecesVisto": 20
         }
       },
       "focos": {
-        "emailIdText": 9,
-        "next": 9
+        "emailIdText": 10,
+        "next": 10
       },
       "pasos": [
         "inicio sesión con \"qc_hntv_mx@outlook.com\" y una contraseña inválida",
         "inicio sesión con \"qc_hntv_mx@outlook.com\"",
         "inicio sesión con \"qc_hntv_pe@outlook.com\""
       ],
-      "ultimaVez": "2026-12-13T01:31:33.440Z"
+      "ultimaVez": "2026-12-13T02:01:29.230Z"
     },
     "password": {
       "nombre": "password",
       "conocida": true,
-      "visitas": 9,
+      "visitas": 10,
       "primeraVez": "2026-12-11T21:31:44.200Z",
       "ids": {
         "content": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "activity_notification_compose_view": {
           "clase": "ComposeView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "content_main": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "nav_host_fragment_content_main": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "register_parent_layout": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "signIn_tabs_app_icon_image_view": {
           "clase": "ImageView",
@@ -1101,7 +1103,7 @@
             "ImageView Content Description"
           ],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "register_title_text": {
           "clase": "TextView",
@@ -1109,19 +1111,19 @@
             "Ingresa tu contraseña"
           ],
           "enfocable": false,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "password_register": {
           "clase": "EditText",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "showHideBtn": {
           "clase": "ImageButton",
           "textos": [],
           "enfocable": true,
-          "vecesVisto": 18
+          "vecesVisto": 20
         },
         "register": {
           "clase": "Button",
@@ -1129,67 +1131,67 @@
             "SIGUIENTE"
           ],
           "enfocable": true,
-          "vecesVisto": 18
+          "vecesVisto": 20
         }
       },
       "focos": {
-        "password_register": 9,
-        "register": 9
+        "password_register": 10,
+        "register": 10
       },
       "pasos": [
         "inicio sesión con \"qc_hntv_mx@outlook.com\" y una contraseña inválida",
         "inicio sesión con \"qc_hntv_mx@outlook.com\"",
         "inicio sesión con \"qc_hntv_pe@outlook.com\""
       ],
-      "ultimaVez": "2026-12-13T01:31:38.710Z"
+      "ultimaVez": "2026-12-13T02:01:34.616Z"
     },
     "tutorial": {
       "nombre": "tutorial",
       "conocida": true,
-      "visitas": 5,
+      "visitas": 6,
       "primeraVez": "2026-12-11T21:47:44.468Z",
       "ids": {
         "content": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 54
+          "vecesVisto": 65
         },
         "activity_notification_compose_view": {
           "clase": "ComposeView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 54
+          "vecesVisto": 65
         },
         "content_main": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 54
+          "vecesVisto": 65
         },
         "nav_host_fragment_content_main": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 54
+          "vecesVisto": 65
         },
         "playerContainer": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 54
+          "vecesVisto": 65
         },
         "bmp_content_frame": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 54
+          "vecesVisto": 65
         },
         "ad_container": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 54
+          "vecesVisto": 65
         },
         "btnVerTutorial": {
           "clase": "Button",
@@ -1197,7 +1199,7 @@
             "REPRODUCIR TUTORIAL"
           ],
           "enfocable": true,
-          "vecesVisto": 15
+          "vecesVisto": 18
         },
         "btnAccept": {
           "clase": "Button",
@@ -1205,7 +1207,7 @@
             "ACEPTAR"
           ],
           "enfocable": true,
-          "vecesVisto": 39
+          "vecesVisto": 47
         },
         "av_from_code": {
           "clase": "ImageView",
@@ -1215,15 +1217,15 @@
         }
       },
       "focos": {
-        "btnVerTutorial": 15,
-        "btnAccept": 39
+        "btnVerTutorial": 18,
+        "btnAccept": 47
       },
       "pasos": [
         "entro con el perfil \"Administrador\"",
         "paso el tutorial si aparece",
         "entro con el primer perfil"
       ],
-      "ultimaVez": "2026-12-13T01:32:41.710Z"
+      "ultimaVez": "2026-12-13T02:02:38.355Z"
     },
     "auto-abf319b6": {
       "nombre": null,
@@ -1628,88 +1630,222 @@
     "auto-e48214ce": {
       "nombre": null,
       "conocida": false,
-      "visitas": 1,
+      "visitas": 2,
       "primeraVez": "2026-12-13T01:41:11.800Z",
       "ids": {
         "content": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 3
+          "vecesVisto": 6
         },
         "activity_notification_compose_view": {
           "clase": "ComposeView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 3
+          "vecesVisto": 6
         },
         "content_main": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 3
+          "vecesVisto": 6
         },
         "nav_host_fragment_content_main": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 3
+          "vecesVisto": 6
         },
         "fragmentContainerView": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 6
+          "vecesVisto": 12
         },
         "bitmovinFragment": {
           "clase": "ViewGroup",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 3
+          "vecesVisto": 6
         },
         "bitmovinPlayerView": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 3
+          "vecesVisto": 6
         },
         "bmp_content_frame": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 3
+          "vecesVisto": 6
         },
         "bmp_shutter": {
           "clase": "View",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 3
+          "vecesVisto": 6
         },
         "ad_container": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 3
+          "vecesVisto": 6
         },
         "sub_view": {
           "clase": "FrameLayout",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 3
+          "vecesVisto": 6
         },
         "liveTvLoaderAnimation": {
           "clase": "ImageView",
           "textos": [],
           "enfocable": false,
-          "vecesVisto": 3
+          "vecesVisto": 6
         }
       },
       "focos": {},
       "pasos": [
         "navego al menú \"Mis contenidos\""
       ],
-      "ultimaVez": "2026-12-13T01:41:17.574Z"
+      "ultimaVez": "2026-12-13T02:04:29.721Z"
+    },
+    "auto-3b44a8ae": {
+      "nombre": null,
+      "conocida": false,
+      "visitas": 1,
+      "primeraVez": "2026-12-13T02:02:41.140Z",
+      "ids": {
+        "content": {
+          "clase": "FrameLayout",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "activity_notification_compose_view": {
+          "clase": "ComposeView",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "content_main": {
+          "clase": "ViewGroup",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "nav_host_fragment_content_main": {
+          "clase": "FrameLayout",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        }
+      },
+      "focos": {},
+      "pasos": [
+        "paso el tutorial si aparece"
+      ],
+      "ultimaVez": "2026-12-13T02:02:41.140Z"
+    },
+    "auto-58cfdd26": {
+      "nombre": null,
+      "conocida": false,
+      "visitas": 1,
+      "primeraVez": "2026-12-13T02:04:06.433Z",
+      "ids": {
+        "content": {
+          "clase": "FrameLayout",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "activity_notification_compose_view": {
+          "clase": "ComposeView",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "content_main": {
+          "clase": "ViewGroup",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "nav_host_fragment_content_main": {
+          "clase": "FrameLayout",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "systemDateAndTimeComposeView": {
+          "clase": "ComposeView",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "fragmentContainerView": {
+          "clase": "FrameLayout",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 2
+        },
+        "bitmovinFragment": {
+          "clase": "ViewGroup",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "bitmovinPlayerView": {
+          "clase": "FrameLayout",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "bmp_content_frame": {
+          "clase": "FrameLayout",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "bmp_shutter": {
+          "clase": "View",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "poster_image": {
+          "clase": "ImageView",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "ad_container": {
+          "clase": "FrameLayout",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "sub_view": {
+          "clase": "FrameLayout",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        },
+        "liveTvLoaderAnimation": {
+          "clase": "ImageView",
+          "textos": [],
+          "enfocable": false,
+          "vecesVisto": 1
+        }
+      },
+      "focos": {},
+      "pasos": [
+        "navego al menú \"TV en vivo\""
+      ],
+      "ultimaVez": "2026-12-13T02:04:06.433Z"
     }
   },
-  "updatedAt": "2026-12-13T01:43:40.420Z"
+  "updatedAt": "2026-12-13T02:06:55.341Z"
 }
