@@ -1,0 +1,34 @@
+STV_TATA | CV - PE 3.11.0 - OPE - Hisense - Reproducción - No se reproduce contenido VOD de catálogo
+
+PRIORIDAD: CRITICAL
+DISPOSITIVOS: STV_HISENSE
+REGIÓN: PE
+AMBIENTE: PROD
+VERSIÓN APP: 3.11.0
+S.O.: VIDAA
+CUENTA: qc_hntv_pe@outlook.com
+
+Description=>
+
+Se reporta que no es posible reproducir películas ni series del catálogo incluido en la suscripción de Claro Video en dispositivos Hisense con sistema operativo VIDAA.
+
+Análisis de traza: La traza adjunta no incluye un intento de reproducción de contenido de catálogo, por lo que se requiere adjuntar una traza específica. Como referencia, en la misma sesión los contenidos VOD que utilizan el sistema de protección de video (renta #516 y AddOn ATRESplayer #898) terminan en un error del reproductor indicando que ese sistema no es compatible con el dispositivo (#538, #540, #920 y #922), seguido de "No se pudo iniciar la reproducción" (#543 y #925).
+
+Evidencia visual: Pendiente.
+Traza: Pendiente de captura específica de catálogo. Referencia: https://drive.google.com/file/d/177wKREnn2sp3jnxWsb13MlyXLqpzU_nn/view?usp=share_link
+
+STEP BY STEP:
+
+1. Ingresar a la aplicación Claro Video.
+2. Iniciar sesión con una cuenta válida.
+3. Acceder al nodo Películas o Series.
+4. Seleccionar un contenido incluido en la suscripción.
+5. Seleccionar Reproducir.
+
+RESULTADO OBTENIDO:
+
+No se consigue iniciar la reproducción del contenido de catálogo.
+
+RESULTADO ESPERADO:
+
+La aplicación debe permitir reproducir correctamente el contenido de catálogo incluido en la suscripción.

@@ -1,0 +1,528 @@
+stv-001 | Acceso | A | Blocker | NA | Instalación APK - Revisar que se realice de forma correcta la instalación del apk
+stv-002 | Acceso | A | Blocker | NA | Instalación APK - Revisar que haya cambiado de versión por la instalada
+stv-003 | Acceso | A | Blocker | Usuario Nuevo | Registro - Desde formulario (correo valido)
+stv-004 | Acceso | A | Blocker | Usuario No Registrado | Registro - Ingresar una contraseña no valida
+stv-005 | Acceso | A | Blocker | Usuario No Registrado | Registro - Ingresar una contraseña valida
+stv-006 | Acceso | A | Blocker | Usuario Nuevo | Registro - Revisar el correcto funcionamiento de campo "Acepto los términos y condiciones"
+stv-007 | Acceso | A | Blocker | Usuario Nuevo | Registro - Revisar el correcto funcionamiento de botón "Términos y condiciones"
+stv-008 | Acceso | A | Blocker | Usuario Nuevo | Registro - Revisar el correcto funcionamiento de botón "Regístrate"
+stv-009 | Acceso | A | Blocker | Usuario Nuevo | Registro - Revisar el correcto funcionamiento de botón "Cancelar"
+stv-010 | Acceso | A | Blocker | Usuario Registrado | Log In - Ingreso a la aplicación Usuario y Contraseña (validos)
+stv-011 | Acceso | A | Blocker | Usuario Registrado | Log In - Ingreso a la aplicación Usuario y Contraseña (password no validos)
+stv-012 | Acceso | A | Blocker | Usuario Registrado | Log in - Revisar el correcto envío de recuperación de Contraseña (No usar cuentas de pruebas)
+stv-013 | Navegación | B | Critical | Usuario Registrado, | Tutorial - Revisar correcto inicio del tutorial de inicio de sesión por primera vez
+stv-014 | Navegación | B | Critical | Usuario Registrado | Tutorial - Revisar correcta finalización del tutorial de inicio de sesión por primera vez
+stv-015 | Perfiles | C | Critical | Usuario Registrado | Perfiles - Completar Datos del administrador (Solo Imagen)
+stv-016 | Perfiles | C | Blocker | Usuario Registrado | Perfiles - Completar Datos del administrador (Solo Nombre)
+stv-017 | Perfiles | C | Critical | Usuario Registrado | Perfiles - Revisar el correcto funcionamiento de botón "(+)" para agregar perfiles secundarios
+stv-018 | Perfiles | B | Blocker | Usuario Registrado | Perfiles - Crear primer perfil secundario (Datos completos)
+stv-019 | Perfiles | B | Blocker | Usuario Registrado | Perfiles - Crear segundo perfil secundario (Datos completos)
+stv-020 | Perfiles | B | Blocker | Usuario Registrado | Perfiles - Crear tercer perfil secundario (Datos completos)
+stv-021 | Perfiles | B | Critical | Usuario Registrado | Perfiles - Crear hasta el número máximo de 4 Perfiles secundarios(Datos completos)
+stv-022 | Perfiles | B | Blocker | Usuario Registrado | Perfiles - Ver que perfil Administrador se le pueda cambiar datos (nombre e imagen)
+stv-023 | Perfiles | B | Critical | Usuario Registrado | Perfiles - Ver que primer perfil secundario se le pueda cambiar datos (nombre e imagen)
+stv-024 | Perfiles | B | Critical | Usuario Registrado | Perfiles - Ver que segundo perfil secundario se le pueda cambiar datos (nombre e imagen)
+stv-025 | Perfiles | B | Critical | Usuario Registrado | Perfiles - Ver que tercer perfil secundario se le pueda cambiar datos (nombre e imagen)
+stv-026 | Perfiles | B | Critical | Usuario Registrado | Perfiles - Ver que cuarto perfil secundario se le pueda cambiar datos (nombre e imagen)
+stv-027 | Perfiles | B | Blocker | Usuario Registrado | Perfile - Revisar que con perfil secundario no se pueda Editar perfiles
+stv-028 | Perfiles | B | Critical | Usuario Registrado | Perfiles - Revisar que en pantalla "Cambiar imagen de perfil" no se muestren código fuente
+stv-029 | Reproducción | C | Blocker | Usuario Registrado, No Suscrito a AddOn Crunchyroll, Perfil Secundario | Reproducción - Revisar reproducción contenido en AddOn Crunchyroll (NO ACTIVO)
+stv-030 | Reproducción | C | Critical | Usuario Registrado, Suscrito a AddOn Crunchyroll, Perfil Secundario | Reproducción - Reproducir en perfil secundario AddOn Crunchyroll (ACTIVO)
+stv-031 | Reproducción | B | Critical | Usuario Registrado, Suscrito a AddOn Universal+, Perfil Secundario | Reproducción - Revisar correcta reproducir de Canal Líneal de Paga (Universal+) con perfil secundario (Contratado)
+stv-032 | Reproducción | B | Blocker | Usuario Registrado, No Suscrito a AddOn Universal+, Perfil Secundario | Reproducción - Revisar correcta reproducir de Canal Líneal de Paga (Universal+) con perfil secundario (No contratado) - Alerta por CC
+stv-033 | Reproducción | B | Blocker | Usuario Registrado, No Suscrito a AddOn Universal+, Perfil Secundario | Reproducción - Revisar correcta reproducción de Canal Líneal de Paga (Universal+) con perfil secundario (No contratado) - Tarjeta de contratación
+stv-034 | Perfiles | C | Blocker | Usuario Registrado | Perfiles - Eliminar Un Perfil
+stv-035 | Perfiles | C | Blocker | Usuario Registrado | Perfiles - Eliminar Dos Perfiles
+stv-036 | Perfiles | C | Blocker | Usuario Registrado | Perfiles - Eliminar Tres Perfiles
+stv-037 | Perfiles | C | Blocker | Usuario Registrado | Perfiles - Eliminar Cuatro Perfiles (Dejar solo Administrador)
+stv-038 | Navegación | B | Critical | Usuario Registrado | Nodo Inicio - Carrusel Súperdestacados
+stv-039 | Navegación | B | Critical | Usuario Registrado | Nodo Inicio - Carrusel Súperdestacados, Revisar la correcta circularidad con anillo direccional del RCU en Carrusel
+stv-040 | Navegación | B | Critical | Usuario Registrado | Nodo Inicio - Carrusel Súperdestacados, Revisar que se cambie de contenido de forma automatica
+stv-041 | Navegación | B | Critical | Usuario Registrado | Nodo Inicio - Revisar que no se muestren N/A
+stv-042 | Navegación | B | Critical | Usuario Registrado | Nodo Inicio - Todos los Banners del carrusel superdestacados deben ser accionables
+stv-043 | Navegación | B | Critical | Usuario Registrado | Nodo Inicio - Carruseles
+stv-044 | Navegación | B | Critical | Usuario Registrado | Nodo Inicio/Carruseles, Revisar la correcta circularidad con anillo direccional del RCU en nodo
+stv-045 | Navegación | B | Blocker | Usuario Registrado | Nodo Inicio/Carrusel Alquileres, Revisar la correcta navegación con RCU boton Back (<---)
+stv-046 | Navegación | C | Critical | Usuario Registrado | Nodo Inicio/Carrusel Premium - Revisar que carrusel esta completo
+stv-047 | Navegación | C | Blocker | Usuario Registrado | Nodo Inicio/Carrusel Premium - Revisar que al entrar a un addon se pueda regresar a nodo inicio con botón Back del RCU cargando la última acción reali
+stv-048 | Navegación | C | Critical | Usuario Registrado | Nodo Inicio/Carrusel Premium - Revisar que c/u de los AddOns tengan sus chapitas correspondientes
+stv-049 | Navegación | C | Critical | Usuario Registrado | Nodo Inicio/Carrusel Premium - Revisar que c/u de los AddOns tengan sus Banners correspondientes
+stv-050 | Navegación | B | Critical | Usuario Registrado, no estar suscrito a ningun AddOn disponible | Nodo inicio/Carrusel Premium - Revisar el correcto ingreso a cada addon disponible en CV (sin suscripciones)
+stv-051 | Navegación | C | Critical | Usuario Registrado | Nodo Películas - Revisar que c/u de los carruseles están completos
+stv-052 | Navegación | C | Critical | Usuario Registrado | Nodo Películas - Revisar que c/u de los subnodos muestran contenidos
+stv-053 | Navegación | C | Critical | Usuario Registrado | Nodo Películas - Revisar que c/u de los subnodos muestre su contorno selector al posicionarse en ellos
+stv-054 | Navegación | C | Critical | Usuario Registrado | Nodo Películas - Revisar correcta función de subnodo "Ciencia Ficción"
+stv-055 | Navegación | C | Critical | Usuario Registrado | Nodo Películas - Revisar que al navegar en el nodo no debe incluir código fuente visible
+stv-056 | Navegación | C | Critical | Usuario Registrado | Nodo Películas- Revisar la correcta circularidad con anillo direccional del RCU en nodo
+stv-057 | Navegación | B | Blocker | Usuario Registrado | Nodo-Películas- Revisar el correcto funcionamiento del RCU botón Back (<---)
+stv-058 | Navegación | C | Critical | Usuario Registrado | Nodo Series -Revisar que c/u de los carruseles están completos
+stv-059 | Navegación | B | Critical | Usuario Registrado | Nodo Series -Revisar que c/u de los subnodos muestran contenidos
+stv-060 | Navegación | B | Critical | Usuario Registrado | Nodo Series - Revisar que al navegar en el nodo no debe incluir llaves
+stv-061 | Navegación | B | Critical | Usuario Registrado | Nodo Series- Revisar la correcta circularidad con anillo direccional del RCU en nodo
+stv-062 | Navegación | B | Blocker | Usuario Registrado | Nodo Series- Revisar el correcto funcionamiento del RCU botón Back (<---)
+stv-063 | Navegación | B | Critical | Usuario Registrado | Nodo Series - Revisar el contorno selector al posicionarse en subnodos
+stv-064 | Navegación | B | Critical | Usuario Registrado | Nodo Series - Revisar correcta función de subnodo "Ciencia Ficción"
+stv-065 | Navegación | C | Critical | Usuario Registrado, Suscrito/ No suscrito a Addon Kids | Nodo - Kids -Revisar que c/u de los carruseles están completos
+stv-066 | Navegación | C | Critical | Usuario Registrado, Suscrito/ No suscrito a Addon Kids | Nodo - Kids -Revisar que c/u de los subnodos muestran contenidos
+stv-067 | Navegación | C | Critical | Usuario Registrado, Suscrito/ No suscrito a Addon Kids | Nodo Kids - Revisar que al navegar en el nodo no debe incluir código fuente visible
+stv-068 | Navegación | C | Critical | Usuario Registrado, Suscrito/ No suscrito a Addon Kids | Nodo Kids - Revisar la correcta circularidad con anillo direccional del RCU en nodo
+stv-069 | Navegación | C | Blocker | Usuario Registrado, Suscrito/ No suscrito a Addon Kids | Nodo Kids- Revisar el correcto funcionamiento del RCU botón Back (<---)
+stv-070 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Revisar que c/u de los carruseles están completos (Solo en regiones disponibles y funcionales)
+stv-071 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Revisar que los carruseles que tengan subnodos muestran contenidos c/u
+stv-072 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Revisar que visualmente c/u de los carruceles se muestran alineados
+stv-073 | Navegación | B | Blocker | Usuario Registrado | Nodo Mis Contenidos - Agregar contenido de "Mis alquileres" (Funcion)
+stv-074 | Navegación | B | Blocker | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido de "Mis alquileres" (Función)
+stv-075 | Navegación | B | Critical | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido de "Mis alquileres" (Com. Pop up correcta)
+stv-076 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Mis alquileres vacio: mensaje y CTAs
+stv-077 | Navegación | C | Blocker | Usuario Registrado | Nodo Mis Contenidos - Agregar contenido de "Continuar viendo" (Función)
+stv-078 | Navegación | C | Blocker | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido de "Continuar viendo" (Función)
+stv-079 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido de "Continuar viendo" (Com. Pop up correcta)
+stv-080 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Continuar viendo vacio: mensaje y CTAs
+stv-081 | Navegación | C | Blocker | Usuario Registrado | Nodo Mis Contenidos - Agregar contenido a "Mi lista" (Función)
+stv-082 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Agregar contenido a "Mi lista" (Com. Pop up correcta)
+stv-083 | Navegación | C | Blocker | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido a "Mi lista" (Función)
+stv-084 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido a "Mi lista" (Com. Pop up correcta)
+stv-085 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Mi lista vacio: mensaje y CTAs
+stv-086 | Navegación | C | Blocker | Usuario Registrado | Nodo Mis Contenidos - Agregar contenido de "Mis grabaciones" (Función)
+stv-087 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Agregar contenido de "Mis grabaciones" (Com. Pop up correcta)
+stv-088 | Navegación | C | Blocker | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido de "Mis grabaciones" (Función)
+stv-089 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido de "Mis grabaciones" (Com. Pop up correcta)
+stv-090 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Mis grabaciones vacio: mensaje y CTAs
+stv-091 | Navegación | C | Blocker | Usuario Registrado | Nodo Mis Contenidos - Agregar contenido a "Por grabar" (Función)
+stv-092 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Agregar contenido a "Por grabar" (Com. Pop up correcta)
+stv-093 | Navegación | C | Blocker | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido de "Por grabar" (Función)
+stv-094 | Navegación | B | Critical | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido de "Por grabar" (Com. Pop up correcta)
+stv-095 | Navegación | B | Critical | Usuario Registrado | Nodo Mis Contenidos - Por grabar vacio: mensaje y CTAs
+stv-096 | Navegación | B | Blocker | Usuario Registrado | Nodo - Mis Contenidos - Agregar contenido a "Mis canales favoritos" (Función)
+stv-097 | Navegación | B | Critical | Usuario Registrado | Nodo Mis Contenidos - Agregar contenido a "Mis canales favoritos" (Com. Pop up correcta)
+stv-098 | Navegación | B | Blocker | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido de "Mis canales favoritos" (Función)
+stv-099 | Navegación | B | Critical | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido de "Mis canales favoritos" (Com. Pop up correcta)
+stv-100 | Navegación | B | Critical | Usuario Registrado | Nodo Mis Contenidos - Mis canales favoritos vacio: mensaje y CTAs
+stv-101 | Navegación | B | Blocker | Usuario Registrado | Nodo Mis Contenidos - Agregar contenido a "Recordatorios" (Función)
+stv-102 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Agregar contenido a "Recordatorios" (Com. Pop up correcta)
+stv-103 | Navegación | A | Blocker | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido de "Recordatorios" (Función)
+stv-104 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Eliminar contenido de "Recordatorios" (Com. Pop up correcta)
+stv-105 | Navegación | C | Critical | Usuario Registrado | Nodo Mis Contenidos - Recordatorios vacio: mensaje y CTAs
+stv-106 | Navegación | B | Blocker | Usuario Registrado | Nodo Inicio - Agregar contenido de "mi lista" (Función)
+stv-107 | Navegación | C | Critical | Usuario Registrado | Nodo Inicio - Agregar contenido de "mi lista" (Com. Pop up correcta)
+stv-108 | Navegación | A | Blocker | Usuario Registrado | Nodo Inicio - Eliminar contenido de "mi lista" (Función)
+stv-109 | Navegación | C | Critical | Usuario Registrado | Nodo Inicio - Eliminar contenido de "mi lista" (Com. Pop up correcta)
+stv-110 | Navegación | C | Blocker | Usuario Registrado | Nodo Inicio - Agregar contenido de "Continuar Viendo" (Función)
+stv-111 | Navegación | A | Blocker | Usuario Registrado | Nodo Inicio - Eliminar contenido de "Continuar Viendo" (Función)
+stv-112 | Navegación | C | Critical | Usuario Registrado | Nodo Inicio - Eliminar contenido de "Continuar Viendo" (Com. Pop up correcta)
+stv-113 | Navegación | C | Critical | Usuario Registrado, Usuario no suscrito a AddOns | Plan Selector - Verificar que tenga todas las ofertas disponibles, texto correcto y botones (Contratación y ¿Qué Incluye?)
+stv-114 | Navegación | C | Critical | Usuario Registrado | Landing Comercial - Verificar los addOns tengan comunicación correcta
+stv-115 | Navegación | C | Blocker | Usuario Registrado, Usuario no suscrito a AddOns | Landing Comercial -Verificar que los addOns tengan botón de contratación
+stv-116 | Navegación | C | Critical | Usuario Registrado sin metodos de pago | Selector de MDP - Verificar que selector de MDP se muestre opción para agregar metodo de pago
+stv-117 | Navegación | C | Blocker | Usuario Registrado sin metodos de pago | Selector de MDP - Verificar que el selector de MDP envíe a las ventanas correspondientes
+stv-118 | Navegación | C | Blocker | Usuario Registrado con metodo de pago | Selector de MDP - Verificar que el selector de MDP muestre el foco de selección
+stv-119 | Navegación | C | Blocker | Usuario Registrado con metodo de pago | Selector de MDP - Verificar que el selector de MDP muestre la opción de pago agregado
+stv-120 | Transacción | A | Blocker | Usuario Registrado con metodo de pago variable | Renta
+stv-121 | Transacción | A | Blocker | Usuario Registrado con metodo de pago fijo | Renta (MDP Fijo)
+stv-122 | Transacción | A | Critical | Usuario Registrado con metodo de pago no fijo | Renta (Sin MDP) - Verificar que aparezca opción para agregar MDP
+stv-123 | Transacción | B | Critical | Usuario Registrado con metodo de pago agregado | Renta (LIMITE DE RENTAS)
+stv-124 | Reproducción | B | Critical | Usuario Registrado con metodo de pago agregado | Alquilar - Revisar correcto funcionamiento de botón cancelar
+stv-125 | Reproducción | A | Blocker | Usuario Registrado con metodo de pago agregado | Alquilar - Revisar correcto funcionamiento de botón reproducir
+stv-126 | Reproducción | A | Blocker | Usuario Registrado con metodo de pago agregado | Alquilar - Reproducir inmediatamente después de la Renta
+stv-127 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a HBO | Suscripcion HBO - desde Vcard
+stv-128 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a HBO | Suscripcion HBO - desde Canal Lineal (Tarjeta de contratación esto varía por región)
+stv-129 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a HBO | Suscripcion HBO - desde Canal Lineal (Comunicación por Call Center esto varía por región)
+stv-130 | Transacción | B | Blocker | Usuario Registrado, No Suscrito a HBO | Suscripción HBO - desde Carrusel Home
+stv-131 | Transacción | B | Blocker | Usuario Registrado, No Suscrito a HBO | Suscripción HBO - desde sección "Recomendados"
+stv-132 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a HBO | Suscripción HBO - desde el buscador
+stv-133 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Edye | Suscripcion Edye - desde Vcard
+stv-134 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Edye | Suscripcion Edye - desde Canal Lineal (Tarjeta de contratación esto varía por región)
+stv-135 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Edye | Suscripcion Edye - desde Canal Lineal (Comunicación por Call Center esto varía por región)
+stv-136 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Edye | Suscripción Edye - desde Carrusel Home
+stv-137 | Transacción | C | Critical | Usuario Registrado, No Suscrito a Edye | Suscripción Edye - desde sección "Recomendados"
+stv-138 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Edye | Suscripción Edye - desde el buscador
+stv-139 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Universal + | Suscripcion Universal+ - desde Vcard
+stv-140 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Universal + | Suscripcion Universal+ - desde Canal Lineal (Tarjeta de contratación esto varía por región)
+stv-141 | Transacción | C | Critical | Usuario Registrado, No Suscrito a Universal + | Suscripcion Universal - desde Canal Lineal (Comunicación por Call Center esto varía por región)
+stv-142 | Transacción | B | Blocker | Usuario Registrado, No Suscrito a Universal + | Suscripción Universal+ - desde Carrusel Home
+stv-143 | Transacción | C | Critical | Usuario Registrado, No Suscrito a Universal + | Suscripción Universal+ - desde sección "Recomendados"
+stv-144 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Universal + | Suscripción Universal+ - desde el buscador
+stv-145 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Picardía Nacional | Suscripcion Pícardía Nacional - desde Vcard
+stv-146 | Transacción | B | Blocker | Usuario Registrado, No Suscrito a Picardía Nacional | Suscripción Pícardía Nacional - desde Carrusel Home
+stv-147 | Transacción | C | Critical | Usuario Registrado, No Suscrito a Picardía Nacional | Suscripción Pícardía Nacional - desde sección "Recomendados"
+stv-148 | Transacción | A | Blocker | Usuario Registrado, No Suscrito a Picardía Nacional | Suscripción Pícardía Nacional - desde el buscador
+stv-149 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Qello Concerts | Suscripcion Qello Concerts - desde Vcard
+stv-150 | Transacción | A | Blocker | Usuario Registrado, No Suscrito a Qello Concerts | Suscripción Qello Concerts - desde Carrusel Home
+stv-151 | Transacción | C | Critical | Usuario Registrado, No Suscrito a Qello Concerts | Suscripción Qello Concerts - desde sección "Recomendados"
+stv-152 | Transacción | A | Blocker | Usuario Registrado, No Suscrito a Qello Concerts | Suscripción Qello Concerts - desde el buscador
+stv-153 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Stingray Karaoke | Suscripcion Stingray Karaoke - desde Vcard
+stv-154 | Transacción | B | Blocker | Usuario Registrado, No Suscrito a Stingray Karaoke | Suscripción Stingray Karaoke - desde Carrusel Home
+stv-155 | Transacción | C | Critical | Usuario Registrado, No Suscrito a Stingray Karaoke | Suscripción Stingray Karaoke - desde sección "Recomendados"
+stv-156 | Transacción | B | Blocker | Usuario Registrado, No Suscrito a Stingray Karaoke | Suscripción Stingray Karaoke - desde el buscador
+stv-157 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a ATRESplayer | Suscripcion ATRESplayer - desde Vcard
+stv-158 | Transacción | C | Critical | Usuario Registrado, No Suscrito a ATRESplayer | Suscripcion ATRESplayer- desde Canal Lineal (Tarjeta de contratación esto varía por región)
+stv-159 | Transacción | C | Critical | Usuario Registrado, No Suscrito a ATRESplayer | Suscripcion ATRESplayer - desde Canal Lineal (Comunicación por Call Center esto varía por región)
+stv-160 | Transacción | B | Blocker | Usuario Registrado, No Suscrito a ATRESplayer | Suscripción ATRESplayer - desde Carrusel Home
+stv-161 | Transacción | B | Blocker | Usuario Registrado, No Suscrito a ATRESplayer | Suscripción ATRESplayer - desde sección "Recomendados"
+stv-162 | Transacción | C | Critical | Usuario Registrado, No Suscrito a ATRESplayer | Suscripción ATRESplayer - desde el buscador
+stv-163 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a RTVE PLAY+ | Suscripcion RTVE play+ - desde Vcard
+stv-164 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a RTVE PLAY+ | Suscripcion RTVE play+ - desde Canal Lineal (Tarjeta de contratación esto varía por región)
+stv-165 | Transacción | C | Critical | Usuario Registrado, No Suscrito a RTVE PLAY+ | Suscripcion RTVE play+ - desde Canal Lineal (Comunicación por Call Center esto varía por región)
+stv-166 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a RTVE PLAY+ | Suscripción RTVE play+ - desde Carrusel Home
+stv-167 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a RTVE PLAY+ | Suscripción RTVE play+ - desde sección "Recomendados"
+stv-168 | Transacción | C | Critical | Usuario Registrado, No Suscrito a RTVE PLAY+ | Suscripción RTVE play+ - desde el buscador
+stv-169 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a MGM | Suscripcion MGM+ - desde Vcard
+stv-170 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a MGM | Suscripción MGM+ - desde Carrusel Home
+stv-171 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a MGM | Suscripción MGM+ - desde sección "Recomendados"
+stv-172 | Transacción | C | Critical | Usuario Registrado, No Suscrito a MGM | Suscripción MGM+ - desde el buscador
+stv-173 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Sony One | Suscripcion Sony One - desde Vcard
+stv-174 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Sony One | Suscripcion Sony one - desde Canal Lineal (Tarjeta de contratación esto varía por región)
+stv-175 | Transacción | C | Critical | Usuario Registrado, No Suscrito a Sony One | Suscripcion Sony one - desde Canal Lineal (Comunicación por Call Center esto varía por región)
+stv-176 | Transacción | C | Critical | Usuario Registrado, No Suscrito a Sony One | Suscripción Sony One - desde Carrusel Home
+stv-177 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Sony One | Suscripción Sony One - desde sección "Recomendados"
+stv-178 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Sony One | Suscripción Sony One - desde el buscador
+stv-179 | Transacción | C | Blocker | Usuario Registrado, No Suscrito a Crunchyroll | Suscripcion Crunchyroll - desde Vcard
+stv-180 | Transacción | B | Blocker | Usuario Registrado, No Suscrito a Crunchyroll | Suscripción Crunchyroll - desde Carrusel Home
+stv-181 | Transacción | B | Blocker | Usuario Registrado, No Suscrito a Crunchyroll | Suscripción Crunchyroll - desde sección "Recomendados"
+stv-182 | Transacción | C | Critical | Usuario Registrado, No Suscrito a Crunchyroll | Suscripción Crunchyroll - desde el buscador
+stv-183 | Navegación | C | Critical | Usuario registrado, Usuario Suscrito al HBO | HBO - Verificar que el carrusel Continua Viendo aparezca
+stv-184 | Navegación | C | Blocker | Usuario registrado, Usuario Suscrito al HBO | HBO - Eliminar contenido de "Continua Viendo" (Función)
+stv-185 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a HBO | HBO - Revisar circularidad de anillo direccional del RCU dentro del AddOn
+stv-186 | Navegación | C | Blocker | Usuario registrado Suscrito/No suscrito a HBO | HBO - Revisar funcionamiento de boton back del RCU dentro del AddOn
+stv-187 | Navegación | B | Critical | Usuario registrado, Suscrito a Edye | Edye - Verificar que el carrusel Continua Viendo aparezca
+stv-188 | Navegación | C | Blocker | Usuario registrado, Suscrito a Edye | Edye - Eliminar contenido de "Continua Viendo" (Función)
+stv-189 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a Edye | Edye - Revisar circularidad de anillo direccional del RCU dentro del AddOn
+stv-190 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a Edye | Edye - Revisar funcionamiento de boton back del RCU dentro del AddOn
+stv-191 | Navegación | B | Critical | Usuario registrado, Usuario Suscrito al Picardía Nacional | Picardía Nacional - Verificar que el carrusel Continua Viendo aparezca
+stv-192 | Navegación | C | Blocker | Usuario registrado, Usuario Suscrito al Picardía Nacional | Picardía Nacional - Eliminar contenido de "Continua Viendo" (Función)
+stv-193 | Navegación | A | Blocker | Usuario registrado, Suscrito/No suscrito a Picardía Nacional | Picardía Nacional - Revisar circularidad de anillo direccional del RCU dentro del AddOn
+stv-194 | Navegación | A | Blocker | Usuario registrado, Suscrito/No suscrito a Picardía Nacional | Picardía Nacional - Revisar funcionamiento de boton back del RCU dentro del AddOn
+stv-195 | Navegación | C | Critical | Usuario registrado, Suscrito a Stingray Karaoke | Stingray Karaoke - Verificar que el carrusel Continua Viendo aparezca
+stv-196 | Navegación | C | Blocker | Usuario registrado, Suscrito a Stingray Karaoke | Stingray Karaoke - Eliminar contenido de "Continua Viendo" (Función)
+stv-197 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a Stingray Karaoke | Stingray Karaoke - Revisar circularidad de anillo direccional del RCU dentro del AddOn
+stv-198 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a Stingray Karaoke | Stingray Karaoke - Revisar funcionamiento de boton back del RCU dentro del AddOn
+stv-199 | Navegación | C | Critical | Usuario registrado, Suscrito a Qello Concerts | Qello Concerts - Verificar que el carrusel Continua Viendo aparezca
+stv-200 | Navegación | C | Blocker | Usuario registrado, Suscrito a Qello Concerts | Qello Concerts - Eliminar contenido de "Continua Viendo" (Función)
+stv-201 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a Qello Concerts | Qello Concerts - Revisar circularidad de anillo direccional del RCU dentro del AddOn
+stv-202 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a Qello Concerts | Qello Concerts - Revisar funcionamiento de boton back del RCU dentro del AddOn
+stv-203 | Navegación | C | Critical | Usuario registrado, Suscrito a ATRESplayer | Atresplayer - Verificar que el carrusel Continua Viendo aparezca
+stv-204 | Navegación | C | Blocker | Usuario registrado, Suscrito a ATRESplayer | Atresplayer - Eliminar contenido de "Continua Viendo" (Función)
+stv-205 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a ATRESplayer | Atresplayer - Revisar circularidad de anillo direccional del RCU dentro del AddOn
+stv-206 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a ATRESplayer | Atresplayer - Revisar funcionamiento de boton back del RCU dentro del AddOn
+stv-207 | Navegación | C | Critical | Usuario registrado, Suscrito a RTVE | RTVE - Verificar que el carrusel Continua Viendo aparezca
+stv-208 | Navegación | C | Blocker | Usuario registrado, Suscrito a RTVE | RTVE - Eliminar contenido de "Continua Viendo" (Función)
+stv-209 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a RTVE | RTVE - Revisar circularidad de anillo direccional del RCU dentro del AddOn
+stv-210 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a RTVE | RTVE - Revisar funcionamiento de boton back del RCU dentro del AddOn
+stv-211 | Navegación | C | Critical | Usuario registrado, Suscrito a MGM+ | MGM+ - Verificar que el carrusel Continua Viendo aparezca
+stv-212 | Navegación | C | Blocker | Usuario registrado, Suscrito a MGM+ | MGM+ - Eliminar contenido de "Continua Viendo" (Función)
+stv-213 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a MGM+ | MGM+ - Revisar circularidad de anillo direccional del RCU dentro del AddOn
+stv-214 | Navegación | C | Blocker | Usuario registrado, Suscrito/No suscrito a MGM+ | MGM+ - Revisar funcionamiento de boton back del RCU dentro del AddOn
+stv-215 | Navegación | B | Critical | Usuario registrado, Suscrito a Sony One | Sony one - Verificar que el carrusel Continua Viendo aparezca
+stv-216 | Navegación | C | Blocker | Usuario registrado, Suscrito a Sony One | Sony one - Eliminar contenido de "Continua Viendo" (Función)
+stv-217 | Navegación | A | Blocker | Usuario registrado, Suscrito/No suscrito a Sony one | Sony one - Revisar circularidad de anillo direccional del RCU dentro del AddOn
+stv-218 | Navegación | A | Blocker | Usuario registrado, Suscrito/No suscrito a Sony one | Sony one - Revisar funcionamiento de boton back del RCU dentro del AddOn
+stv-219 | Navegación | B | Critical | Usuario registrado, Suscrito a Universal+ | Universal+ - Verificar que el carrusel Continua Viendo aparezca
+stv-220 | Navegación | C | Blocker | Usuario registrado, Suscrito a Universal+ | Universal+ - Eliminar contenido de "Continua Viendo" (Función)
+stv-221 | Navegación | A | Blocker | Usuario registrado, Suscrito/No suscrito a Universal+ | Universal+ - Revisar circularidad de anillo direccional del RCU dentro del AddOn
+stv-222 | Navegación | A | Blocker | Usuario registrado, Suscrito/No suscrito a Universal+ | Universal+ - Revisar funcionamiento de boton back del RCU dentro del AddOn
+stv-223 | Navegación | B | Critical | Usuario registrado, Suscrito a Crunchyroll | Crunchyroll - Verificar que el carrusel Continua Viendo aparezca
+stv-224 | Navegación | C | Blocker | Usuario registrado, Suscrito a Crunchyroll | Crunchyroll - Eliminar contenido de "Continua Viendo" (Función)
+stv-225 | Navegación | A | Blocker | Usuario registrado, Suscrito/No suscrito a Crunchyroll | Crunchyroll - Revisar circularidad de anillo direccional del RCU dentro del AddOn
+stv-226 | Navegación | A | Blocker | Usuario registrado, Suscrito/No suscrito a Crunchyroll | Crunchyroll - Revisar funcionamiento de boton back del RCU dentro del AddOn
+stv-227 | Reproducción | A | Blocker | Usuario registrado, Usuario Suscrito a Claro video | Cátalogo - Revisar repoducción de Película
+stv-228 | Reproducción | A | Blocker | Usuario registrado, Usuario Suscrito Claro video | Cátalogo Serie (1er Episodio, Fin Player, Reproducción automática Siguiente episodio)
+stv-229 | Reproducción | A | Blocker | Usuario registrado, Usuario Suscrito a HBO | HBO - Revisar reproducción de Película
+stv-230 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a HBO | HBO - No permitir reproducción de pelicula sin suscripción activa
+stv-231 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a HBO | HBO Revisar reproducción de Serie (1er Episodio, Fin Player, Reproducción automática Siguiente episodio)
+stv-232 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a HBO | HBO - No permitir reproducción de serie sin suscripción activa
+stv-233 | Reproducción | A | Blocker | Usuario registrado, Usuario Suscrito a Universal+ | Universal+ - Revisar reproducción de Película
+stv-234 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a Universal+ | Universal+ - No permitir reproducción de pelicula sin suscripción activa
+stv-235 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a Universal+ | Universal+ Revisar reproducción de Serie (1er Episodio, Fin Player, Reproducción automática Siguiente episodio)
+stv-236 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a Universal+ | Universal+ - No permitir reproducción de serie sin suscripción activa
+stv-237 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a Edye | Edye - Revisar reproducción de Serie (1er Episodio, Fin Player, Reproducción automática Siguiente episodio)
+stv-238 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a Edye | Edye - No permitir reproducción de serie sin suscripción activa
+stv-239 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a Picardía Nacional | Picardía Nacional - Revisar reproducción de Película
+stv-240 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a Picardía Nacional | Picardía Nacional - No permitir reproducción de pelicula sin suscripción activa
+stv-241 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a Qello Concerts | Qello Concerts - Revisar reproducción de contenido
+stv-242 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a Qello Concerts | Qello Concerts - No permitir reproducción de contenido sin suscripción activa
+stv-243 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a Stingray Karaoke | Stingray Karaoke - Revisar reproducción de contenido
+stv-244 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a Stingray Karaoke | Stingray Karaoke - No permitir reproducción de contenido sin suscripción activa
+stv-245 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a Atresplayer | Atresplayer - Revisar reproducción de Película
+stv-246 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a Atresplayer | Atresplayer - No permitir reproducción de pelicula sin suscripción activa
+stv-247 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a Atresplayer | Atresplayer - Revisar reproducción de Serie (1er Episodio, Fin Player, Reproducción automática Siguiente episodio)
+stv-248 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a Atresplayer | Atresplayer - No permitir reproducción de serie sin suscripción activa
+stv-249 | Reproducción | A | Blocker | Usuario registrado, Usuario Suscrito a Sony One | Sony One - Revisar reproducción de Película
+stv-250 | Reproducción | B | Blocker | Usuario registrado, Usuario no Suscrito a Sony One | Sony One - No permitir reproducción de pelicula sin suscripción activa
+stv-251 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a Sony One | Sony One - Revisar reproducción de Serie (1er Episodio, Fin Player, Reproducción automática Siguiente episodio)
+stv-252 | Reproducción | B | Blocker | Usuario registrado, Usuario no Suscrito a Sony One | Sony One - No permitir reproducción de serie sin suscripción activa
+stv-253 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a MGM+ | MGM+ - Revisar reproducción de Película
+stv-254 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a MGM+ | MGM+ - No permitir reproducción de pelicula sin suscripción activa
+stv-255 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a MGM+ | MGM+ - Revisar reproducción de Serie (1er Episodio, Fin Player, Reproducción automática Siguiente episodio)
+stv-256 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a MGM+ | MGM+ - No permitir reproducción de serie sin suscripción activa
+stv-257 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a RTVE | RTVE - Revisar reproducción de Película
+stv-258 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a RTVE | RTVE - No permitir reproducción de pelicula sin suscripción activa
+stv-259 | Reproducción | C | Blocker | Usuario registrado, Usuario Suscrito a RTVE | RTVE - Revisar reproducción de Serie (1er Episodio, Fin Player, Reproducción automática Siguiente episodio)
+stv-260 | Reproducción | C | Blocker | Usuario registrado, Usuario no Suscrito a RTVE | RTVE - No permitir reproducción de serie sin suscripción activa
+stv-261 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Revisar la mejora de calidad de imagen (Low a HD) al reproducir canales lineales
+stv-262 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal lineal - Revisar la estabilidad de la imagen en reproducción
+stv-263 | Rep. Canal Líneal | A | Blocker | Usuario registrado, Suscrito a canales premium | Canal lineal - Revisar que en multiples Canales se de reproducción
+stv-264 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Revisar que la informacion de la programacion sea la correcta y se encuentre alineada a lo transmitido en vivo en la EPG
+stv-265 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Revisar que Logos e imagenes se muestren de manera correcta
+stv-266 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Revisar funcionamiento de boton back del RCU dentro del nodo
+stv-267 | Rep. Canal Líneal | A | Blocker | Usuario registrado, Perfil secundario, Suscrito a canales premium | Canal lineal - Revisar que en multiples Canales se de reproducción con perfil secundario
+stv-268 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Verificar que, al reproducir un canal lineal gratuito, salir de la sección LiveTV y regresar mantenga la reproducción del último canal 
+stv-269 | Rep. Canal Líneal | A | Blocker | Usuario registrado, Perfil secundario, Suscrito a canales premium | Canal lineal - Verificar que en perfil secundario, al reproducir un canal lineal de paga, salir de la sección LiveTV y regresar mantenga la reproducci
+stv-270 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Revisar la reproducción de un canal lineal por lo menos 5 minutos
+stv-271 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Revisar en perfil secundario la reproducción de un canal lineal por lo menos 5 minutos
+stv-272 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Lineal - Verificar con RCU circularidad de "Arrow Up" en EPG
+stv-273 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Lineal - Verificar con RCU circularidad de "Arrow Down" en EPG
+stv-274 | Rep. Canal Líneal | A | Critical | Usuario registrado | Canal Lineal - Revisar que la EPG tenga 72 hrs aprox. de programación con RCU, arrow left
+stv-275 | Rep. Canal Líneal | A | Critical | Usuario registrado | Canal lineal - Revisar que la EPG tenga 23:30 hrs aprox. de programación con RCU, arrow right
+stv-276 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Revisar que la Epg no se encuentre vacia
+stv-277 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - EPG debe cargar en 1 minuto
+stv-278 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal lineal - Revisar que en player de canales lineales no muestren vacios
+stv-279 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Revisar que en player del canal lineal no muestren N/A
+stv-280 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal lineal - Verificar en opciones del canal no muestren vacios
+stv-281 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Verificar en opciones de programa no muestren N/A
+stv-282 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Verificar en perfil secundario que la EPG cargue en 1 minuto
+stv-283 | Rep. Canal Líneal | A | Blocker | Usuario registrado, Perfil Secundario | Canal lineal - Revisar en perfil secundario la mejora de calidad de imagen (Low a HD) al reproducir canales lineales
+stv-284 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Revisar el tiempo de demora al cambiar de un canal a otro en LiveTV
+stv-285 | Rep. Canal Líneal | A | Blocker | Usuario registrado, Perfil Secundario | Canal lineal - Revisar en perfil secundario el tiempo de demora al cambiar de un canal a otro en LiveTV
+stv-286 | Rep. Canal Líneal | A | Blocker | Usuario registrado, Suscrito a Edye | Canal lineal - Verificar reproducción de canales premium para niños
+stv-287 | Rep. Canal Líneal | B | critical | Usuario registrado, Suscrito a Edye, Perfil Secundario | Canal lineal - Verificar en Perfil secundario reproducción de canales premium para niños
+stv-288 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal lineal - EPG debe mostrar nombre de contenido así como metadata de canal
+stv-289 | Rep. Canal Líneal | B | Critical | Usuario registrado, Perfil Secundario | Canal Lineal - EPG debe mostrar nombre de contenido así como metadata de canal (Perfil secundario)
+stv-290 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - EPG no debe mostrar canales duplicados
+stv-291 | Rep. Canal Líneal | B | Critical | Usuario registrado, Perfil Secundario | Canal lineal - EPG no debe mostrar canales duplicados (Perfil secundario)
+stv-292 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal lineal - Metadata de EPG debe corresponder con el contenido en playback
+stv-293 | Rep. Canal Líneal | B | Critical | Usuario registrado, Perfil Secundario | Canal lineal - Metadata de EPG debe corresponder con el contenido en playback (Perfil secundario)
+stv-294 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Reproducción de canales lineales entrando desde el Buscador
+stv-295 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal lineal - Reproducción de un canal no contratado entrando desde el Buscador
+stv-296 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal lineal - Reproducción de canales lineales entrando por carrusel de canales en vivo desde Home
+stv-297 | Rep. Canal Líneal | C | Critical | Usuario registrado, Suscrito a Universal+, Perfil Secundario | Canal lineal - Reproducción de canales lineales entrando por Universal + (Perfil secundario)
+stv-298 | Rep. Canal Líneal | C | Critical | Usuario registrado, Suscrito a HBO, Perfil Secundario | Canal lineal - Reproducción de canales lineales entrando por HBO (Perfil secundario)
+stv-299 | Rep. Canal Líneal | A | Critical | Usuario registrado | Canal lineal - Sintonizar canal por teclas numéricas desde RCU
+stv-300 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal lineal - Sintonizar canal por teclas numéricas desde RCU que previamente se haya agregado a Favoritos
+stv-301 | Rep. Canal Líneal | A | Critical | Usuario registrado | Canal lineal - Sintonizar canal por teclas numéricas de RCU que se tenga previamente Bloqueado
+stv-302 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Lineal - Canal lineal - Sintonizar canal no contratado por teclas numéricas desde RCU
+stv-303 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Lineal - cambio de canal por teclas CH- y CH+
+stv-304 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Lineal - Cambio de canal manteniendo las teclas CH- y CH+ presionadas por unos segundos
+stv-305 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Lineal - Cambio de canal seleccionando desde EPG
+stv-306 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Lineal - Cambio de canal seleccionando desde Mosaico
+stv-307 | Rep. Canal Líneal | A | Critical | Usuario registrado | Canal Lineal - verificar que la EPG se encuentre completa que coincida y esté en fase con lo transmitido
+stv-308 | Rep. Canal Líneal | A | Critical | Usuario registrado | Canal Lineal - verificar que a aplicar filtros en la EPG, esta se encuentre completa para todos los canales disponibles en la región (sin programación
+stv-309 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Lineal - EPG debe aplicar filtros correctamente
+stv-310 | Rep. Canal Líneal | A | Critical | Usuario registrado | Canal Lineal - verificar que a aplicar filtros en la EPG, los canales no se duplican
+stv-311 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Revisar en el Mosaico de canales que todos tengan su logo y numeración correspondiente.
+stv-312 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Cambiar de una canal a otro desde el Mosaico
+stv-313 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Lineal - Revisar en el Mosaico que a posicionarse en un canal contratado se reproduzca el contenido en vivo de canal seleccionado.
+stv-314 | Rep. Canal Líneal | A | Blocker | Usuario registrado, Perfil Secundario | Canal Lineal - Revisar en perfil secundario que en Mosaico a posicionarse en un canal contratado se reproduzca el contenido en vivo de canal seleccion
+stv-315 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Revisar en el Mosaico que a posicionarse en un canal contratado se reproduzca el contenido en vivo no demore X tiempo máximo de carga.
+stv-316 | Rep. Canal Líneal | B | Critical | Usuario registrado, Perfil Secundario | Canal Lineal - Revisar en perfil secundario que en Mosaico a posicionarse en un canal contratado se reproduzca el contenido en vivo no demore 60 seg t
+stv-317 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Revisar en el Mosaico que a posicionarse en un canal se reproduzca el contenido en vivo no se muestra N/A.
+stv-318 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Lineal - verificar que se pueda abrir el Mosaico se pueda regresar a Livetv con RCU (boton <--)
+stv-319 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Lineal - Revisar en el Mosaico que a posicionarse en un canal no contratado no se reproduce el contenido en vivo de canal seleccionado.
+stv-320 | Rep. Canal Líneal | B | Critical | Usuario registrado, Perfil Secundario | Canal Lineal - Revisar en perfil secundario que en Mosaico a posicionarse en un canal no contratado no se reproduzca el contenido en vivo de canal sel
+stv-321 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Revisar en el Mosaico que a seleccionar un canal no contratado te mande pantalla de contratación
+stv-322 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Lineal - Revisar el correcto funcionamiento de anillo RCU desde Mosaico (Arrows left, right, up, down)
+stv-323 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - verificar que a aplicar filtros en el Mosaico, los canales disponibles en la región tengan su logo y numeración correctamente
+stv-324 | Rep. Canal Líneal | B | Critical | Usuario registrado, Perfil Secundario | Canal Lineal - Revisar en perfil secundario que a aplicar filtros en el Mosaico, los canales disponibles en la región tengan su logo y numeración corr
+stv-325 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - verificar que a aplicar filtros en el Mosaico, los canales disponibles en la región no deben duplicarse.
+stv-326 | Rep. Canal Líneal | B | Critical | Usuario registrado, Perfil Secundario | Canal Lineal - Revisar en perfil secundario que a aplicar filtros en el Mosaico, los canales disponibles en la región no deben duplicarse.
+stv-327 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "favoritos" nodo Mosaico
+stv-328 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Revisar nodo Mosaico en filtró "Favoritos" que los canales agregados a favoritos se agregan de acuerdo a "LIFO order".
+stv-329 | Rep. Canal Líneal | B | Critical | Usuario registrado, Perfil Secundario | Canal Lineal - Revisar en perfil secundario nodo Mosaico en filtró "Favoritos" que los canales agregados a favoritos se agregan de acuerdo a "LIFO ord
+stv-330 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "Bloqueados" nodo Mosaico
+stv-331 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Lineal - Revisar nodo Mosaico en filtró "Bloqueados" que los canales agregados a bloqueados se agregan de acuerdo a "LIFO order".
+stv-332 | Rep. Canal Líneal | B | Critical | Usuario registrado, Perfil Secundario | Canal Lineal - Revisar en perfil secundario nodo Mosaico en filtró "Bloqueados" que los canales agregados a bloqueados se agregan de acuerdo a "LIFO o
+stv-333 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "Nacionales" nodo Mosaico
+stv-334 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Revisar nodo Mosaico en filtró "Nacionales" se encuentren los canales ordenados de forma numérica.
+stv-335 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "Noticias" nodo Mosaico
+stv-336 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Revisar nodo Mosaico en filtró "Noticias" se encuentren los canales ordenados de forma numérica.
+stv-337 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "Entretenimiento" nodo Mosaico
+stv-338 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Revisar nodo Mosaico en filtró "Entretenimiento" se encuentren los canales ordenados de forma numérica.
+stv-339 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "Musicales" nodo Mosaico
+stv-340 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Revisar nodo Mosaico en filtró "Musicales" se encuentren los canales ordenados de forma numérica.
+stv-341 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "Deportes" nodo Mosaico
+stv-342 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Revisar nodo Mosaico en filtró "Deportes" se encuentren los canales ordenados de forma numérica.
+stv-343 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "Culturales" nodo Mosaico
+stv-344 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Revisar nodo Mosaico en filtró "Culturales" se encuentren los canales ordenados de forma numérica.
+stv-345 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "Religión" nodo Mosaico
+stv-346 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Revisar nodo Mosaico en filtró "Religión" se encuentren los canales ordenados de forma numérica.
+stv-347 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "Internacionales" nodo Mosaico
+stv-348 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Revisar nodo Mosaico en filtró "Internacionales" se encuentren los canales ordenados de forma numérica.
+stv-349 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "Películas" nodo Mosaico
+stv-350 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Revisar nodo Mosaico en filtró "Películas" se encuentren los canales ordenados de forma numérica.
+stv-351 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "Premium" nodo Mosaico
+stv-352 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Revisar nodo Mosaico en filtró "Premium" se encuentren los canales ordenados de forma numérica.
+stv-353 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Cambiar canales desde filtró "Adultos" nodo Mosaico
+stv-354 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar nodo Mosaico en filtró "Adultos" se encuentren los canales ordenados de forma numérica.
+stv-355 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Cambiar canales desde filtro "Variedades" nodo Mosaico
+stv-356 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar nodo Mosaico en filtro "Variedades" se encuentren los canales ordenados de forma numérica.
+stv-357 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Cambiar canales des de filtro "Infantiles" nodo Mosaico
+stv-358 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar nodo Mosaico en filtro "Infantiles" se encuentren los canales ordenados de forma numérica.
+stv-359 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Cambiar canales desde filtro "Familiares" nodo Mosaico
+stv-360 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar nodo Mosaico en filtro "Familiares" se encuentren los canales ordenados de forma numérica.
+stv-361 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro favoritos" que todos los canales tengan su logo y numeración correspondiente.
+stv-362 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Bloqueados" que todos los canales tengan su logo y numeración correspondiente.
+stv-363 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Nacionales" que todos los canales tengan su logo y numeración correspondiente.
+stv-364 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Noticias" que todos los canales tengan su logo y numeración correspondiente.
+stv-365 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Entretenimiento" que todos los canales tengan su logo y numeración correspondiente.
+stv-366 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Musicales" que todos los canales tengan su logo y numeración correspondiente.
+stv-367 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Deportes" que todos los canales tengan su logo y numeración correspondiente.
+stv-368 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Culturales" que todos los canales tengan su logo y numeración correspondiente.
+stv-369 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Religión" que todos los canales tengan su logo y numeración correspondiente.
+stv-370 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Internacionales" que todos los canales tengan su logo y numeración correspondiente.
+stv-371 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Películas" que todos los canales tengan su logo y numeración correspondiente.
+stv-372 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Premium" que todos los canales tengan su logo y numeración correspondiente.
+stv-373 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Adultos" que todos los canales tengan su logo y numeración correspondiente.
+stv-374 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Variedades" que todos los canales tengan su logo y numeración correspondiente.
+stv-375 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro Infantiles" que todos los canales tengan su logo y numeración correspondiente.
+stv-376 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Revisar en el Mosaico "Filtro familiares" que todos los canales tengan su logo y numeración correspondiente.
+stv-377 | Rep. Canal Líneal | C | Blocker | Usuario registrado | Canal Líneal - Revisar funcionalidad correcta de botón Programar recordatorios Live TV
+stv-378 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Programar recordatorios Live TV contenido de mi lista ( Pop Up - Com. correcta)
+stv-379 | Rep. Canal Líneal | C | Blocker | Usuario registrado, Perfil Secundario | Canal Líneal - Revisar en perfil secundario funcionalidad correcta de botón Programar recordatorios Live TV
+stv-380 | Rep. Canal Líneal | B | Critical | Usuario registrado, Perfil Secundario | Canal Líneal - Revisar en perfil secundario programar recordatorios Live TV contenido de mi lista ( Pop Up - Com. correcta)
+stv-381 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Líneal - Revisar funcionalidad correcta de botón eliminar recordatorios Live TV
+stv-382 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Líneal - Eliminar recordatorios Live TV contenido de mi lista (Pop Up - Com. correcta)
+stv-383 | Rep. Canal Líneal | B | Blocker | Usuario registrado, Perfil Secundario | Canal Líneal - Revisar en perfil secundario la funcionalidad correcta de botón eliminar recordatorios Live TV
+stv-384 | Rep. Canal Líneal | B | Critical | Usuario registrado, Perfil Secundario | Canal Líneal - Revisar en perfil secundario Eliminar recordatorios Live TV contenido de mi lista (Pop Up - Com. correcta)
+stv-385 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Líneal - Programar recordatorios Live TV de un canal agregado a favoritos
+stv-386 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Líneal - Eliminar recordatorios Live TV de un canal agregado a favoritos
+stv-387 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Líneal - Programar recordatorios Live TV en un canal bloqueado
+stv-388 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Líneal - Eliminar recordatorios Live TV en un canal bloqueado
+stv-389 | Rep. Canal Líneal | A | Critical | Usuario registrado | Canal Líneal - Programar recordatorios Live TV 1 min antes (función correcta)
+stv-390 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Líneal - Programar recordatorios Live TV 1 min antes (Pop Up - Com. correcta)
+stv-391 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Líneal - Verificar que se pueda programar recordatorio en un canal agregado a favoritos Live TV 10 minutos antes (Pop Up - Com. correcta)
+stv-392 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Líneal - Verificar que se pueda programar recordatorio en un canal agregado a favoritos en Live TV 1 min antes (Funcionalidad correcta)
+stv-393 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Líneal - Verificar que se pueda programar recordatorio en un canal bloqueado Live TV 10 minutos antes (Pop Up - Com. correcta)
+stv-394 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Líneal - Verificar que se pueda programar recordatorio en un canal bloqueado en Live TV 1min antes (Funcionalidad correcta)
+stv-395 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Líneal - Verificar que al estar en un canal distinto al que se programó el recordatorio en LiveTV (Pop up Com. correcta)
+stv-396 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Líneal - Programar un recordatorio y verificar que al estar en Home de CV se muestre mensaje Pop up.
+stv-397 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Líneal - Programar un recordatorio y revisar funcionalidad de botón "Ir a Canal" estando en Home de CV de mensaje Pop up.
+stv-398 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Líneal - Programar un recordatorio y revisar funcionalidad de botón "Cerrar" estando en Home de CV de mensaje Pop up.
+stv-399 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Líneal - Programar recordatorio y verificar que aparezca el mensaje emergente mientras se reproduce un VOD.
+stv-400 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Líneal - Programar un recordatorio - Botón "Ir a canal" en VOD: Al presionarlo, redirige al canal en vivo correctamente.
+stv-401 | Rep. Canal Líneal | C | Blocker | Usuario registrado | Canal Líneal - Programar un recordatorio - Botón "Cerrar" en VOD: Al presionarlo, cierra el VOD o el elemento correspondiente sin errores.
+stv-402 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Programar recordatorios Live TV 10 min antes (función)
+stv-403 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Líneal - Programar recordatorios Live TV 10 min antes (Pop Up - Com. correcta)
+stv-404 | Rep. Canal Líneal | C | Blocker | Usuario registrado | Canal Líneal - Agregar a Favoritos (función)
+stv-405 | Rep. Canal Líneal | C | Critical  | Usuario registrado | Canal Líneal - Agregar a Favoritos (Com. correcta Pop Up)
+stv-406 | Rep. Canal Líneal | C | Blocker | Usuario registrado | Canal Líneal - verificar que al agregar un canal lineal a favoritos como admin. no se vea reflejado en perfiles secundarios
+stv-407 | Rep. Canal Líneal | C | Blocker | Usuario registrado, Perfil Secundario | Canal Líneal - verificar que al agregar un canal lineal a favoritos con perfil secundario no se vea reflejado en las demás cuentas
+stv-408 | Rep. Canal Líneal | C | Blocker | Usuario registrado | Canal Líneal - verificar que un mismo canal lineal se pueda agregar a favoritos en diferentes perfiles
+stv-409 | Rep. Canal Líneal | C | Critical  | Usuario registrado | Canal Líneal - Canal lineal - Eliminar de Favoritos (Com. correcta Pop-Up)
+stv-410 | Rep. Canal Líneal | C | Blocker | Usuario registrado | Canal Líneal - Canal lineal - Eliminar de Favoritos (Función)
+stv-411 | Rep. Canal Líneal | C | Blocker | Usuario registrado | Canal Líneal - Canal lineal - Agregar a Favoritos (Canal bloqueado) (Función)
+stv-412 | Rep. Canal Líneal | C | Critical  | Usuario registrado | Canal Líneal - Canal lineal - Agregar a Favoritos (Canal bloqueado) (Com. correcta Pop Up)
+stv-413 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Líneal - Canal lineal - Eliminar de Favoritos (Canal Bloqueado) (Función)
+stv-414 | Rep. Canal Líneal | A | Critical  | Usuario registrado | Canal Líneal - Canal lineal - Eliminar de Favoritos (Canal Bloqueado) (Com. correcta Pop Up)
+stv-415 | Rep. Canal Líneal | A | Blocker | Usuario registrado | Canal Líneal - Bloquear Canal - Salir de LiveTv verificar que al volver a entrar no se reproduzca contenido y te pida Pin de seguridad
+stv-416 | Rep. Canal Líneal | C | Critical  | Usuario registrado | Canal Líneal - Bloquear Canal revisar botón "Ver pin"
+stv-417 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Líneal - Verificar el bloqueo de canal con 4 digitos en PIN
+stv-418 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Líneal - Verificar el bloqueo de canal con 5 digitos en PIN
+stv-419 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Líneal - Verificar el bloqueo de canal con 6 digitos en PIN
+stv-420 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Verificar Función de botón "¿Olvidaste tu PIN?" durante el bloqueo de canal
+stv-421 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Lineal - Verificar Com. Pop Up de botón "¿Olvidaste tu PIN?" durante el bloqueo de canal
+stv-422 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Verificar que el canal bloqueado aparezca en el listado de canales bloqueados tras un bloqueo exitoso
+stv-423 | Rep. Canal Líneal | B | Critical | Usuario registrado, Perfil Secundario | Canal Lineal - Verificar que desde perfil secundario no sea posible bloquear contenido de Live TV
+stv-424 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Verificar que el botón "Ver PIN" muestre los dígitos ingresados durante el desbloqueo de canal
+stv-425 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Verificar que el botón "Ver PIN" oculte los dígitos ingresados durante el desbloqueo de canal
+stv-426 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Verificar que tras un desbloqueo exitoso la reproducción no vuelva a solicitar PIN durante la misma sesión
+stv-427 | Rep. Canal Líneal | B | Critical | Usuario registrado | Canal Lineal - Verificar la comunicación Pop-Up al pulsar el botón "¿Olvidaste tu PIN?" durante el desbloqueo de canal
+stv-428 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Lineal - Verificar la funcionalidad del botón "¿Olvidaste tu PIN?" durante el desbloqueo de canal
+stv-429 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Lineal - Verificar el cambio de idioma de audio de Español (A) a Inglés (B)
+stv-430 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Lineal - Verificar la persistencia del cambio de idioma al salir y regresar a Live TV
+stv-431 | Rep. Canal Líneal | C | Blocker | Usuario registrado | Canal Lineal - Verificar el cambio de idioma de audio de Español (A) a Portugués (C)
+stv-432 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Verificar el cambio de idioma de audio de Inglés (B) a Español (A)
+stv-433 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Verificar el cambio de idioma de audio de Inglés (B) a Portugués (C)
+stv-434 | Rep. Canal Líneal | C | Blocker | Usuario registrado, Perfil secundario | Canal Lineal - Verificar el cambio de idioma de audio (A → B) desde perfil secundario
+stv-435 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Verificar el cambio únicamente de subtítulos (A/B/C) sin modificar la pista de audio
+stv-436 | Rep. Canal Líneal | B | Blocker | Usuario registrado | Canal Lineal - Verificar la desactivación de subtítulos manteniendo la pista de audio actual
+stv-437 | Rep. Canal Líneal | C | Blocker | Usuario registrado, Perfil Secundario | Canal Lineal - Verificar la persistencia del cambio de idioma al salir y regresar a Live TV desde perfil secundario
+stv-438 | Rep. Canal Líneal | C | Critical | Usuario registrado | Canal Lineal - Verificar el comportamiento al cambiar idioma en un canal sin segunda pista de audio
+stv-439 | Rep. Canal Líneal | C | Blocker | Usuario registrado, Perfil Secundario | Canal Lineal - Verificar la persistencia del cambio de subtítulos al salir y regresar a Live TV desde perfil secundario
+stv-458 | Buscador | A | Blocker | Usuario registrado | Buscador - Verificar la búsqueda y renta/alquiler de un contenido de Renta
+stv-459 | Buscador | A | Blocker | Usuario registrado | Buscador - Verificar la búsqueda y reproducción de un contenido de Catálogo
+stv-460 | Buscador | B | Critical | Usuario registrado | Buscador - Verificar el comportamiento al buscar un contenido inexistente o con palabras no congruentes (ej. kñjs)
+stv-461 | Buscador | B | Critical | Usuario registrado | Buscador - Verificar la búsqueda y selección de un canal lineal disponible en el line up
+stv-462 | Buscador | B | Critical | Usuario registrado | Buscador - Verificar la búsqueda y selección de un canal lineal no contratado disponible en el line up
+stv-463 | Buscador | B | Critical | Usuario registrado | Buscador - Verificar que al seleccionar un canal lineal no contratado se muestre correctamente la pantalla de contratación
+stv-464 | Buscador | A | Critical | Usuario registrado | Buscador - Verificar la búsqueda y selección de un canal lineal bloqueado disponible en el line up
+stv-465 | Buscador | B | Critical | Usuario registrado | Buscador - Verificar la búsqueda de talentos con contenidos disponibles en la plataforma (mínimo dos)
+stv-466 | Social y Settings | A | Blocker | Usuario registrado | Social y Settings - PIN de seguridad - Verificar el correcto funcionamiento del botón "Crear PIN"
+stv-467 | Social y Settings | B | Critical | Usuario registrado | Social y Settings - PIN de seguridad - Verificar que se muestre el teclado alfanumérico al ingresar al campo de creación de PIN
+stv-468 | Social y Settings | B | Critical | Usuario registrado | Social y Settings - PIN de seguridad - Verificar el correcto funcionamiento del botón back (←) del RCU durante la creación de PIN
+stv-469 | Social y Settings | A | Critical | Usuario registrado | Social y Settings - PIN de seguridad - Verificar que el botón "Guardar cambios" se muestre desactivado al no tener datos ingresados
+stv-470 | Social y Settings | B | Critical | Usuario registrado | Social y Settings - PIN de seguridad - Verificar el ingreso de un PIN compuesto solo de dígitos a través del teclado alfanumérico
+stv-471 | Social y Settings | B | Critical | Usuario registrado | Social y Settings - PIN de seguridad - Verificar el correcto funcionamiento del botón "Mostrar contraseña" revelando el PIN ingresado
+stv-472 | Social y Settings | B | Critical | Usuario registrado | Social y Settings - PIN de seguridad - Verificar el correcto funcionamiento del botón "Ocultar contraseña" ocultando el PIN ingresado
+stv-473 | Social y Settings | B | Critical | Usuario registrado | Social y Settings - PIN de seguridad - Verificar el ingreso de un PIN compuesto solo de dígitos a través del RCU
+stv-474 | Social y Settings | B | Critical | Usuario registrado | Social y Settings - PIN de seguridad - Verificar el mensaje de error al ingresar un PIN compuesto únicamente por letras
+stv-475 | Social y Settings | B | Critical | Usuario registrado | Social y Settings - PIN de seguridad - Verificar que el botón "Guardar cambios" se active al ingresar los 6 dígitos requeridos
+stv-476 | Social y Settings | B | Blocker | Usuario registrado | Social y Settings - PIN de seguridad - Verificar el correcto funcionamiento del botón "Editar PIN"
+stv-477 | Social y Settings | B | Blocker | Usuario registrado | Social y Settings - PIN de seguridad - Verificar el correcto funcionamiento del botón "Desactivar PIN" con PIN activo
+stv-478 | Social y Settings | B | Blocker | Usuario registrado | Social y Settings - PIN de seguridad - Verificar la desactivación de PIN al ingresar el PIN actual correcto
+stv-479 | Social y Settings | B | Critical | Usuario registrado | Social y Settings - PIN de seguridad - Verificar que el botón "Guardar cambios" se habilite al ingresar el PIN durante la desactivación
+stv-480 | Social y Settings | B | Blocker | Usuario registrado | Social y Settings - PIN de seguridad - Verificar el correcto funcionamiento del botón "Mostrar contraseña" durante la desactivación de PIN
+stv-481 | Social y Settings | B | Critical | Usuario registrado | Social y Settings - PIN de seguridad - Verificar el correcto funcionamiento del botón "Ocultar contraseña" durante la desactivación de PIN
+stv-482 | Social y Settings | A | Blocker | Usuario registrado | Social y Settings - PIN de seguridad - Verificar el correcto funcionamiento del botón "¿Olvidaste tu PIN?" durante la desactivación de PIN
+stv-483 | Social y Settings | B | Critical | Usuario registrado | Social y Settings - Desactivar PIN de seguridad - Verificar botón "¿Olvidaste tu PIN?" (Com. correcta Pop Up)
+stv-484 | Social y Settings | B | Blocker | Usuario registrado | Social y Settings - Desactivar PIN de seguridad - Capturar Pin incorrecto
+stv-485 | Social y Settings | B | Blocker | Usuario registrado | Social y Settings - Desactivar PIN de seguridad - Capturar Pin correcto
+stv-486 | Social y Settings | B | Blocker | Usuario registrado | Social y Settings - Editar PIN de Seguridad - Revisar botón "Recordar PIN" (Funcion)
+stv-487 | Social y Settings | B | Critical | Usuario registrado | Social y Settings - Editar PIN de Seguridad - Revisar botón "Recordar PIN" (Com. correcta Pop Up)
+stv-488 | Control Compras | A | Blocker | Usuario registrado | Control Compras - Revisar correcta funcionalidad de botón "Restricción de transacciones"
+stv-489 | Control Compras | A | Critical | Usuario registrado | Control Compras - Verificar que se muestre botón "Actívalo" inactivo
+stv-490 | Control Compras | C | Blocker | Usuario registrado | Control Compras - Revisar correcto funcionamiento de botón "Actívalo"
+stv-491 | Control Compras | C | Critical | Usuario registrado | Control Compras - Ingresar PIN con puras letras
+stv-492 | Control Compras | C | Critical | Usuario registrado | Control Compras - Pin incorrecto, revisar mensaje correcto de error en PIN
+stv-493 | Control Compras | C | Critical | Usuario registrado | Control Compras - Revisar el correcto funcionamiento del botón "Mostrar contraseña"
+stv-494 | Control Compras | C | Critical | Usuario registrado | Control Compras - Revisar el correcto funcionamiento del botón "Ocultar contraseña"
+stv-495 | Control Compras | C | Critical | Usuario registrado | Control Compras - Ingresar Pin de seguridad incorrecto a través del RCU
+stv-496 | Control Compras | C | Blocker | Usuario registrado | Control Compras - Ingresar Pin de seguridad correcto a través del RCU
+stv-497 | Control Compras | C | Critical | Usuario registrado | Control Compras - Verificar que se muestre el botón "Siguiente" inactivo al ingresar solo 2 dígitos de los 6 requeridos en PIN
+stv-498 | Control Compras | C | Critical | Usuario registrado | Control Compras - Verificar que se muestre el botón "Siguiente" inactivo al ingresar solo 4 dígitos de los 6 requeridos en PIN
+stv-499 | Control Compras | C | Critical | Usuario registrado | Control Compras - Verificar que se muestre el botón "Siguiente" activo al ingresar los 6 dígitos requeridos
+stv-500 | Control Compras | C | Blocker | Usuario registrado | Control Compras - Revisar el correcto funcionamiento del botón "Siguiente" (activo)
+stv-501 | Control Compras | C | Critical | Usuario registrado | Control Compras - Revisar correcta comunicación de Pop up al crear PIN de restricción
+stv-502 | Control Compras | B | Blocker  | Usuario registrado | Control Compras - Verificar que al tratar de realizar la renta de algún contenido pida PIN de seguridad
+stv-503 | Control Compras | B | Blocker | Usuario registrado | Control Compras - Verificar que al tratar de realizar la transacción de cualquier AddOn pida PIN de seguridad (con PIN ACTIVO)
+stv-504 | Control Compras | B | Blocker | Usuario registrado | Control Compras - Verificar al rentar que al ingresar un PIN incorrecto no deje avanzar con la renta (con PIN ACTIVO)
+stv-505 | Control Compras | B | Blocker | Usuario registrado | Control Compras - Verificar que al ingresar PIN correcto se muestre el contenido de alquiler listo para rentar
+stv-506 | Control Compras | A | Blocker | Usuario registrado | Control Compras - Desactivar PIN, Verificar que al ingresar PIN incorrecto no se desactive la Restricción de compras
+stv-507 | Control Compras | B | Blocker | Usuario registrado | Control Compras - Desactivar PIN, verificar que al ingresar PIN correcto se desactive la Restricción de compras
+stv-508 | Control Compras | B | Blocker | Usuario registrado | Control Compras - Desactivar PIN, Revisar correcta comunicación de Pop up al desactivar PIN de restricción
+stv-509 | Control Compras | A | Blocker | Usuario registrado | Control Compras - Desactivar PIN, realizar verificacion inmediata con intento de renta
+stv-510 | Control Parental | B | Blocker | Usuario registrado | Control Parental - Revisar correcta funcionalidad de botón "Restricción de contenido"
+stv-511 | Control Parental | B | Blocker | Usuario registrado | Restricción de contenido - Verificar que se pueda seleccionar botón "+18"
+stv-512 | Control Parental | A | Blocker | Usuario registrado | Restricción de contenido - Al seleccionar "+18" dar clic en botón "Guardar cambios"
+stv-513 | Control Parental | B | Blocker | Usuario registrado | Restricción de contenido - Verificar que en al reproducir VOD no se pida PIN de reproducción
+stv-514 | Control Parental | B | Blocker | Usuario registrado | Restricción de contenido - Verificar que en al reproducir un contenido de alquiler no se pida PIN de reproducción
+stv-515 | Control Parental | B | Blocker | Usuario registrado | Restricción de contenido - Verificar que se pueda seleccionar botón "+16"
+stv-516 | Control Parental | B | Blocker | Usuario registrado | Restricción de contenido - Al seleccionar "+16" dar clic en botón "Guardar cambios"
+stv-517 | Control Parental | B | Blocker | Usuario registrado | Restricción de contenido - Verificar que al reproducir contenido +18 se pida PIN de reproducción de contenido
+stv-518 | Control Parental | B | Blocker | Usuario registrado | Restricción de contenido - verificar que se pueda seleccionar botón "+12"
+stv-519 | Control Parental | B | Blocker | Usuario registrado | Restricción de contenido - Al seleccionar "+12" dar clic en botón "Guardar cambios"
+stv-520 | Control Parental | B | Blocker | Usuario registrado | Restricción de contenido - verificar que al reproducir contenido +16 se pida PIN de reproducción de contenido
+stv-521 | Control Parental | A | Blocker | Usuario registrado | Restricción de contenido - verificar que se pueda seleccionar botón "+7"
+stv-522 | Control Parental | A | Blocker | Usuario registrado | Restricción de contenido - Al seleccionar "+7" dar clic en botón "Guardar cambios"
+stv-523 | Control Parental | A | Blocker | Usuario registrado | Restricción de contenido - verificar que al reproducir contenido +12 se pida PIN de reproducción de contenido
+stv-524 | Control Parental | A | Blocker | Usuario registrado | Restricción de contenido - verificar que se pueda seleccionar botón "Todos"
+stv-525 | Control Parental | B | Blocker | Usuario registrado | Restricción de contenido - Al seleccionar "Todos" dar clic en botón "Guardar cambios"
+stv-526 | Control Parental | B | Blocker | Usuario registrado | Restricción de contenido - Al guardarse cambios ingresar PIN de seguridad para actualizar cambios
+stv-527 | Control Parental | B | Blocker | Usuario registrado | Restricción de contenido - verificar que al reproducir contenido +7 se pida PIN de reproducción de contenido
+stv-528 | Control Parental | B | Blocker | Usuario registrado, Perfil Secundario | Control parental - Verificar que funcionalidad no aparezca con perfil secundario
+stv-549 | Trickplay | A | Critical | Usuario registrado | Trickplay - Validar trick play de programa en vivo, lo mostrado en miniatura debe coincidir con la reproducción (hasta 1 min de diferencia)
+stv-550 | Trickplay | A | Critical | Usuario registrado | Trickplay - Verificar en player de programa pasado el funcionamiento de "Ver en vivo" replicando la acción dos veces
+stv-551 | Trickplay | B | Critical | Usuario registrado | Trickplay - Validar trick play de programa pasado, lo mostrado en miniatura debe coincidir con la reproducción (hasta 1 min de diferencia)
+stv-552 | Trickplay | B | Critical | Usuario registrado | Trickplay - VOD revisar en player desde inicio con el botón "Adelantar"
+stv-553 | Trickplay | B | Blocker | Usuario registrado | Trickplay - VOD revisar en player desde inicio con el botón "Atrasar"
+stv-554 | Trickplay | B | Blocker | Usuario registrado | Trickplay - VOD revisar en player desde inicio "Adelantar" desde barra de progreso
+stv-555 | Trickplay | B | Blocker | Usuario registrado | Trickplay - VOD revisar en player desde inicio "Atrasar" desde barra de progreso
+stv-556 | Trickplay | B | Blocker | Usuario registrado | Trickplay - Programa pasado revisar en player "Ver en Vivo"
+stv-557 | Trickplay | B | Blocker | Usuario registrado | Trickplay - Programa pasado revisar en player "Reiniciar"
+stv-558 | Trickplay | B | Blocker | Usuario registrado | Trickplay - Programa pasado revisar en player "Atrasar" con RCU
+stv-559 | Trickplay | B | Blocker | Usuario registrado | Trickplay - Programa pasado revisar en player "Adelantar" con RCU
+stv-560 | Trickplay | B | Blocker | Usuario registrado | Trickplay - Programa pasado revisar en player "Adelantar" desde barra de progreso
+stv-561 | Trickplay | B | Blocker | Usuario registrado | Trickplay - Programa pasado revisar en player "Atrasar" desde barra de progreso
+stv-562 | Trickplay | B | Blocker | Usuario registrado | Trickplay - Programa pasado revisar en player "Pausar"
+stv-563 | Trickplay | B | Blocker | Usuario registrado | Trickplay - Programa pasado revisar en player "Reanudar"
+stv-564 | Trickplay | B | Critical | Usuario registrado | Trickplay - Programa pasado revisar en player "Audio y subtitulos"
+stv-565 | Trickplay | B | Critical | Usuario registrado | Trickplay - Programa pasado revisar en player "Más info"
+stv-566 | Trickplay | B | Critical | Usuario registrado | Trickplay - Programa pasado revisar en player "Mosaico de Canales"

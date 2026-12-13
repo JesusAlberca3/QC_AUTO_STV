@@ -1,0 +1,77 @@
+{
+  "descripcion": "Contenidos fijos para el modo regresión: siempre los mismos, en el mismo orden, abiertos por el buscador.",
+  "addons": [
+    {
+      "addon": "claro video",
+      "titulo": "Hunter x Hunter",
+      "anio": "2016",
+      "tipo": "serie",
+      "nodo": "Inicio"
+    },
+    {
+      "addon": "atresplayer",
+      "titulo": "Highclere Un Castillo Fuera De Serie Especial De Navidad",
+      "anio": "",
+      "tipo": "serie",
+      "nodo": "Inicio"
+    },
+    {
+      "addon": "rtve",
+      "titulo": "Ellas... se mueven",
+      "anio": "2011",
+      "tipo": "película",
+      "nodo": "Inicio"
+    },
+    {
+      "addon": "edye",
+      "titulo": "El Elevador de Albie",
+      "anio": "2023",
+      "tipo": "serie",
+      "nodo": "Inicio"
+    },
+    {
+      "addon": "mgm",
+      "titulo": "Robin Hood",
+      "anio": "2025",
+      "tipo": "serie",
+      "nodo": "Inicio"
+    },
+    {
+      "addon": "stingrayqello",
+      "titulo": "Bad Bunny - Bad Bunny & Reggaeton",
+      "anio": "2024",
+      "tipo": "película",
+      "nodo": "Inicio"
+    },
+    {
+      "addon": "stingraykaraoke",
+      "titulo": "Proud Mary",
+      "anio": "1971",
+      "tipo": "película",
+      "nodo": "Inicio"
+    },
+    {
+      "addon": "universal",
+      "titulo": "John Wick 3: Parabellum",
+      "anio": "2019",
+      "tipo": "película",
+      "nodo": "Inicio"
+    }
+  ],
+  "milista": {
+    "titulo": "El Mofles en Acapulco"
+  },
+  "busquedas": [
+    {
+      "query": "rocky",
+      "espera": "Rocky"
+    },
+    {
+      "query": "zxqwv",
+      "espera": "vacio"
+    }
+  ],
+  "canal": "105",
+  "renta": true,
+  "congeladoEl": "2026-12-08T19:11:26.829Z"
+}

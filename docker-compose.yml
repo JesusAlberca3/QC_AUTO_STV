@@ -1,0 +1,17 @@
+services:
+  qa-hisense:
+    build: .
+    image: qa-hisense:latest
+    container_name: qa-hisense
+    restart: unless-stopped
+    # host: el contenedor ve la TV (192.168.2.x:9226) y el Ollama local (localhost:11434) igual que el servidor
+    network_mode: host
+    env_file: .env
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./evidencias:/app/evidencias
+      - ./knowledge:/app/knowledge
+      - ./features:/app/features
+      - ./agent/reportes:/app/agent/reportes
+      # llaves de adb: la TV Android autoriza esta llave una sola vez ("Permitir siempre")
+      - ./.android-keys:/root/.android

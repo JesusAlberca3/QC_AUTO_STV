@@ -1,0 +1,35 @@
+# QA Claro TV
+
+Robot de pruebas para Claro Video en Smart TVs. Recibe casos y tickets en Gherkin, los ejecuta en una TV física o emulada (Hisense VIDAA o Android TV) y guarda evidencia ordenada por región, plataforma, versión y fecha: capturas, video, traza y registro de la app.
+
+## Empezar
+
+```
+npm ci --omit=dev
+cp .env.example .env      # opcional: TV_USER, TV_PASSWORD y TV_PAGO para la terminal
+npm run panel             # http://localhost:8080
+```
+
+En el panel: elegir tipo de TV, dirección y región (VPN) → en **Cuenta de prueba** poner correo, contraseña y si tiene método de pago → pegar el Gherkin → Validar → Ejecutar → ver la pestaña Evidencias.
+
+Sin panel:
+
+```
+node smoke/run.js features/tickets/NI --region=NI          # tickets de una región
+node smoke/run.js features/androidtv --plataforma=androidtv # suite de Android TV
+npm run analizar -- evidencias/<región>/.../<corrida>      # agente: párrafo "Análisis de traza"
+npm test                                                   # pruebas del propio robot
+npm run empaquetar                                         # zip para el equipo
+```
+
+## Documentación
+
+| Documento | Para qué |
+|---|---|
+| [docs/GUIA_EQUIPO.md](docs/GUIA_EQUIPO.md) | Instalar, conectar TVs, VPN por hotspot, ejecutar y encontrar evidencia |
+| [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Componentes, drivers, flujo, estructura de evidencias, base de conocimiento, API del panel |
+| [docs/AGENTES.md](docs/AGENTES.md) | LangGraph: analista de evidencia (párrafo para el ticket) y siguientes agentes |
+| [docs/ANDROID_TV.md](docs/ANDROID_TV.md) | Detalle de Android TV: emulador, selectores, hallazgos |
+| [docs/PROPUESTA_REGIONES_SO.md](docs/PROPUESTA_REGIONES_SO.md) | Varias regiones en paralelo y nuevos sistemas operativos (Tizen, webOS, Roku) |
+| [features/tickets/README.md](features/tickets/README.md) | Cómo escribir tickets como Gherkin y estado de los tickets NI |
+| [docs/ESTADO.md](docs/ESTADO.md), [docs/DEMO.md](docs/DEMO.md) | Estado del proyecto en Hisense y guion de demo |

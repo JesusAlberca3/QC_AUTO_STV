@@ -1,0 +1,10 @@
+node_modules
+.playwright
+artifacts
+agent/reportes
+qa/evidencia
+qa/tickets_txt
+*.png
+*.log
+.env
+.git

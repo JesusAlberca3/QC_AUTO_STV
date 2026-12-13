@@ -1,0 +1,177 @@
+{
+  "titles": {
+    "naufrago": {
+      "title": "Náufrago",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T08:18:51.866Z"
+    },
+    "duna: parte dos": {
+      "title": "Duna: Parte Dos",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T08:19:15.854Z"
+    },
+    "amigos por siempre": {
+      "title": "Amigos por Siempre",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T08:19:41.811Z"
+    },
+    "un vecino grunon": {
+      "title": "Un Vecino Gruñón",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T08:20:06.226Z"
+    },
+    "el hombre arana 3": {
+      "title": "El hombre araña 3",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Ver trailer",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T08:20:32.248Z"
+    },
+    "identidad oculta": {
+      "title": "Identidad Oculta",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Ver trailer",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T08:37:59.473Z"
+    },
+    "anora": {
+      "title": "Anora",
+      "status": "ya alquilado",
+      "prices": [
+        "$430"
+      ],
+      "at": "2026-12-08T08:38:53.495Z",
+      "rentedAt": "2026-12-08T08:39:40Z"
+    },
+    "rubirosa": {
+      "title": "Rubirosa",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T08:48:45.272Z"
+    },
+    "socias en guerra": {
+      "title": "Socias en Guerra",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T08:52:59.041Z"
+    },
+    "hunter x hunter": {
+      "title": "Hunter x Hunter",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Ver trailer",
+        "Quitar de Mi lista"
+      ],
+      "at": "2026-12-08T09:09:42.558Z"
+    },
+    "john wick 3: parabellum": {
+      "title": "John Wick 3: Parabellum",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Quitar de Mi lista"
+      ],
+      "at": "2026-12-08T09:11:09.619Z"
+    },
+    "robin hood": {
+      "title": "Robin Hood",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Quitar de Mi lista"
+      ],
+      "at": "2026-12-08T18:30:14.392Z"
+    },
+    "highclere un castillo fuera de serie especial de navidad": {
+      "title": "Highclere Un Castillo Fuera De Serie Especial De Navidad",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T09:14:39.636Z"
+    },
+    "bad bunny - bad bunny & reggaeton": {
+      "title": "Bad Bunny - Bad Bunny & Reggaeton",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T18:33:18.081Z"
+    },
+    "proud mary": {
+      "title": "Proud Mary",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T18:34:38.464Z"
+    },
+    "el mofles en acapulco": {
+      "title": "El Mofles en Acapulco",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T09:24:58.475Z"
+    },
+    "el motin": {
+      "title": "El motín",
+      "status": "ya alquilado",
+      "buttons": [
+        "Reproducir",
+        "Ver trailer",
+        "Agregar a Mi lista"
+      ],
+      "at": "2026-12-08T18:43:29.784Z"
+    },
+    "sonido de la muerte": {
+      "title": "Sonido de la muerte",
+      "status": "ya alquilado",
+      "prices": [
+        "$690"
+      ],
+      "rentedAt": "2026-12-08T18:50:08.057Z"
+    }
+  },
+  "cards": {
+    "#/home#carousel_id-1": "identidad oculta",
+    "#/home#carousel_id-3": "anora",
+    "#/home#carousel_id-5": "el motin",
+    "#/home#carousel_id-11": "el motin",
+    "#/home#index4-1": "sonido de la muerte"
+  },
+  "updatedAt": "2026-12-08T18:50:08.057Z"
+}

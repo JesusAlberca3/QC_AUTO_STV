@@ -1,0 +1,61 @@
+{
+  "titles": {
+    "hunter x hunter": {
+      "title": "Hunter x Hunter",
+      "provider": "claro video",
+      "node": "busqueda",
+      "playback": "no-arranca",
+      "at": "2026-12-08T19:12:49.756Z"
+    },
+    "john wick 3: parabellum": {
+      "title": "John Wick 3: Parabellum",
+      "provider": "universal",
+      "node": "busqueda",
+      "playback": "no-arranca",
+      "at": "2026-12-08T19:05:11.117Z"
+    },
+    "highclere un castillo fuera de serie especial de navidad": {
+      "title": "Highclere Un Castillo Fuera De Serie Especial De Navidad",
+      "provider": "atresplayer",
+      "node": "Inicio",
+      "playback": "no-arranca",
+      "at": "2026-12-08T09:15:06.286Z"
+    },
+    "ellas... se mueven": {
+      "title": "Ellas... se mueven",
+      "provider": "rtve",
+      "node": "Inicio",
+      "playback": "sin acceso",
+      "at": "2026-12-08T09:21:04.282Z"
+    },
+    "el elevador de albie": {
+      "title": "El Elevador de Albie",
+      "provider": "edye",
+      "node": "Inicio",
+      "playback": "sin acceso",
+      "at": "2026-12-08T09:22:16.864Z"
+    },
+    "robin hood": {
+      "title": "Robin Hood",
+      "provider": "mgm",
+      "node": "busqueda",
+      "playback": "no-arranca",
+      "at": "2026-12-08T19:14:54.585Z"
+    },
+    "bad bunny - bad bunny & reggaeton": {
+      "title": "Bad Bunny - Bad Bunny & Reggaeton",
+      "provider": "stingrayqello",
+      "node": "Inicio",
+      "playback": "no-arranca",
+      "at": "2026-12-08T18:33:42.781Z"
+    },
+    "proud mary": {
+      "title": "Proud Mary",
+      "provider": "stingraykaraoke",
+      "node": "Inicio",
+      "playback": "no-arranca",
+      "at": "2026-12-08T18:35:04.062Z"
+    }
+  },
+  "updatedAt": "2026-12-08T19:14:54.585Z"
+}

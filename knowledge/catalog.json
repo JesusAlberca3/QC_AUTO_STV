@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "app": "claro-video",
+  "platform": "hisense-vidaa",
+  "cdp": "http://192.168.2.7:9226",
+  "pageUrlIncludes": "clarovideo",
+  "notes": "Los escenarios de features/smoke.feature nombran estos puntos por id o por su texto. Cada ejecución guarda una traza de Chrome en artifacts/, para abrirla en chrome://tracing o en https://ui.perfetto.dev.",
+  "remote": {
+    "Enter": "Abre el elemento con foco. Necesita el carácter de retorno para que la app reciba el clic.",
+    "Back": "Tecla Atrás del control (código 461). Cierra la guía o el reproductor y vuelve a la home.",
+    "ArrowUp": "Desde la home sube el foco al menú principal.",
+    "ArrowDown": "En el reproductor en vivo abre la guía de TV.",
+    "0-9": "En el reproductor en vivo sintoniza el canal tecleado."
+  },
+  "screens": {
+    "home": {
+      "description": "Inicio de Claro Video. La ruta del SPA termina en #/home y el menú superior está visible.",
+      "urlIncludes": "clarovideo",
+      "hashIncludes": "#/home",
+      "landmarks": {
+        "inicio": {
+          "text": "Inicio",
+          "selector": "button.navfocus",
+          "required": true,
+          "source": "devtools",
+          "present": true,
+          "lastCheckedAt": "2026-12-09T19:24:21.850Z"
+        },
+        "claro-tv": {
+          "text": "Claro TV",
+          "selector": "button.navfocus",
+          "required": true,
+          "source": "devtools",
+          "present": true,
+          "lastCheckedAt": "2026-12-09T19:24:21.850Z"
+        },
+        "peliculas": {
+          "text": "Películas",
+          "selector": "button.navfocus",
+          "required": true,
+          "source": "devtools",
+          "present": true,
+          "lastCheckedAt": "2026-12-09T19:24:21.850Z"
+        },
+        "series": {
+          "text": "Series",
+          "selector": "button.navfocus",
+          "required": true,
+          "source": "devtools",
+          "present": true,
+          "lastCheckedAt": "2026-12-09T19:24:21.850Z"
+        },
+        "buscar": {
+          "text": "",
+          "selector": "button.search-Icon",
+          "required": false,
+          "source": "devtools",
+          "present": true,
+          "lastCheckedAt": "2026-12-09T19:24:21.850Z"
+        },
+        "perfil": {
+          "text": "",
+          "selector": "button.profile-item",
+          "required": false,
+          "source": "devtools",
+          "present": true,
+          "lastCheckedAt": "2026-12-09T19:24:21.850Z"
+        }
+      },
+      "observed": [
+        {
+          "tag": "button",
+          "selector": "button.search-Icon",
+          "text": "",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.navfocus",
+          "text": "Inicio",
+          "focused": true
+        },
+        {
+          "tag": "button",
+          "selector": "button.navfocus",
+          "text": "Claro TV",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.navfocus",
+          "text": "Películas",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.navfocus",
+          "text": "Series",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.navfocus",
+          "text": "",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.profile-item",
+          "text": "",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.bannerFocus",
+          "text": "",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.bannerFocus",
+          "text": "ALQUILÁ",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.premium-carousel-image",
+          "text": "",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.toonical-block",
+          "text": "",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.vertical_block",
+          "text": "",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "La Voz 2025",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Sueños De Libertad",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Cazadores De Imágenes",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "El Tiempo Entre Costuras",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Gran Hotel",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Aquí No Hay Quién Viva",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Cuerpo De Elite",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Eva Y Nicole",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "La Ruta",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "El Gran Salto",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Bajo Sospecha",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Sin Identidad",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "La Embajada",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Los Protegidos: A.D.N.",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Con El Culo Al Aire",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Allí Abajo",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Honor",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "El Secreto De Puente Viejo",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Los Hombres De Paco",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Los Protegidos",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Física O Química",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Upa Next",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Déjate Ver",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Yolanda La Hija Del Corsario Negro",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Zoobabu",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Willy Fog",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Dartacan Y Los Tres Mosqueperros",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "David El Gnomo",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Ruy El Pequeno Cid",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Zipi Y Zape",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Academia De Gladiadores",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Bernard",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "La Banda De Mozart",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Calcetines",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Nicolás",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Gormiti",
+          "focused": false
+        },
+        {
+          "tag": "button",
+          "selector": "button.rail_block",
+          "text": "Los Reyes Magos",
+          "focused": false
+        }
+      ],
+      "lastUrl": "http://sctstv-images.clarovideo.net/tata/hisense_3.11.0/index.html#/home",
+      "lastHash": "#/home",
+      "lastTitle": "Claro Video",
+      "updatedAt": "2026-12-09T19:24:21.850Z"
+    },
+    "livePlayer": {
+      "description": "Reproductor en vivo de Claro TV (Bitmovin, DASH). Abre con el último canal visto. La guía de TV se dibuja en un canvas, así que sus filas no se pueden leer desde el DOM; para cambiar de canal se teclea el número.",
+      "urlIncludes": "clarovideo",
+      "hashIncludes": "#/livePlayer",
+      "reachedFrom": "home: navego al menú \"Claro TV\"",
+      "landmarks": {
+        "error-de-canal": {
+          "text": "no está disponible por ahora",
+          "selector": "#player-error-screen-div",
+          "required": false,
+          "source": "devtools",
+          "present": false,
+          "lastCheckedAt": "2026-12-08T18:39:58.817Z"
+        },
+        "guia-de-tv": {
+          "text": "GUÍA DE TV",
+          "selector": "",
+          "required": false,
+          "source": "devtools",
+          "present": false,
+          "lastCheckedAt": "2026-12-08T18:39:58.817Z"
+        }
+      },
+      "channels": {
+        "34": "Encuentro",
+        "41": "Multivision",
+        "45": "T5 Satelital",
+        "49": "TD",
+        "56": "C7",
+        "100": "Claro Sports",
+        "105": "TyC Sports"
+      },
+      "observed": [],
+      "lastUrl": "http://sctstv-images.clarovideo.net/tata/hisense_3.11.0/index.html#/livePlayer",
+      "lastHash": "#/livePlayer",
+      "lastTitle": "Claro Video",
+      "updatedAt": "2026-12-08T18:39:58.817Z"
+    },
+    "ficha": {
+      "description": "Ficha del contenido, cuando aparece el botón de reproducción. No entra en el smoke de home.",
+      "urlIncludes": "clarovideo",
+      "landmarks": {
+        "ver-gratis": {
+          "text": "VER GRATIS",
+          "selector": "button.Watch-name",
+          "required": true,
+          "source": "scripts"
+        }
+      },
+      "observed": []
+    }
+  },
+  "browser": "Chrome/111.0.5563.146",
+  "updatedAt": "2026-12-09T19:45:12.669Z"
+}

@@ -1,0 +1,2565 @@
+{
+  "#/loginmail": {
+    "hash": "#/loginmail",
+    "visitas": 1,
+    "focos": {
+      "button#registernext.loginmail-signature-enable \"SIGUIENTE\"": 1
+    },
+    "transiciones": {
+      "Enter desde button#registernext.loginmail-signature-enable \"SIGUIENTE\"": {
+        "pantalla #/loginpassword": {
+          "veces": 1,
+          "ms_promedio": 1548
+        }
+      }
+    }
+  },
+  "#/loginpassword": {
+    "hash": "#/loginpassword",
+    "visitas": 1,
+    "focos": {
+      "button#signin.sign-In-enable \"SIGUIENTE\"": 1
+    },
+    "transiciones": {
+      "Enter desde button#signin.sign-In-enable \"SIGUIENTE\"": {
+        "pantalla #/signin": {
+          "veces": 1,
+          "ms_promedio": 485
+        }
+      }
+    }
+  },
+  "#/signin": {
+    "hash": "#/signin",
+    "visitas": 0,
+    "focos": {},
+    "transiciones": {}
+  },
+  "#/watchprofile": {
+    "hash": "#/watchprofile",
+    "visitas": 2,
+    "focos": {
+      "button#image0.user-profile-image \"adminARG\"": 2
+    },
+    "transiciones": {
+      "Enter desde button#image0.user-profile-image \"adminARG\"": {
+        "pantalla #/videoTutorial": {
+          "veces": 1,
+          "ms_promedio": 6622
+        }
+      },
+      "Back desde button#image0.user-profile-image \"adminARG\"": {
+        "pantalla #/settings": {
+          "veces": 1,
+          "ms_promedio": 1815
+        }
+      }
+    }
+  },
+  "#/videoTutorial": {
+    "hash": "#/videoTutorial",
+    "visitas": 1,
+    "focos": {
+      "button#btnStart.btnStartWithPoster \"VER TUTORIAL\"": 1
+    },
+    "transiciones": {
+      "Enter desde button#btnStart.btnStartWithPoster \"VER TUTORIAL\"": {
+        "foco button#btnSkip. \"ACEPTAR\"": {
+          "veces": 1,
+          "ms_promedio": 16289
+        }
+      }
+    }
+  },
+  "#/home": {
+    "hash": "#/home",
+    "visitas": 653,
+    "focos": {
+      "button#nav-0.navfocus \"Inicio\"": 62,
+      "button#nav-1.navfocus \"Claro TV\"": 15,
+      "button#nav-2.navfocus \"Películas\"": 25,
+      "button#nav-3.navfocus \"Series\"": 17,
+      "button#carousel_id-1.bannerFocus": 9,
+      "button#genrenav0.NavSubTab \"ACCIÓN Y AVENTURA\"": 16,
+      "button#index34-0.rail_block \"Rubirosa\"": 7,
+      "button#index35-0.vertical_block": 4,
+      "button#carousel_id-2.bannerFocus": 7,
+      "button#carousel_id-3.bannerFocus": 3,
+      "button#index20-0.vertical_block": 10,
+      "button#index20-1.vertical_block": 4,
+      "button#index20-2.vertical_block": 4,
+      "button#index20-3.vertical_block": 4,
+      "button#index20-4.vertical_block": 3,
+      "button#carousel_id-1.bannerFocus \"ALQUILÁ\"": 15,
+      "button#index2-0.premium-carousel-image": 15,
+      "button#index3-0.toonical-block": 13,
+      "button#index4-0.rail_block \"Hunter x Hunter\"": 12,
+      "button#index5-0.rail_block \"El Mofles en Acapulc...\"": 4,
+      "button#index6-0.vertical_block": 8,
+      "button#index7-0.rail_block": 3,
+      "button#index8-0.rail_block \"La Voz 2025\"": 3,
+      "button#index9-0.rail_block": 3,
+      "button#index11-0.vertical_block \"ALQUILÁ\"": 3,
+      "button#carousel_id-3.bannerFocus \"ALQUILÁ\"": 8,
+      "button#index20-5.vertical_block": 2,
+      "button#nav-4.navfocus": 11,
+      "button#index43-0.toonical-block": 3,
+      "button#index44-0.rail_block \"Proud Mary\"": 3,
+      "button#index45-0.rail_block": 5,
+      "button#index46-0.vertical_block": 3,
+      "button#index47-0.rail_block \"Bernard\"": 3,
+      "button#index48-0.vertical_block \"ALQUILÁ\"": 3,
+      "button#index49-0.rail_block": 3,
+      "button#index50-0.vertical_block": 6,
+      "button#index51-0.rail_block": 6,
+      "button#index52-0.rail_block": 6,
+      "button#index53-0.rail_block": 6,
+      "button#index54-0.vertical_block \"ALQUILÁ\"": 6,
+      "button#index55-0.rail_block": 12,
+      "button#index55-1.rail_block": 3,
+      "button#index55-2.rail_block": 3,
+      "button#index55-3.rail_block": 3,
+      "button#index55-4.rail_block": 3,
+      "button#index55-5.rail_block": 3,
+      "button#index55-6.rail_block": 3,
+      "button#index55-7.rail_block": 3,
+      "button#index55-8.rail_block": 3,
+      "button#index55-9.rail_block": 3,
+      "button#index55-10.rail_block": 3,
+      "button#index55-11.rail_block": 3,
+      "button#index55-12.rail_block": 3,
+      "button#index55-13.rail_block": 8,
+      "button#index10-0.rail_block \"Yolanda La Hija Del Corsario Negro\"": 2,
+      "button#index12-0.rail_block \"ALQUILÁ\"": 4,
+      "button#index13-0.series_block": 4,
+      "button#index14-0.rail_block": 4,
+      "button#index15-0.rail_block": 4,
+      "button#index16-0.rail_block": 4,
+      "button#index17-0.vertical_block": 8,
+      "button#index17-1.vertical_block": 2,
+      "button#index17-2.vertical_block": 2,
+      "button#index17-3.vertical_block": 2,
+      "button#index17-4.vertical_block": 2,
+      "button#index17-5.vertical_block": 2,
+      "button#index17-6.vertical_block": 2,
+      "button#index17-7.vertical_block": 2,
+      "button#index17-8.vertical_block": 2,
+      "button#index17-9.vertical_block": 2,
+      "button#index17-10.vertical_block": 2,
+      "button#index17-11.vertical_block": 2,
+      "button#index17-12.vertical_block": 2,
+      "button#index17-13.vertical_block": 2,
+      "button#index17-14.vertical_block": 6,
+      "button#index21-0.rail_block \"El Mofles en Acapulc...\"": 3,
+      "button#index22-0.rail_block \"Los Reyes Magos\"": 3,
+      "button#index23-0.rail_block": 2,
+      "button#index24-0.rail_block": 2,
+      "button#index25-0.vertical_block": 2,
+      "button#index26-0.rail_block": 2,
+      "button#index27-0.rail_block": 4,
+      "button#index28-0.vertical_block": 4,
+      "button#index29-0.rail_block": 4,
+      "button#index30-0.rail_block": 4,
+      "button#index31-0.vertical_block": 4,
+      "button#index32-0.toonical-block": 8,
+      "button#index32-1.toonical-block": 2,
+      "button#index32-2.toonical-block": 2,
+      "button#index32-3.toonical-block": 2,
+      "button#index32-4.toonical-block": 2,
+      "button#index32-5.toonical-block": 2,
+      "button#index32-6.toonical-block": 2,
+      "button#index32-7.toonical-block": 2,
+      "button#index32-8.toonical-block": 2,
+      "button#index32-9.toonical-block": 2,
+      "button#index32-10.toonical-block": 6,
+      "button#index36-0.rail_block": 4,
+      "button#index37-0.vertical_block": 4,
+      "button#index38-0.rail_block": 4,
+      "button#index39-0.rail_block": 4,
+      "button#index40-0.vertical_block": 4,
+      "button#index41-0.rail_block": 8,
+      "button#index41-1.rail_block": 2,
+      "button#index41-2.rail_block": 2,
+      "button#index41-3.rail_block": 2,
+      "button#index41-4.rail_block": 2,
+      "button#index41-5.rail_block": 2,
+      "button#index41-6.rail_block": 6,
+      "button#index4-2.rail_block \"John Wick 3: Parabel...\"": 2,
+      "button#carousel_id-4.bannerFocus": 3,
+      "button#index4-4.rail_block \"Robin Hood\"": 4,
+      "button#index6-5.vertical_block": 2,
+      "body": 7,
+      "button#index5-5.rail_block \"Jimi Hendrix - Ameri...\"": 4,
+      "button#index5-10.rail_block \"Ana Moura - Ao Vivo ...\"": 4,
+      "button#index5-14.rail_block \"Bad Bunny - Bad Bunn...\"": 3,
+      "button#index5-7.rail_block \"Proud Mary\"": 2,
+      "button#index5-15.rail_block \"Ellas... se mueven\"": 1,
+      "button#index5-20.rail_block \"El Elevador de Albie...\"": 1,
+      "button#serachId.search-Icon": 40,
+      "button#userProfileImg.profile-item": 5,
+      "button#carousel_id-5.bannerFocus \"ALQUILÁ\"": 2,
+      "button#carousel_id-6.bannerFocus": 1,
+      "button#index4-1.rail_block \"Sonido de la muerte ALQUILÁ\"": 1
+    },
+    "transiciones": {
+      "ArrowRight desde button#nav-0.navfocus \"Inicio\"": {
+        "foco button#nav-1.navfocus \"Claro TV\"": {
+          "veces": 10,
+          "ms_promedio": 3354
+        }
+      },
+      "ArrowRight desde button#nav-1.navfocus \"Claro TV\"": {
+        "foco button#nav-2.navfocus \"Películas\"": {
+          "veces": 7,
+          "ms_promedio": 1594
+        }
+      },
+      "ArrowRight desde button#nav-2.navfocus \"Películas\"": {
+        "foco button#nav-3.navfocus \"Series\"": {
+          "veces": 6,
+          "ms_promedio": 1535
+        }
+      },
+      "Enter desde button#nav-3.navfocus \"Series\"": {
+        "foco button#nav-3.navfocus \"Series\"": {
+          "veces": 3,
+          "ms_promedio": 4873
+        },
+        "foco button#genrenav0.NavSubTab \"ACCIÓN Y AVENTURA\"": {
+          "veces": 1,
+          "ms_promedio": 1614
+        }
+      },
+      "ArrowDown desde button#nav-3.navfocus \"Series\"": {
+        "foco button#carousel_id-1.bannerFocus": {
+          "veces": 3,
+          "ms_promedio": 1281
+        }
+      },
+      "ArrowDown desde button#carousel_id-1.bannerFocus": {
+        "foco button#genrenav0.NavSubTab \"ACCIÓN Y AVENTURA\"": {
+          "veces": 5,
+          "ms_promedio": 1971
+        },
+        "foco button#index43-0.toonical-block": {
+          "veces": 1,
+          "ms_promedio": 1664
+        }
+      },
+      "ArrowDown desde button#genrenav0.NavSubTab \"ACCIÓN Y AVENTURA\"": {
+        "foco button#index34-0.rail_block \"Rubirosa\"": {
+          "veces": 4,
+          "ms_promedio": 1652
+        },
+        "foco button#index20-0.vertical_block": {
+          "veces": 6,
+          "ms_promedio": 1677
+        }
+      },
+      "Enter desde button#index34-0.rail_block \"Rubirosa\"": {
+        "pantalla #/series": {
+          "veces": 2,
+          "ms_promedio": 10871
+        }
+      },
+      "ArrowUp desde button#index35-0.vertical_block": {
+        "foco button#index34-0.rail_block \"Rubirosa\"": {
+          "veces": 2,
+          "ms_promedio": 1934
+        }
+      },
+      "ArrowUp desde button#index34-0.rail_block \"Rubirosa\"": {
+        "foco button#genrenav0.NavSubTab \"ACCIÓN Y AVENTURA\"": {
+          "veces": 3,
+          "ms_promedio": 3032
+        }
+      },
+      "ArrowUp desde button#genrenav0.NavSubTab \"ACCIÓN Y AVENTURA\"": {
+        "foco button#carousel_id-2.bannerFocus": {
+          "veces": 3,
+          "ms_promedio": 5656
+        },
+        "foco button#carousel_id-1.bannerFocus": {
+          "veces": 2,
+          "ms_promedio": 1060
+        },
+        "foco button#carousel_id-3.bannerFocus": {
+          "veces": 1,
+          "ms_promedio": 1375
+        }
+      },
+      "ArrowUp desde button#carousel_id-2.bannerFocus": {
+        "foco button#nav-3.navfocus \"Series\"": {
+          "veces": 1,
+          "ms_promedio": 1880
+        },
+        "foco button#nav-2.navfocus \"Películas\"": {
+          "veces": 2,
+          "ms_promedio": 1072
+        },
+        "foco button#nav-0.navfocus \"Inicio\"": {
+          "veces": 3,
+          "ms_promedio": 3572
+        }
+      },
+      "ArrowLeft desde button#nav-3.navfocus \"Series\"": {
+        "foco button#nav-2.navfocus \"Películas\"": {
+          "veces": 5,
+          "ms_promedio": 1384
+        }
+      },
+      "Enter desde button#nav-2.navfocus \"Películas\"": {
+        "foco button#nav-2.navfocus \"Películas\"": {
+          "veces": 7,
+          "ms_promedio": 7307
+        },
+        "foco button#genrenav0.NavSubTab \"ACCIÓN Y AVENTURA\"": {
+          "veces": 2,
+          "ms_promedio": 2488
+        }
+      },
+      "ArrowDown desde button#nav-2.navfocus \"Películas\"": {
+        "foco button#carousel_id-3.bannerFocus": {
+          "veces": 2,
+          "ms_promedio": 1740
+        },
+        "foco button#carousel_id-1.bannerFocus": {
+          "veces": 2,
+          "ms_promedio": 2305
+        },
+        "foco button#index21-0.rail_block \"El Mofles en Acapulc...\"": {
+          "veces": 1,
+          "ms_promedio": 2268
+        }
+      },
+      "ArrowDown desde button#carousel_id-3.bannerFocus": {
+        "foco button#genrenav0.NavSubTab \"ACCIÓN Y AVENTURA\"": {
+          "veces": 2,
+          "ms_promedio": 1866
+        }
+      },
+      "Enter desde button#index20-0.vertical_block": {
+        "pantalla #/movies": {
+          "veces": 4,
+          "ms_promedio": 5570
+        }
+      },
+      "ArrowUp desde button#index20-0.vertical_block": {
+        "foco button#genrenav0.NavSubTab \"ACCIÓN Y AVENTURA\"": {
+          "veces": 2,
+          "ms_promedio": 4398
+        }
+      },
+      "ArrowRight desde button#index20-0.vertical_block": {
+        "foco button#index20-1.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 3993
+        }
+      },
+      "Enter desde button#index20-1.vertical_block": {
+        "pantalla #/movies": {
+          "veces": 2,
+          "ms_promedio": 14863
+        }
+      },
+      "ArrowRight desde button#index20-1.vertical_block": {
+        "foco button#index20-2.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 4076
+        }
+      },
+      "Enter desde button#index20-2.vertical_block": {
+        "pantalla #/movies": {
+          "veces": 2,
+          "ms_promedio": 14025
+        }
+      },
+      "ArrowRight desde button#index20-2.vertical_block": {
+        "foco button#index20-3.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 3991
+        }
+      },
+      "Enter desde button#index20-3.vertical_block": {
+        "pantalla #/movies": {
+          "veces": 2,
+          "ms_promedio": 11628
+        }
+      },
+      "ArrowRight desde button#index20-3.vertical_block": {
+        "foco button#index20-4.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 4430
+        }
+      },
+      "Enter desde button#index20-4.vertical_block": {
+        "pantalla #/movies": {
+          "veces": 2,
+          "ms_promedio": 14435
+        }
+      },
+      "Enter desde button#carousel_id-1.bannerFocus \"ALQUILÁ\"": {
+        "pantalla #/movies": {
+          "veces": 10,
+          "ms_promedio": 12033
+        }
+      },
+      "ArrowDown desde button#carousel_id-1.bannerFocus \"ALQUILÁ\"": {
+        "foco button#index2-0.premium-carousel-image": {
+          "veces": 1,
+          "ms_promedio": 8134
+        },
+        "foco button#index43-0.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 1705
+        }
+      },
+      "ArrowDown desde button#index2-0.premium-carousel-image": {
+        "foco button#index3-0.toonical-block": {
+          "veces": 3,
+          "ms_promedio": 2999
+        }
+      },
+      "ArrowDown desde button#index3-0.toonical-block": {
+        "foco button#index4-0.rail_block \"Hunter x Hunter\"": {
+          "veces": 3,
+          "ms_promedio": 2138
+        }
+      },
+      "ArrowDown desde button#index4-0.rail_block \"Hunter x Hunter\"": {
+        "foco button#index5-0.rail_block \"El Mofles en Acapulc...\"": {
+          "veces": 3,
+          "ms_promedio": 1670
+        }
+      },
+      "ArrowDown desde button#index5-0.rail_block \"El Mofles en Acapulc...\"": {
+        "foco button#index6-0.vertical_block": {
+          "veces": 3,
+          "ms_promedio": 1932
+        }
+      },
+      "ArrowDown desde button#index6-0.vertical_block": {
+        "foco button#index7-0.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1616
+        }
+      },
+      "ArrowDown desde button#index7-0.rail_block": {
+        "foco button#index8-0.rail_block \"La Voz 2025\"": {
+          "veces": 3,
+          "ms_promedio": 1673
+        }
+      },
+      "ArrowDown desde button#index8-0.rail_block \"La Voz 2025\"": {
+        "foco button#index9-0.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1551
+        }
+      },
+      "ArrowDown desde button#index9-0.rail_block": {
+        "foco button#index11-0.vertical_block \"ALQUILÁ\"": {
+          "veces": 1,
+          "ms_promedio": 1875
+        },
+        "foco button#index10-0.rail_block \"Yolanda La Hija Del Corsario Negro\"": {
+          "veces": 2,
+          "ms_promedio": 1611
+        }
+      },
+      "Enter desde button#index11-0.vertical_block \"ALQUILÁ\"": {
+        "pantalla #/movies": {
+          "veces": 1,
+          "ms_promedio": 16654
+        }
+      },
+      "Enter desde button#carousel_id-3.bannerFocus \"ALQUILÁ\"": {
+        "pantalla #/movies": {
+          "veces": 2,
+          "ms_promedio": 5949
+        }
+      },
+      "ArrowUp desde button#carousel_id-1.bannerFocus": {
+        "foco button#nav-3.navfocus \"Series\"": {
+          "veces": 2,
+          "ms_promedio": 1015
+        },
+        "foco button#nav-2.navfocus \"Películas\"": {
+          "veces": 1,
+          "ms_promedio": 8347
+        }
+      },
+      "ArrowRight desde button#index20-4.vertical_block": {
+        "foco button#index20-5.vertical_block": {
+          "veces": 1,
+          "ms_promedio": 4330
+        }
+      },
+      "Enter desde button#index20-5.vertical_block": {
+        "pantalla #/movies": {
+          "veces": 1,
+          "ms_promedio": 12364
+        }
+      },
+      "ArrowUp desde button#index20-5.vertical_block": {
+        "foco button#genrenav0.NavSubTab \"ACCIÓN Y AVENTURA\"": {
+          "veces": 1,
+          "ms_promedio": 1184
+        }
+      },
+      "ArrowUp desde button#carousel_id-3.bannerFocus": {
+        "foco button#nav-2.navfocus \"Películas\"": {
+          "veces": 1,
+          "ms_promedio": 1518
+        }
+      },
+      "ArrowLeft desde button#nav-2.navfocus \"Películas\"": {
+        "foco button#nav-1.navfocus \"Claro TV\"": {
+          "veces": 5,
+          "ms_promedio": 1013
+        }
+      },
+      "Enter desde button#nav-1.navfocus \"Claro TV\"": {
+        "pantalla #/livePlayer": {
+          "veces": 4,
+          "ms_promedio": 10554
+        }
+      },
+      "ArrowRight desde button#nav-3.navfocus \"Series\"": {
+        "foco button#nav-4.navfocus": {
+          "veces": 5,
+          "ms_promedio": 1157
+        }
+      },
+      "Enter desde button#nav-4.navfocus": {
+        "foco button#nav-4.navfocus": {
+          "veces": 3,
+          "ms_promedio": 7335
+        },
+        "foco button#index45-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 9953
+        }
+      },
+      "ArrowDown desde button#nav-4.navfocus": {
+        "foco button#carousel_id-1.bannerFocus \"ALQUILÁ\"": {
+          "veces": 2,
+          "ms_promedio": 1485
+        },
+        "foco button#carousel_id-1.bannerFocus": {
+          "veces": 1,
+          "ms_promedio": 1463
+        }
+      },
+      "ArrowDown desde button#index43-0.toonical-block": {
+        "foco button#index44-0.rail_block \"Proud Mary\"": {
+          "veces": 3,
+          "ms_promedio": 1542
+        }
+      },
+      "ArrowDown desde button#index44-0.rail_block \"Proud Mary\"": {
+        "foco button#index45-0.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1444
+        }
+      },
+      "ArrowDown desde button#index45-0.rail_block": {
+        "foco button#index46-0.vertical_block": {
+          "veces": 3,
+          "ms_promedio": 1655
+        }
+      },
+      "ArrowDown desde button#index46-0.vertical_block": {
+        "foco button#index47-0.rail_block \"Bernard\"": {
+          "veces": 3,
+          "ms_promedio": 1666
+        }
+      },
+      "ArrowDown desde button#index47-0.rail_block \"Bernard\"": {
+        "foco button#index48-0.vertical_block \"ALQUILÁ\"": {
+          "veces": 3,
+          "ms_promedio": 1526
+        }
+      },
+      "ArrowDown desde button#index48-0.vertical_block \"ALQUILÁ\"": {
+        "foco button#index49-0.rail_block": {
+          "veces": 3,
+          "ms_promedio": 2101
+        }
+      },
+      "ArrowDown desde button#index49-0.rail_block": {
+        "foco button#index50-0.vertical_block": {
+          "veces": 3,
+          "ms_promedio": 1839
+        }
+      },
+      "ArrowDown desde button#index50-0.vertical_block": {
+        "foco button#index51-0.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1758
+        }
+      },
+      "ArrowDown desde button#index51-0.rail_block": {
+        "foco button#index52-0.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1500
+        }
+      },
+      "ArrowDown desde button#index52-0.rail_block": {
+        "foco button#index53-0.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1489
+        }
+      },
+      "ArrowDown desde button#index53-0.rail_block": {
+        "foco button#index54-0.vertical_block \"ALQUILÁ\"": {
+          "veces": 3,
+          "ms_promedio": 1686
+        }
+      },
+      "ArrowDown desde button#index54-0.vertical_block \"ALQUILÁ\"": {
+        "foco button#index55-0.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1800
+        }
+      },
+      "ArrowDown desde button#index55-0.rail_block": {
+        "foco button#index55-0.rail_block": {
+          "veces": 9,
+          "ms_promedio": 3338
+        }
+      },
+      "ArrowRight desde button#index55-0.rail_block": {
+        "foco button#index55-1.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1082
+        }
+      },
+      "ArrowRight desde button#index55-1.rail_block": {
+        "foco button#index55-2.rail_block": {
+          "veces": 3,
+          "ms_promedio": 949
+        }
+      },
+      "ArrowRight desde button#index55-2.rail_block": {
+        "foco button#index55-3.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1080
+        }
+      },
+      "ArrowRight desde button#index55-3.rail_block": {
+        "foco button#index55-4.rail_block": {
+          "veces": 3,
+          "ms_promedio": 980
+        }
+      },
+      "ArrowRight desde button#index55-4.rail_block": {
+        "foco button#index55-5.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1109
+        }
+      },
+      "ArrowRight desde button#index55-5.rail_block": {
+        "foco button#index55-6.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1080
+        }
+      },
+      "ArrowRight desde button#index55-6.rail_block": {
+        "foco button#index55-7.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1170
+        }
+      },
+      "ArrowRight desde button#index55-7.rail_block": {
+        "foco button#index55-8.rail_block": {
+          "veces": 3,
+          "ms_promedio": 917
+        }
+      },
+      "ArrowRight desde button#index55-8.rail_block": {
+        "foco button#index55-9.rail_block": {
+          "veces": 3,
+          "ms_promedio": 970
+        }
+      },
+      "ArrowRight desde button#index55-9.rail_block": {
+        "foco button#index55-10.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1158
+        }
+      },
+      "ArrowRight desde button#index55-10.rail_block": {
+        "foco button#index55-11.rail_block": {
+          "veces": 3,
+          "ms_promedio": 922
+        }
+      },
+      "ArrowRight desde button#index55-11.rail_block": {
+        "foco button#index55-12.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1036
+        }
+      },
+      "ArrowRight desde button#index55-12.rail_block": {
+        "foco button#index55-13.rail_block": {
+          "veces": 3,
+          "ms_promedio": 912
+        }
+      },
+      "ArrowRight desde button#index55-13.rail_block": {
+        "foco button#index55-13.rail_block": {
+          "veces": 5,
+          "ms_promedio": 7070
+        }
+      },
+      "ArrowUp desde button#index55-13.rail_block": {
+        "foco button#index54-0.vertical_block \"ALQUILÁ\"": {
+          "veces": 3,
+          "ms_promedio": 1629
+        }
+      },
+      "ArrowUp desde button#index54-0.vertical_block \"ALQUILÁ\"": {
+        "foco button#index53-0.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1039
+        }
+      },
+      "ArrowUp desde button#index53-0.rail_block": {
+        "foco button#index52-0.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1016
+        }
+      },
+      "ArrowUp desde button#index52-0.rail_block": {
+        "foco button#index51-0.rail_block": {
+          "veces": 3,
+          "ms_promedio": 1154
+        }
+      },
+      "ArrowUp desde button#index51-0.rail_block": {
+        "foco button#index50-0.vertical_block": {
+          "veces": 3,
+          "ms_promedio": 1252
+        }
+      },
+      "ArrowUp desde button#index50-0.vertical_block": {
+        "foco button#nav-4.navfocus": {
+          "veces": 3,
+          "ms_promedio": 2007
+        }
+      },
+      "ArrowLeft desde button#nav-4.navfocus": {
+        "foco button#nav-3.navfocus \"Series\"": {
+          "veces": 3,
+          "ms_promedio": 1020
+        }
+      },
+      "ArrowLeft desde button#nav-1.navfocus \"Claro TV\"": {
+        "foco button#nav-0.navfocus \"Inicio\"": {
+          "veces": 4,
+          "ms_promedio": 1037
+        }
+      },
+      "Enter desde button#nav-0.navfocus \"Inicio\"": {
+        "foco button#nav-0.navfocus \"Inicio\"": {
+          "veces": 3,
+          "ms_promedio": 13999
+        },
+        "foco button#index4-0.rail_block \"Hunter x Hunter\"": {
+          "veces": 1,
+          "ms_promedio": 26059
+        },
+        "foco button#index4-2.rail_block \"John Wick 3: Parabel...\"": {
+          "veces": 1,
+          "ms_promedio": 4384
+        },
+        "foco button#index4-4.rail_block \"Robin Hood\"": {
+          "veces": 1,
+          "ms_promedio": 5547
+        },
+        "foco button#index6-5.vertical_block": {
+          "veces": 1,
+          "ms_promedio": 5287
+        },
+        "foco button#index5-5.rail_block \"Jimi Hendrix - Ameri...\"": {
+          "veces": 2,
+          "ms_promedio": 5570
+        },
+        "foco button#index5-10.rail_block \"Ana Moura - Ao Vivo ...\"": {
+          "veces": 2,
+          "ms_promedio": 5590
+        },
+        "foco button#index5-14.rail_block \"Bad Bunny - Bad Bunn...\"": {
+          "veces": 2,
+          "ms_promedio": 4870
+        },
+        "foco button#index5-7.rail_block \"Proud Mary\"": {
+          "veces": 2,
+          "ms_promedio": 5394
+        },
+        "foco button#index5-15.rail_block \"Ellas... se mueven\"": {
+          "veces": 1,
+          "ms_promedio": 6270
+        },
+        "foco button#index5-20.rail_block \"El Elevador de Albie...\"": {
+          "veces": 1,
+          "ms_promedio": 5401
+        },
+        "foco button#carousel_id-5.bannerFocus \"ALQUILÁ\"": {
+          "veces": 1,
+          "ms_promedio": 11274
+        },
+        "foco button#index4-1.rail_block \"Sonido de la muerte ALQUILÁ\"": {
+          "veces": 1,
+          "ms_promedio": 4152
+        }
+      },
+      "ArrowDown desde button#nav-0.navfocus \"Inicio\"": {
+        "foco button#carousel_id-2.bannerFocus": {
+          "veces": 1,
+          "ms_promedio": 2934
+        },
+        "foco button#carousel_id-4.bannerFocus": {
+          "veces": 1,
+          "ms_promedio": 1744
+        },
+        "foco button#index4-4.rail_block \"Robin Hood\"": {
+          "veces": 1,
+          "ms_promedio": 2481
+        }
+      },
+      "ArrowDown desde button#carousel_id-2.bannerFocus": {
+        "foco button#index2-0.premium-carousel-image": {
+          "veces": 1,
+          "ms_promedio": 2384
+        }
+      },
+      "ArrowDown desde button#index10-0.rail_block \"Yolanda La Hija Del Corsario Negro\"": {
+        "foco button#index11-0.vertical_block \"ALQUILÁ\"": {
+          "veces": 2,
+          "ms_promedio": 2142
+        }
+      },
+      "ArrowDown desde button#index11-0.vertical_block \"ALQUILÁ\"": {
+        "foco button#index12-0.rail_block \"ALQUILÁ\"": {
+          "veces": 2,
+          "ms_promedio": 1713
+        }
+      },
+      "ArrowDown desde button#index12-0.rail_block \"ALQUILÁ\"": {
+        "foco button#index13-0.series_block": {
+          "veces": 2,
+          "ms_promedio": 1661
+        }
+      },
+      "ArrowDown desde button#index13-0.series_block": {
+        "foco button#index14-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1795
+        }
+      },
+      "ArrowDown desde button#index14-0.rail_block": {
+        "foco button#index15-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1649
+        }
+      },
+      "ArrowDown desde button#index15-0.rail_block": {
+        "foco button#index16-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1919
+        }
+      },
+      "ArrowDown desde button#index16-0.rail_block": {
+        "foco button#index17-0.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1669
+        }
+      },
+      "ArrowDown desde button#index17-0.vertical_block": {
+        "foco button#index17-0.vertical_block": {
+          "veces": 6,
+          "ms_promedio": 3360
+        }
+      },
+      "ArrowRight desde button#index17-0.vertical_block": {
+        "foco button#index17-1.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1007
+        }
+      },
+      "ArrowRight desde button#index17-1.vertical_block": {
+        "foco button#index17-2.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 992
+        }
+      },
+      "ArrowRight desde button#index17-2.vertical_block": {
+        "foco button#index17-3.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1214
+        }
+      },
+      "ArrowRight desde button#index17-3.vertical_block": {
+        "foco button#index17-4.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1081
+        }
+      },
+      "ArrowRight desde button#index17-4.vertical_block": {
+        "foco button#index17-5.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1004
+        }
+      },
+      "ArrowRight desde button#index17-5.vertical_block": {
+        "foco button#index17-6.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 987
+        }
+      },
+      "ArrowRight desde button#index17-6.vertical_block": {
+        "foco button#index17-7.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1158
+        }
+      },
+      "ArrowRight desde button#index17-7.vertical_block": {
+        "foco button#index17-8.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 979
+        }
+      },
+      "ArrowRight desde button#index17-8.vertical_block": {
+        "foco button#index17-9.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1058
+        }
+      },
+      "ArrowRight desde button#index17-9.vertical_block": {
+        "foco button#index17-10.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1019
+        }
+      },
+      "ArrowRight desde button#index17-10.vertical_block": {
+        "foco button#index17-11.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1028
+        }
+      },
+      "ArrowRight desde button#index17-11.vertical_block": {
+        "foco button#index17-12.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1030
+        }
+      },
+      "ArrowRight desde button#index17-12.vertical_block": {
+        "foco button#index17-13.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1012
+        }
+      },
+      "ArrowRight desde button#index17-13.vertical_block": {
+        "foco button#index17-14.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1012
+        }
+      },
+      "ArrowRight desde button#index17-14.vertical_block": {
+        "foco button#index17-14.vertical_block": {
+          "veces": 4,
+          "ms_promedio": 19149
+        }
+      },
+      "ArrowUp desde button#index17-14.vertical_block": {
+        "foco button#index16-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1174
+        }
+      },
+      "ArrowUp desde button#index16-0.rail_block": {
+        "foco button#index15-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1014
+        }
+      },
+      "ArrowUp desde button#index15-0.rail_block": {
+        "foco button#index14-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1339
+        }
+      },
+      "ArrowUp desde button#index14-0.rail_block": {
+        "foco button#index13-0.series_block": {
+          "veces": 2,
+          "ms_promedio": 1071
+        }
+      },
+      "ArrowUp desde button#index13-0.series_block": {
+        "foco button#index12-0.rail_block \"ALQUILÁ\"": {
+          "veces": 2,
+          "ms_promedio": 1029
+        }
+      },
+      "ArrowUp desde button#index12-0.rail_block \"ALQUILÁ\"": {
+        "foco button#nav-0.navfocus \"Inicio\"": {
+          "veces": 2,
+          "ms_promedio": 2691
+        }
+      },
+      "ArrowDown desde button#index20-0.vertical_block": {
+        "foco button#index21-0.rail_block \"El Mofles en Acapulc...\"": {
+          "veces": 2,
+          "ms_promedio": 1961
+        }
+      },
+      "ArrowDown desde button#index21-0.rail_block \"El Mofles en Acapulc...\"": {
+        "foco button#index22-0.rail_block \"Los Reyes Magos\"": {
+          "veces": 2,
+          "ms_promedio": 1923
+        }
+      },
+      "ArrowDown desde button#index22-0.rail_block \"Los Reyes Magos\"": {
+        "foco button#index23-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1903
+        }
+      },
+      "ArrowDown desde button#index23-0.rail_block": {
+        "foco button#index24-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 2180
+        }
+      },
+      "ArrowDown desde button#index24-0.rail_block": {
+        "foco button#index25-0.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 2270
+        }
+      },
+      "ArrowDown desde button#index25-0.vertical_block": {
+        "foco button#index26-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1790
+        }
+      },
+      "ArrowDown desde button#index26-0.rail_block": {
+        "foco button#index27-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 2011
+        }
+      },
+      "ArrowDown desde button#index27-0.rail_block": {
+        "foco button#index28-0.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1845
+        }
+      },
+      "ArrowDown desde button#index28-0.vertical_block": {
+        "foco button#index29-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 2273
+        }
+      },
+      "ArrowDown desde button#index29-0.rail_block": {
+        "foco button#index30-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 2479
+        }
+      },
+      "ArrowDown desde button#index30-0.rail_block": {
+        "foco button#index31-0.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 2015
+        }
+      },
+      "ArrowDown desde button#index31-0.vertical_block": {
+        "foco button#index32-0.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 1840
+        }
+      },
+      "ArrowDown desde button#index32-0.toonical-block": {
+        "foco button#index32-0.toonical-block": {
+          "veces": 6,
+          "ms_promedio": 3981
+        }
+      },
+      "ArrowRight desde button#index32-0.toonical-block": {
+        "foco button#index32-1.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 878
+        }
+      },
+      "ArrowRight desde button#index32-1.toonical-block": {
+        "foco button#index32-2.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 869
+        }
+      },
+      "ArrowRight desde button#index32-2.toonical-block": {
+        "foco button#index32-3.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 868
+        }
+      },
+      "ArrowRight desde button#index32-3.toonical-block": {
+        "foco button#index32-4.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 844
+        }
+      },
+      "ArrowRight desde button#index32-4.toonical-block": {
+        "foco button#index32-5.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 1273
+        }
+      },
+      "ArrowRight desde button#index32-5.toonical-block": {
+        "foco button#index32-6.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 845
+        }
+      },
+      "ArrowRight desde button#index32-6.toonical-block": {
+        "foco button#index32-7.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 838
+        }
+      },
+      "ArrowRight desde button#index32-7.toonical-block": {
+        "foco button#index32-8.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 835
+        }
+      },
+      "ArrowRight desde button#index32-8.toonical-block": {
+        "foco button#index32-9.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 854
+        }
+      },
+      "ArrowRight desde button#index32-9.toonical-block": {
+        "foco button#index32-10.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 1575
+        }
+      },
+      "ArrowRight desde button#index32-10.toonical-block": {
+        "foco button#index32-10.toonical-block": {
+          "veces": 4,
+          "ms_promedio": 7601
+        }
+      },
+      "ArrowUp desde button#index32-10.toonical-block": {
+        "foco button#index31-0.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1044
+        }
+      },
+      "ArrowUp desde button#index31-0.vertical_block": {
+        "foco button#index30-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1034
+        }
+      },
+      "ArrowUp desde button#index30-0.rail_block": {
+        "foco button#index29-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1036
+        }
+      },
+      "ArrowUp desde button#index29-0.rail_block": {
+        "foco button#index28-0.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1442
+        }
+      },
+      "ArrowUp desde button#index28-0.vertical_block": {
+        "foco button#index27-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1033
+        }
+      },
+      "ArrowUp desde button#index27-0.rail_block": {
+        "foco button#nav-2.navfocus \"Películas\"": {
+          "veces": 2,
+          "ms_promedio": 2031
+        }
+      },
+      "ArrowDown desde button#index34-0.rail_block \"Rubirosa\"": {
+        "foco button#index35-0.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1298
+        }
+      },
+      "ArrowDown desde button#index35-0.vertical_block": {
+        "foco button#index36-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1343
+        }
+      },
+      "ArrowDown desde button#index36-0.rail_block": {
+        "foco button#index37-0.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 2041
+        }
+      },
+      "ArrowDown desde button#index37-0.vertical_block": {
+        "foco button#index38-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1312
+        }
+      },
+      "ArrowDown desde button#index38-0.rail_block": {
+        "foco button#index39-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1316
+        }
+      },
+      "ArrowDown desde button#index39-0.rail_block": {
+        "foco button#index40-0.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 1834
+        }
+      },
+      "ArrowDown desde button#index40-0.vertical_block": {
+        "foco button#index41-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1349
+        }
+      },
+      "ArrowDown desde button#index41-0.rail_block": {
+        "foco button#index41-0.rail_block": {
+          "veces": 6,
+          "ms_promedio": 3261
+        }
+      },
+      "ArrowRight desde button#index41-0.rail_block": {
+        "foco button#index41-1.rail_block": {
+          "veces": 2,
+          "ms_promedio": 883
+        }
+      },
+      "ArrowRight desde button#index41-1.rail_block": {
+        "foco button#index41-2.rail_block": {
+          "veces": 2,
+          "ms_promedio": 846
+        }
+      },
+      "ArrowRight desde button#index41-2.rail_block": {
+        "foco button#index41-3.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1171
+        }
+      },
+      "ArrowRight desde button#index41-3.rail_block": {
+        "foco button#index41-4.rail_block": {
+          "veces": 2,
+          "ms_promedio": 838
+        }
+      },
+      "ArrowRight desde button#index41-4.rail_block": {
+        "foco button#index41-5.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1205
+        }
+      },
+      "ArrowRight desde button#index41-5.rail_block": {
+        "foco button#index41-6.rail_block": {
+          "veces": 2,
+          "ms_promedio": 865
+        }
+      },
+      "ArrowRight desde button#index41-6.rail_block": {
+        "foco button#index41-6.rail_block": {
+          "veces": 4,
+          "ms_promedio": 8450
+        }
+      },
+      "ArrowUp desde button#index41-6.rail_block": {
+        "foco button#index40-0.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 985
+        }
+      },
+      "ArrowUp desde button#index40-0.vertical_block": {
+        "foco button#index39-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1434
+        }
+      },
+      "ArrowUp desde button#index39-0.rail_block": {
+        "foco button#index38-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1023
+        }
+      },
+      "ArrowUp desde button#index38-0.rail_block": {
+        "foco button#index37-0.vertical_block": {
+          "veces": 2,
+          "ms_promedio": 989
+        }
+      },
+      "ArrowUp desde button#index37-0.vertical_block": {
+        "foco button#index36-0.rail_block": {
+          "veces": 2,
+          "ms_promedio": 1398
+        }
+      },
+      "ArrowUp desde button#index36-0.rail_block": {
+        "foco button#nav-3.navfocus \"Series\"": {
+          "veces": 2,
+          "ms_promedio": 1963
+        }
+      },
+      "Enter desde button#index4-0.rail_block \"Hunter x Hunter\"": {
+        "pantalla #/series": {
+          "veces": 1,
+          "ms_promedio": 13736
+        }
+      },
+      "ArrowUp desde button#index4-0.rail_block \"Hunter x Hunter\"": {
+        "foco button#index3-0.toonical-block": {
+          "veces": 7,
+          "ms_promedio": 3264
+        },
+        "foco button#index5-5.rail_block \"Jimi Hendrix - Ameri...\"": {
+          "veces": 1,
+          "ms_promedio": 9754
+        }
+      },
+      "ArrowUp desde button#index3-0.toonical-block": {
+        "foco button#index2-0.premium-carousel-image": {
+          "veces": 10,
+          "ms_promedio": 3170
+        }
+      },
+      "ArrowUp desde button#index2-0.premium-carousel-image": {
+        "foco button#carousel_id-3.bannerFocus \"ALQUILÁ\"": {
+          "veces": 6,
+          "ms_promedio": 2167
+        },
+        "foco button#carousel_id-4.bannerFocus": {
+          "veces": 2,
+          "ms_promedio": 2058
+        },
+        "foco button#nav-0.navfocus \"Inicio\"": {
+          "veces": 2,
+          "ms_promedio": 3295
+        },
+        "foco button#carousel_id-2.bannerFocus": {
+          "veces": 2,
+          "ms_promedio": 2625
+        }
+      },
+      "ArrowUp desde button#carousel_id-3.bannerFocus \"ALQUILÁ\"": {
+        "foco button#nav-0.navfocus \"Inicio\"": {
+          "veces": 6,
+          "ms_promedio": 2138
+        }
+      },
+      "Enter desde button#index4-2.rail_block \"John Wick 3: Parabel...\"": {
+        "pantalla #/movies": {
+          "veces": 1,
+          "ms_promedio": 7650
+        }
+      },
+      "ArrowUp desde button#index4-2.rail_block \"John Wick 3: Parabel...\"": {
+        "foco button#index3-0.toonical-block": {
+          "veces": 1,
+          "ms_promedio": 6006
+        }
+      },
+      "ArrowUp desde button#carousel_id-4.bannerFocus": {
+        "foco button#nav-0.navfocus \"Inicio\"": {
+          "veces": 2,
+          "ms_promedio": 1597
+        }
+      },
+      "Enter desde button#index4-4.rail_block \"Robin Hood\"": {
+        "pantalla #/series": {
+          "veces": 2,
+          "ms_promedio": 16394
+        }
+      },
+      "ArrowUp desde button#index4-4.rail_block \"Robin Hood\"": {
+        "foco button#index3-0.toonical-block": {
+          "veces": 2,
+          "ms_promedio": 10612
+        }
+      },
+      "Enter desde button#index6-5.vertical_block": {
+        "pantalla #/series": {
+          "veces": 1,
+          "ms_promedio": 16814
+        }
+      },
+      "ArrowUp desde body": {
+        "foco button#index6-5.vertical_block": {
+          "veces": 1,
+          "ms_promedio": 9371
+        },
+        "foco button#carousel_id-1.bannerFocus \"ALQUILÁ\"": {
+          "veces": 3,
+          "ms_promedio": 11851
+        },
+        "foco button#index4-4.rail_block \"Robin Hood\"": {
+          "veces": 1,
+          "ms_promedio": 1821
+        },
+        "foco button#serachId.search-Icon": {
+          "veces": 2,
+          "ms_promedio": 5284
+        }
+      },
+      "ArrowUp desde button#index6-5.vertical_block": {
+        "foco button#index5-0.rail_block \"El Mofles en Acapulc...\"": {
+          "veces": 1,
+          "ms_promedio": 1044
+        }
+      },
+      "ArrowUp desde button#index5-0.rail_block \"El Mofles en Acapulc...\"": {
+        "foco button#index4-0.rail_block \"Hunter x Hunter\"": {
+          "veces": 1,
+          "ms_promedio": 2248
+        }
+      },
+      "Enter desde button#index5-5.rail_block \"Jimi Hendrix - Ameri...\"": {
+        "pantalla #/movies": {
+          "veces": 2,
+          "ms_promedio": 16199
+        }
+      },
+      "ArrowUp desde button#index6-0.vertical_block": {
+        "foco button#index5-5.rail_block \"Jimi Hendrix - Ameri...\"": {
+          "veces": 1,
+          "ms_promedio": 2256
+        },
+        "foco button#index4-0.rail_block \"Hunter x Hunter\"": {
+          "veces": 2,
+          "ms_promedio": 6102
+        },
+        "foco button#index5-14.rail_block \"Bad Bunny - Bad Bunn...\"": {
+          "veces": 1,
+          "ms_promedio": 12211
+        },
+        "foco button#index5-10.rail_block \"Ana Moura - Ao Vivo ...\"": {
+          "veces": 1,
+          "ms_promedio": 10070
+        }
+      },
+      "ArrowUp desde button#index5-5.rail_block \"Jimi Hendrix - Ameri...\"": {
+        "foco button#index4-0.rail_block \"Hunter x Hunter\"": {
+          "veces": 2,
+          "ms_promedio": 1071
+        }
+      },
+      "Enter desde button#index5-10.rail_block \"Ana Moura - Ao Vivo ...\"": {
+        "pantalla #/movies": {
+          "veces": 2,
+          "ms_promedio": 16190
+        }
+      },
+      "ArrowUp desde button#index5-10.rail_block \"Ana Moura - Ao Vivo ...\"": {
+        "foco button#index4-0.rail_block \"Hunter x Hunter\"": {
+          "veces": 2,
+          "ms_promedio": 1117
+        }
+      },
+      "Enter desde button#index5-14.rail_block \"Bad Bunny - Bad Bunn...\"": {
+        "pantalla #/movies": {
+          "veces": 2,
+          "ms_promedio": 8934
+        }
+      },
+      "ArrowUp desde button#index5-14.rail_block \"Bad Bunny - Bad Bunn...\"": {
+        "foco button#index4-0.rail_block \"Hunter x Hunter\"": {
+          "veces": 1,
+          "ms_promedio": 2857
+        }
+      },
+      "Enter desde button#index5-7.rail_block \"Proud Mary\"": {
+        "pantalla #/movies": {
+          "veces": 2,
+          "ms_promedio": 7573
+        }
+      },
+      "ArrowUp desde button#carousel_id-1.bannerFocus \"ALQUILÁ\"": {
+        "foco button#nav-0.navfocus \"Inicio\"": {
+          "veces": 2,
+          "ms_promedio": 3578
+        }
+      },
+      "Enter desde button#index5-15.rail_block \"Ellas... se mueven\"": {
+        "pantalla #/movies": {
+          "veces": 1,
+          "ms_promedio": 17274
+        }
+      },
+      "Enter desde button#index5-20.rail_block \"El Elevador de Albie...\"": {
+        "pantalla #/series": {
+          "veces": 1,
+          "ms_promedio": 29281
+        }
+      },
+      "Enter desde button#index45-0.rail_block": {
+        "pantalla #/livePlayer": {
+          "veces": 2,
+          "ms_promedio": 23245
+        }
+      },
+      "Enter desde button#index21-0.rail_block \"El Mofles en Acapulc...\"": {
+        "pantalla #/movies": {
+          "veces": 1,
+          "ms_promedio": 9338
+        }
+      },
+      "ArrowUp desde button#index22-0.rail_block \"Los Reyes Magos\"": {
+        "foco button#carousel_id-1.bannerFocus": {
+          "veces": 1,
+          "ms_promedio": 4074
+        }
+      },
+      "ArrowLeft desde button#nav-0.navfocus \"Inicio\"": {
+        "foco button#serachId.search-Icon": {
+          "veces": 30,
+          "ms_promedio": 3848
+        }
+      },
+      "Enter desde button#serachId.search-Icon": {
+        "pantalla #/search": {
+          "veces": 30,
+          "ms_promedio": 21188
+        }
+      },
+      "Enter desde button#userProfileImg.profile-item": {
+        "pantalla #/settings": {
+          "veces": 5,
+          "ms_promedio": 15012
+        }
+      },
+      "ArrowDown desde button#carousel_id-4.bannerFocus": {
+        "foco button#index2-0.premium-carousel-image": {
+          "veces": 1,
+          "ms_promedio": 3619
+        }
+      },
+      "ArrowUp desde button#serachId.search-Icon": {
+        "foco button#serachId.search-Icon": {
+          "veces": 8,
+          "ms_promedio": 1161
+        },
+        "foco button#nav-0.navfocus \"Inicio\"": {
+          "veces": 2,
+          "ms_promedio": 2498
+        }
+      },
+      "Enter desde button#carousel_id-5.bannerFocus \"ALQUILÁ\"": {
+        "pantalla #/movies": {
+          "veces": 2,
+          "ms_promedio": 11731
+        }
+      },
+      "ArrowUp desde button#carousel_id-6.bannerFocus": {
+        "foco button#nav-0.navfocus \"Inicio\"": {
+          "veces": 1,
+          "ms_promedio": 1510
+        }
+      },
+      "Enter desde button#index4-1.rail_block \"Sonido de la muerte ALQUILÁ\"": {
+        "pantalla #/movies": {
+          "veces": 1,
+          "ms_promedio": 5735
+        }
+      }
+    },
+    "descripcion": "Inicio de Claro Video. La ruta del SPA termina en #/home y el menú superior está visible."
+  },
+  "#/series": {
+    "hash": "#/series",
+    "visitas": 30,
+    "focos": {
+      "button#playerbutton.button-icons \"Reproducir\"": 26,
+      "button#resume.player-warning-title-button \"REANUDAR\"": 1,
+      "button#viewDetail.large-subscibre \"Disfrutá edye en Claro video ¿Qué incluye este contenido?\"": 2,
+      "button#continue.player-warning-title-button \"DESDE EL PRINCIPIO\"": 1
+    },
+    "transiciones": {
+      "Back desde button#playerbutton.button-icons \"Reproducir\"": {
+        "pantalla #/home": {
+          "veces": 6,
+          "ms_promedio": 14236
+        },
+        "pantalla #/search": {
+          "veces": 9,
+          "ms_promedio": 2120
+        }
+      },
+      "Enter desde button#playerbutton.button-icons \"Reproducir\"": {
+        "pantalla #/vodPlayer": {
+          "veces": 9,
+          "ms_promedio": 17237
+        },
+        "foco button#resume.player-warning-title-button \"REANUDAR\"": {
+          "veces": 1,
+          "ms_promedio": 27188
+        },
+        "foco button#continue.player-warning-title-button \"DESDE EL PRINCIPIO\"": {
+          "veces": 1,
+          "ms_promedio": 1708
+        }
+      },
+      "Back desde button#resume.player-warning-title-button \"REANUDAR\"": {
+        "foco button#playerbutton.button-icons \"Reproducir\"": {
+          "veces": 1,
+          "ms_promedio": 9490
+        }
+      },
+      "Back desde button#viewDetail.large-subscibre \"Disfrutá edye en Claro video ¿Qué incluye este contenido?\"": {
+        "pantalla #/home": {
+          "veces": 1,
+          "ms_promedio": 15389
+        },
+        "pantalla #/search": {
+          "veces": 1,
+          "ms_promedio": 1930
+        }
+      },
+      "Enter desde button#continue.player-warning-title-button \"DESDE EL PRINCIPIO\"": {
+        "pantalla #/vodPlayer": {
+          "veces": 1,
+          "ms_promedio": 16430
+        }
+      }
+    }
+  },
+  "#/movies": {
+    "hash": "#/movies",
+    "visitas": 71,
+    "focos": {
+      "button#playButton.button-icons \"Reproducir\"": 50,
+      "button#rentalSubscription.button-subscription-icons \"$430 Alquilar película 48 h\"": 1,
+      "button#nav-0.navfocus \"Inicio\"": 2,
+      "button#resume.player-warning-title-button \"REANUDAR\"": 2,
+      "button#longTermSubscription.button-chanelsubscription-icons \"Disfruta RTVEplay+ en Claro video ¿Qué incluye este canal?\"": 2,
+      "button#mylist.button-icons \"Agregar a Mi lista\"": 6,
+      "button#mylist.button-icons \"Quitar de Mi lista\"": 3,
+      "button#continue.player-warning-title-button \"DESDE EL PRINCIPIO\"": 2,
+      "button#rentalSubscription.button-subscription-icons \"$690 Alquilar película 48 h\"": 1,
+      "button#longTermSubscription.button-chanelsubscription-icons \"Disfrutá Sony One en Claro video ¿Qué incluye este contenido\"": 2
+    },
+    "transiciones": {
+      "Back desde button#playButton.button-icons \"Reproducir\"": {
+        "pantalla #/home": {
+          "veces": 34,
+          "ms_promedio": 10578
+        },
+        "pantalla #/search": {
+          "veces": 6,
+          "ms_promedio": 2041
+        }
+      },
+      "Enter desde button#rentalSubscription.button-subscription-icons \"$430 Alquilar película 48 h\"": {
+        "pantalla #/my-settings/my-subscriptions/add-subscriptions/subscribe-new": {
+          "veces": 1,
+          "ms_promedio": 7566
+        }
+      },
+      "Enter desde button#playButton.button-icons \"Reproducir\"": {
+        "pantalla #/vodPlayer": {
+          "veces": 5,
+          "ms_promedio": 20672
+        },
+        "foco button#resume.player-warning-title-button \"REANUDAR\"": {
+          "veces": 2,
+          "ms_promedio": 28539
+        },
+        "foco button#continue.player-warning-title-button \"DESDE EL PRINCIPIO\"": {
+          "veces": 2,
+          "ms_promedio": 1551
+        },
+        "foco button#playButton.button-icons \"Reproducir\"": {
+          "veces": 1,
+          "ms_promedio": 35461
+        }
+      },
+      "Back desde button#nav-0.navfocus \"Inicio\"": {
+        "foco button#playButton.button-icons \"Reproducir\"": {
+          "veces": 2,
+          "ms_promedio": 9093
+        }
+      },
+      "Back desde button#resume.player-warning-title-button \"REANUDAR\"": {
+        "foco button#playButton.button-icons \"Reproducir\"": {
+          "veces": 2,
+          "ms_promedio": 9375
+        }
+      },
+      "Back desde button#longTermSubscription.button-chanelsubscription-icons \"Disfruta RTVEplay+ en Claro video ¿Qué incluye este canal?\"": {
+        "pantalla #/home": {
+          "veces": 1,
+          "ms_promedio": 13490
+        },
+        "pantalla #/search": {
+          "veces": 1,
+          "ms_promedio": 2602
+        }
+      },
+      "Enter desde button#mylist.button-icons \"Agregar a Mi lista\"": {
+        "foco button#mylist.button-icons \"Quitar de Mi lista\"": {
+          "veces": 3,
+          "ms_promedio": 5379
+        }
+      },
+      "Enter desde button#mylist.button-icons \"Quitar de Mi lista\"": {
+        "foco button#mylist.button-icons \"Agregar a Mi lista\"": {
+          "veces": 3,
+          "ms_promedio": 7582
+        }
+      },
+      "Back desde button#mylist.button-icons \"Agregar a Mi lista\"": {
+        "pantalla #/home": {
+          "veces": 1,
+          "ms_promedio": 9235
+        },
+        "pantalla #/search": {
+          "veces": 2,
+          "ms_promedio": 1671
+        }
+      },
+      "Enter desde button#continue.player-warning-title-button \"DESDE EL PRINCIPIO\"": {
+        "pantalla #/vodPlayer": {
+          "veces": 2,
+          "ms_promedio": 18763
+        }
+      },
+      "Enter desde button#rentalSubscription.button-subscription-icons \"$690 Alquilar película 48 h\"": {
+        "pantalla #/my-settings/my-subscriptions/add-subscriptions/subscribe-new": {
+          "veces": 1,
+          "ms_promedio": 3272
+        }
+      },
+      "Back desde button#longTermSubscription.button-chanelsubscription-icons \"Disfrutá Sony One en Claro video ¿Qué incluye este contenido\"": {
+        "pantalla #/search": {
+          "veces": 2,
+          "ms_promedio": 1677
+        }
+      }
+    }
+  },
+  "#/my-settings/my-subscriptions/add-subscriptions/subscribe-new": {
+    "hash": "#/my-settings/my-subscriptions/add-subscriptions/subscribe-new",
+    "visitas": 2,
+    "focos": {
+      "button#buySubscriptionButton.subscription-page-buttons \"ALQUILAR\"": 2
+    },
+    "transiciones": {
+      "Enter desde button#buySubscriptionButton.subscription-page-buttons \"ALQUILAR\"": {
+        "pantalla #/my-settings/my-Accounts/manage-payments/payment/finish-subscription": {
+          "veces": 2,
+          "ms_promedio": 11695
+        }
+      }
+    }
+  },
+  "#/my-settings/my-Accounts/manage-payments/payment/finish-subscription": {
+    "hash": "#/my-settings/my-Accounts/manage-payments/payment/finish-subscription",
+    "visitas": 3,
+    "focos": {
+      "body": 1,
+      "button#reproducirButton.finish-subscription-page-buttons \"REPRODUCIR\"": 2
+    },
+    "transiciones": {
+      "Enter desde body": {
+        "foco button#reproducirButton.finish-subscription-page-buttons \"REPRODUCIR\"": {
+          "veces": 1,
+          "ms_promedio": 46750
+        }
+      },
+      "Back desde button#reproducirButton.finish-subscription-page-buttons \"REPRODUCIR\"": {
+        "pantalla #/movies": {
+          "veces": 1,
+          "ms_promedio": 1561
+        }
+      },
+      "Enter desde button#reproducirButton.finish-subscription-page-buttons \"REPRODUCIR\"": {
+        "pantalla #/vodPlayer": {
+          "veces": 1,
+          "ms_promedio": 17241
+        }
+      }
+    }
+  },
+  "#/vodPlayer": {
+    "hash": "#/vodPlayer",
+    "visitas": 18,
+    "focos": {
+      "body": 18
+    },
+    "transiciones": {
+      "Back desde body": {
+        "pantalla #/movies": {
+          "veces": 8,
+          "ms_promedio": 9839
+        },
+        "pantalla #/series": {
+          "veces": 10,
+          "ms_promedio": 19449
+        }
+      }
+    }
+  },
+  "#/livePlayer": {
+    "hash": "#/livePlayer",
+    "visitas": 18,
+    "focos": {
+      "body": 11,
+      "div#wrapper-epg.background \"03:29\"": 2,
+      "div#wrapper-epg.background \"03:30\"": 1,
+      "div#wrapper-epg.background \"12:39\"": 3,
+      "div#wrapper-epg.background \"12:40\"": 1
+    },
+    "transiciones": {
+      "Back desde body": {
+        "foco body": {
+          "veces": 2,
+          "ms_promedio": 9708
+        },
+        "pantalla #/home": {
+          "veces": 5,
+          "ms_promedio": 30827
+        }
+      },
+      "Enter desde body": {
+        "foco body": {
+          "veces": 2,
+          "ms_promedio": 5202
+        }
+      },
+      "ArrowDown desde body": {
+        "foco div#wrapper-epg.background \"03:29\"": {
+          "veces": 1,
+          "ms_promedio": 21550
+        },
+        "foco div#wrapper-epg.background \"12:39\"": {
+          "veces": 1,
+          "ms_promedio": 20124
+        }
+      },
+      "5 desde div#wrapper-epg.background \"03:29\"": {
+        "foco div#wrapper-epg.background \"03:29\"": {
+          "veces": 1,
+          "ms_promedio": 881
+        }
+      },
+      "6 desde div#wrapper-epg.background \"03:29\"": {
+        "foco div#wrapper-epg.background \"03:30\"": {
+          "veces": 1,
+          "ms_promedio": 27979
+        }
+      },
+      "Back desde div#wrapper-epg.background \"03:30\"": {
+        "foco body": {
+          "veces": 1,
+          "ms_promedio": 9726
+        }
+      },
+      "1 desde div#wrapper-epg.background \"12:39\"": {
+        "foco div#wrapper-epg.background \"12:39\"": {
+          "veces": 1,
+          "ms_promedio": 2260
+        }
+      },
+      "0 desde div#wrapper-epg.background \"12:39\"": {
+        "foco div#wrapper-epg.background \"12:39\"": {
+          "veces": 1,
+          "ms_promedio": 688
+        }
+      },
+      "5 desde div#wrapper-epg.background \"12:39\"": {
+        "foco div#wrapper-epg.background \"12:40\"": {
+          "veces": 1,
+          "ms_promedio": 23742
+        }
+      },
+      "Back desde div#wrapper-epg.background \"12:40\"": {
+        "foco body": {
+          "veces": 1,
+          "ms_promedio": 9550
+        }
+      }
+    },
+    "descripcion": "Reproductor en vivo de Claro TV (Bitmovin, DASH). Abre con el último canal visto. La guía de TV se dibuja en un canvas, así que sus filas no se pueden leer desde el DOM; para cambiar de canal se teclea el número."
+  },
+  "#/search": {
+    "hash": "#/search",
+    "visitas": 325,
+    "focos": {
+      "button#Key_0.search-keyboard-button \"q\"": 30,
+      "button#Key_1.search-keyboard-button \"w\"": 23,
+      "button#Key_2.search-keyboard-button \"e\"": 23,
+      "button#Key_3.search-keyboard-button \"r\"": 23,
+      "button#Key_4.search-keyboard-button \"t\"": 23,
+      "button#Key_5.search-keyboard-button \"y\"": 23,
+      "button#Key_6.search-keyboard-button \"u\"": 23,
+      "button#Key_7.search-keyboard-button \"i\"": 23,
+      "button#Key_8.search-keyboard-button \"o\"": 23,
+      "button#Key_9.search-keyboard-button \"p\"": 23,
+      "button#keyupdata-0.image-layout": 23,
+      "button#keyupdata-1.image-layout": 9,
+      "button#keyupdata-2.image-layout": 6,
+      "button#keyupdata-3.image-layout": 10,
+      "button#castLayout-0.cast-button-layout": 1,
+      "button#masInfo-3.result-content-moreinfo \"MÁS INFO\"": 2,
+      "button#masInfo-0.result-content-moreinfo \"MÁS INFO\"": 24,
+      "button#masInfo-2.result-content-moreinfo \"MÁS INFO\"": 3,
+      "button#masInfo-1.result-content-moreinfo \"MÁS INFO\"": 10
+    },
+    "transiciones": {
+      "Back desde button#Key_0.search-keyboard-button \"q\"": {
+        "pantalla #/home": {
+          "veces": 6,
+          "ms_promedio": 29338
+        }
+      },
+      "Enter desde button#Key_0.search-keyboard-button \"q\"": {
+        "foco button#Key_0.search-keyboard-button \"q\"": {
+          "veces": 1,
+          "ms_promedio": 18051
+        }
+      },
+      "ArrowRight desde button#Key_0.search-keyboard-button \"q\"": {
+        "foco button#Key_1.search-keyboard-button \"w\"": {
+          "veces": 23,
+          "ms_promedio": 1371
+        }
+      },
+      "ArrowRight desde button#Key_1.search-keyboard-button \"w\"": {
+        "foco button#Key_2.search-keyboard-button \"e\"": {
+          "veces": 23,
+          "ms_promedio": 915
+        }
+      },
+      "ArrowRight desde button#Key_2.search-keyboard-button \"e\"": {
+        "foco button#Key_3.search-keyboard-button \"r\"": {
+          "veces": 23,
+          "ms_promedio": 929
+        }
+      },
+      "ArrowRight desde button#Key_3.search-keyboard-button \"r\"": {
+        "foco button#Key_4.search-keyboard-button \"t\"": {
+          "veces": 23,
+          "ms_promedio": 942
+        }
+      },
+      "ArrowRight desde button#Key_4.search-keyboard-button \"t\"": {
+        "foco button#Key_5.search-keyboard-button \"y\"": {
+          "veces": 23,
+          "ms_promedio": 930
+        }
+      },
+      "ArrowRight desde button#Key_5.search-keyboard-button \"y\"": {
+        "foco button#Key_6.search-keyboard-button \"u\"": {
+          "veces": 23,
+          "ms_promedio": 1030
+        }
+      },
+      "ArrowRight desde button#Key_6.search-keyboard-button \"u\"": {
+        "foco button#Key_7.search-keyboard-button \"i\"": {
+          "veces": 23,
+          "ms_promedio": 884
+        }
+      },
+      "ArrowRight desde button#Key_7.search-keyboard-button \"i\"": {
+        "foco button#Key_8.search-keyboard-button \"o\"": {
+          "veces": 23,
+          "ms_promedio": 919
+        }
+      },
+      "ArrowRight desde button#Key_8.search-keyboard-button \"o\"": {
+        "foco button#Key_9.search-keyboard-button \"p\"": {
+          "veces": 23,
+          "ms_promedio": 1012
+        }
+      },
+      "ArrowRight desde button#Key_9.search-keyboard-button \"p\"": {
+        "foco button#keyupdata-0.image-layout": {
+          "veces": 23,
+          "ms_promedio": 887
+        }
+      },
+      "ArrowDown desde button#keyupdata-0.image-layout": {
+        "foco button#keyupdata-1.image-layout": {
+          "veces": 9,
+          "ms_promedio": 820
+        }
+      },
+      "ArrowDown desde button#keyupdata-1.image-layout": {
+        "foco button#keyupdata-2.image-layout": {
+          "veces": 6,
+          "ms_promedio": 791
+        }
+      },
+      "ArrowDown desde button#keyupdata-2.image-layout": {
+        "foco button#keyupdata-3.image-layout": {
+          "veces": 5,
+          "ms_promedio": 782
+        }
+      },
+      "ArrowDown desde button#keyupdata-3.image-layout": {
+        "foco button#castLayout-0.cast-button-layout": {
+          "veces": 2,
+          "ms_promedio": 15115
+        }
+      },
+      "Back desde button#castLayout-0.cast-button-layout": {
+        "pantalla #/home": {
+          "veces": 1,
+          "ms_promedio": 19459
+        }
+      },
+      "ArrowRight desde button#keyupdata-3.image-layout": {
+        "foco button#keyupdata-3.image-layout": {
+          "veces": 4,
+          "ms_promedio": 1039
+        },
+        "foco button#masInfo-3.result-content-moreinfo \"MÁS INFO\"": {
+          "veces": 1,
+          "ms_promedio": 1472
+        }
+      },
+      "Enter desde button#keyupdata-3.image-layout": {
+        "pantalla #/subScriptionCallPage": {
+          "veces": 2,
+          "ms_promedio": 17157
+        }
+      },
+      "Back desde button#keyupdata-3.image-layout": {
+        "pantalla #/home": {
+          "veces": 1,
+          "ms_promedio": 22369
+        }
+      },
+      "Enter desde button#masInfo-3.result-content-moreinfo \"MÁS INFO\"": {
+        "pantalla #/movies": {
+          "veces": 1,
+          "ms_promedio": 20318
+        }
+      },
+      "Back desde button#masInfo-3.result-content-moreinfo \"MÁS INFO\"": {
+        "pantalla #/home": {
+          "veces": 1,
+          "ms_promedio": 21199
+        }
+      },
+      "ArrowRight desde button#keyupdata-0.image-layout": {
+        "foco button#masInfo-0.result-content-moreinfo \"MÁS INFO\"": {
+          "veces": 14,
+          "ms_promedio": 1184
+        }
+      },
+      "Enter desde button#masInfo-0.result-content-moreinfo \"MÁS INFO\"": {
+        "pantalla #/movies": {
+          "veces": 7,
+          "ms_promedio": 11475
+        },
+        "pantalla #/series": {
+          "veces": 7,
+          "ms_promedio": 14518
+        }
+      },
+      "Back desde button#masInfo-0.result-content-moreinfo \"MÁS INFO\"": {
+        "pantalla #/home": {
+          "veces": 8,
+          "ms_promedio": 24876
+        }
+      },
+      "ArrowRight desde button#keyupdata-2.image-layout": {
+        "foco button#masInfo-2.result-content-moreinfo \"MÁS INFO\"": {
+          "veces": 1,
+          "ms_promedio": 826
+        }
+      },
+      "Enter desde button#masInfo-2.result-content-moreinfo \"MÁS INFO\"": {
+        "pantalla #/movies": {
+          "veces": 2,
+          "ms_promedio": 10075
+        }
+      },
+      "ArrowRight desde button#keyupdata-1.image-layout": {
+        "foco button#masInfo-1.result-content-moreinfo \"MÁS INFO\"": {
+          "veces": 3,
+          "ms_promedio": 868
+        }
+      },
+      "Enter desde button#masInfo-1.result-content-moreinfo \"MÁS INFO\"": {
+        "pantalla #/movies": {
+          "veces": 1,
+          "ms_promedio": 4364
+        },
+        "pantalla #/series": {
+          "veces": 4,
+          "ms_promedio": 14891
+        }
+      },
+      "ArrowDown desde button#masInfo-1.result-content-moreinfo \"MÁS INFO\"": {
+        "foco button#masInfo-2.result-content-moreinfo \"MÁS INFO\"": {
+          "veces": 1,
+          "ms_promedio": 1177
+        }
+      },
+      "Back desde button#masInfo-2.result-content-moreinfo \"MÁS INFO\"": {
+        "pantalla #/home": {
+          "veces": 1,
+          "ms_promedio": 44904
+        }
+      },
+      "Back desde button#masInfo-1.result-content-moreinfo \"MÁS INFO\"": {
+        "pantalla #/home": {
+          "veces": 4,
+          "ms_promedio": 21925
+        }
+      },
+      "ArrowDown desde button#masInfo-0.result-content-moreinfo \"MÁS INFO\"": {
+        "foco button#masInfo-1.result-content-moreinfo \"MÁS INFO\"": {
+          "veces": 2,
+          "ms_promedio": 1038
+        }
+      }
+    }
+  },
+  "#/settings": {
+    "hash": "#/settings",
+    "visitas": 8,
+    "focos": {
+      "button#administratorProfiles.setting-buttons \"Administrar perfiles\"": 4,
+      "button#myDevices.setting-buttons \"Mis dispositivos\"": 2,
+      "button#adjustingProfiles.setting-buttons \"Ajustes de perfil\"": 2
+    },
+    "transiciones": {
+      "Back desde button#administratorProfiles.setting-buttons \"Administrar perfiles\"": {
+        "pantalla #/home": {
+          "veces": 3,
+          "ms_promedio": 24733
+        }
+      },
+      "Enter desde button#administratorProfiles.setting-buttons \"Administrar perfiles\"": {
+        "pantalla #/watchprofile": {
+          "veces": 1,
+          "ms_promedio": 13346
+        }
+      },
+      "Enter desde button#myDevices.setting-buttons \"Mis dispositivos\"": {
+        "pantalla #/my-settings/help-And-Settings/my-devices": {
+          "veces": 1,
+          "ms_promedio": 8761
+        }
+      },
+      "Back desde button#myDevices.setting-buttons \"Mis dispositivos\"": {
+        "pantalla #/home": {
+          "veces": 1,
+          "ms_promedio": 41627
+        }
+      },
+      "Enter desde button#adjustingProfiles.setting-buttons \"Ajustes de perfil\"": {
+        "pantalla #/settings/profile-settings": {
+          "veces": 1,
+          "ms_promedio": 5545
+        }
+      },
+      "Back desde button#adjustingProfiles.setting-buttons \"Ajustes de perfil\"": {
+        "pantalla #/home": {
+          "veces": 1,
+          "ms_promedio": 40568
+        }
+      }
+    }
+  },
+  "#/my-settings/help-And-Settings/my-devices": {
+    "hash": "#/my-settings/help-And-Settings/my-devices",
+    "visitas": 1,
+    "focos": {
+      "button#myDevicesLogout.logout-my-devices-button \"CERRAR SESIÓN EN TODOS\"": 1
+    },
+    "transiciones": {
+      "Back desde button#myDevicesLogout.logout-my-devices-button \"CERRAR SESIÓN EN TODOS\"": {
+        "pantalla #/settings": {
+          "veces": 1,
+          "ms_promedio": 1428
+        }
+      }
+    }
+  },
+  "#/settings/profile-settings": {
+    "hash": "#/settings/profile-settings",
+    "visitas": 4,
+    "focos": {
+      "button#idiomaButton.idioma-button \"Idioma\"": 1,
+      "button#recordatoriosButton.btn-text \"Recordatorios\"": 1,
+      "button#parentalControlButton.control-parental-btn \"Control Parental\"": 1,
+      "button#lockToggleButton.toggle-activated": 1
+    },
+    "transiciones": {
+      "Enter desde button#idiomaButton.idioma-button \"Idioma\"": {
+        "foco button#recordatoriosButton.btn-text \"Recordatorios\"": {
+          "veces": 1,
+          "ms_promedio": 4537
+        }
+      },
+      "Enter desde button#recordatoriosButton.btn-text \"Recordatorios\"": {
+        "foco button#parentalControlButton.control-parental-btn \"Control Parental\"": {
+          "veces": 1,
+          "ms_promedio": 4970
+        }
+      },
+      "Enter desde button#parentalControlButton.control-parental-btn \"Control Parental\"": {
+        "foco button#lockToggleButton.toggle-activated": {
+          "veces": 1,
+          "ms_promedio": 29244
+        }
+      },
+      "Back desde button#lockToggleButton.toggle-activated": {
+        "pantalla #/settings": {
+          "veces": 1,
+          "ms_promedio": 1363
+        }
+      }
+    }
+  },
+  "#/subScriptionCallPage": {
+    "hash": "#/subScriptionCallPage",
+    "visitas": 2,
+    "focos": {
+      "button.acceptar-button \"ACEPTAR\"": 2
+    },
+    "transiciones": {
+      "Back desde button.acceptar-button \"ACEPTAR\"": {
+        "pantalla #/search": {
+          "veces": 2,
+          "ms_promedio": 1891
+        }
+      }
+    }
+  },
+  "android/profiles": {
+    "hash": "android/profiles",
+    "visitas": 6,
+    "focos": {
+      "ViewGroup": 6
+    },
+    "transiciones": {
+      "Enter desde ViewGroup": {
+        "pantalla android/home": {
+          "veces": 2,
+          "ms_promedio": 3876
+        },
+        "pantalla android/tutorial": {
+          "veces": 4,
+          "ms_promedio": 3915
+        }
+      }
+    },
+    "plataforma": "androidtv",
+    "descripcion": "Android TV: profiles"
+  },
+  "android/home": {
+    "hash": "android/home",
+    "visitas": 58,
+    "focos": {
+      "home_tabs_top_menu_1": 14,
+      "home_tabs_top_menu_2": 10,
+      "home_tabs_top_menu_3": 17,
+      "banners_scrolling_fragment_root": 2,
+      "home_tabs_top_menu_4": 11,
+      "home_tabs_top_menu_5": 2,
+      "home_tabs_top_menu_6": 2
+    },
+    "transiciones": {
+      "ArrowRight desde home_tabs_top_menu_1": {
+        "foco home_tabs_top_menu_2": {
+          "veces": 7,
+          "ms_promedio": 2787
+        }
+      },
+      "ArrowRight desde home_tabs_top_menu_2": {
+        "foco home_tabs_top_menu_3": {
+          "veces": 7,
+          "ms_promedio": 2742
+        }
+      },
+      "Enter desde home_tabs_top_menu_3": {
+        "foco home_tabs_top_menu_3": {
+          "veces": 7,
+          "ms_promedio": 6007
+        }
+      },
+      "ArrowDown desde home_tabs_top_menu_3": {
+        "foco banners_scrolling_fragment_root": {
+          "veces": 1,
+          "ms_promedio": 4377
+        }
+      },
+      "ArrowRight desde banners_scrolling_fragment_root": {
+        "foco banners_scrolling_fragment_root": {
+          "veces": 1,
+          "ms_promedio": 3249
+        }
+      },
+      "ArrowUp desde banners_scrolling_fragment_root": {
+        "foco home_tabs_top_menu_3": {
+          "veces": 1,
+          "ms_promedio": 5168
+        }
+      },
+      "ArrowRight desde home_tabs_top_menu_3": {
+        "foco home_tabs_top_menu_4": {
+          "veces": 6,
+          "ms_promedio": 2689
+        }
+      },
+      "Enter desde home_tabs_top_menu_4": {
+        "foco home_tabs_top_menu_4": {
+          "veces": 6,
+          "ms_promedio": 4802
+        }
+      },
+      "Enter desde home_tabs_top_menu_1": {
+        "foco home_tabs_top_menu_1": {
+          "veces": 7,
+          "ms_promedio": 4828
+        }
+      },
+      "ArrowLeft desde home_tabs_top_menu_4": {
+        "foco home_tabs_top_menu_3": {
+          "veces": 3,
+          "ms_promedio": 2636
+        }
+      },
+      "ArrowLeft desde home_tabs_top_menu_3": {
+        "foco home_tabs_top_menu_2": {
+          "veces": 3,
+          "ms_promedio": 3095
+        }
+      },
+      "ArrowLeft desde home_tabs_top_menu_2": {
+        "foco home_tabs_top_menu_1": {
+          "veces": 3,
+          "ms_promedio": 2642
+        }
+      },
+      "ArrowRight desde home_tabs_top_menu_4": {
+        "foco home_tabs_top_menu_5": {
+          "veces": 2,
+          "ms_promedio": 2712
+        }
+      },
+      "ArrowRight desde home_tabs_top_menu_5": {
+        "foco home_tabs_top_menu_6": {
+          "veces": 2,
+          "ms_promedio": 2678
+        }
+      },
+      "Enter desde home_tabs_top_menu_6": {
+        "pantalla android/auto-49767534": {
+          "veces": 1,
+          "ms_promedio": 4618
+        },
+        "pantalla android/auto-d1d7fc6b": {
+          "veces": 1,
+          "ms_promedio": 3803
+        }
+      }
+    },
+    "plataforma": "androidtv",
+    "descripcion": "Android TV: home"
+  },
+  "android/landing": {
+    "hash": "android/landing",
+    "visitas": 10,
+    "focos": {
+      "register_bt \"REGÍSTRATE\"": 5,
+      "signIn_bt \"INICIA SESIÓN\"": 5
+    },
+    "transiciones": {
+      "ArrowDown desde register_bt \"REGÍSTRATE\"": {
+        "foco signIn_bt \"INICIA SESIÓN\"": {
+          "veces": 5,
+          "ms_promedio": 2587
+        }
+      },
+      "Enter desde signIn_bt \"INICIA SESIÓN\"": {
+        "pantalla android/loginForm": {
+          "veces": 5,
+          "ms_promedio": 4713
+        }
+      }
+    },
+    "plataforma": "androidtv",
+    "descripcion": "Android TV: landing"
+  },
+  "android/loginForm": {
+    "hash": "android/loginForm",
+    "visitas": 25,
+    "focos": {
+      "emailIdText \"Ingresa tu correo electrónico\"": 5,
+      "login_btn \"SIGUIENTE\"": 11,
+      "passwordtext \"••••••••\"": 6,
+      "emailIdText \"qc_hntv_mx@outlook.com\"": 3
+    },
+    "transiciones": {
+      "Enter desde emailIdText \"Ingresa tu correo electrónico\"": {
+        "pantalla android/email": {
+          "veces": 5,
+          "ms_promedio": 6422
+        }
+      },
+      "Enter desde login_btn \"SIGUIENTE\"": {
+        "foco passwordtext \"••••••••\"": {
+          "veces": 4,
+          "ms_promedio": 3356
+        },
+        "pantalla android/profiles": {
+          "veces": 4,
+          "ms_promedio": 7729
+        }
+      },
+      "ArrowUp desde passwordtext \"••••••••\"": {
+        "foco emailIdText \"qc_hntv_mx@outlook.com\"": {
+          "veces": 3,
+          "ms_promedio": 2564
+        }
+      },
+      "Enter desde emailIdText \"qc_hntv_mx@outlook.com\"": {
+        "pantalla android/email": {
+          "veces": 3,
+          "ms_promedio": 7986
+        }
+      },
+      "ArrowUp desde login_btn \"SIGUIENTE\"": {
+        "foco passwordtext \"••••••••\"": {
+          "veces": 3,
+          "ms_promedio": 2519
+        }
+      },
+      "Enter desde passwordtext \"••••••••\"": {
+        "pantalla android/password": {
+          "veces": 3,
+          "ms_promedio": 6998
+        }
+      }
+    },
+    "plataforma": "androidtv",
+    "descripcion": "Android TV: loginForm"
+  },
+  "android/email": {
+    "hash": "android/email",
+    "visitas": 8,
+    "focos": {
+      "next \"SIGUIENTE\"": 8
+    },
+    "transiciones": {
+      "Enter desde next \"SIGUIENTE\"": {
+        "pantalla android/password": {
+          "veces": 5,
+          "ms_promedio": 5689
+        },
+        "pantalla android/loginForm": {
+          "veces": 3,
+          "ms_promedio": 4548
+        }
+      }
+    },
+    "plataforma": "androidtv",
+    "descripcion": "Android TV: email"
+  },
+  "android/password": {
+    "hash": "android/password",
+    "visitas": 8,
+    "focos": {
+      "register \"SIGUIENTE\"": 8
+    },
+    "transiciones": {
+      "Enter desde register \"SIGUIENTE\"": {
+        "pantalla android/loginForm": {
+          "veces": 8,
+          "ms_promedio": 4618
+        }
+      }
+    },
+    "plataforma": "androidtv",
+    "descripcion": "Android TV: password"
+  },
+  "android/tutorial": {
+    "hash": "android/tutorial",
+    "visitas": 4,
+    "focos": {
+      "btnVerTutorial \"REPRODUCIR TUTORIAL\"": 4
+    },
+    "transiciones": {
+      "Enter desde btnVerTutorial \"REPRODUCIR TUTORIAL\"": {
+        "pantalla android/home": {
+          "veces": 3,
+          "ms_promedio": 41470
+        },
+        "pantalla android/auto-abf319b6": {
+          "veces": 1,
+          "ms_promedio": 40752
+        }
+      }
+    },
+    "plataforma": "androidtv",
+    "descripcion": "Android TV: tutorial"
+  },
+  "android/auto-abf319b6": {
+    "hash": "android/auto-abf319b6",
+    "visitas": 1,
+    "focos": {
+      "ninguno": 1
+    },
+    "transiciones": {
+      "Enter desde ninguno": {
+        "foco ninguno": {
+          "veces": 1,
+          "ms_promedio": 33690
+        }
+      }
+    },
+    "plataforma": "androidtv",
+    "descripcion": "Android TV: auto-abf319b6 (aprendida automáticamente)"
+  },
+  "android/auto-49767534": {
+    "hash": "android/auto-49767534",
+    "visitas": 0,
+    "focos": {},
+    "transiciones": {},
+    "plataforma": "androidtv",
+    "descripcion": "Android TV: auto-49767534 (aprendida automáticamente)"
+  },
+  "android/auto-d1d7fc6b": {
+    "hash": "android/auto-d1d7fc6b",
+    "visitas": 0,
+    "focos": {},
+    "transiciones": {},
+    "plataforma": "androidtv",
+    "descripcion": "Android TV: auto-d1d7fc6b (aprendida automáticamente)"
+  },
+  "android/auto-9fe8a681": {
+    "hash": "android/auto-9fe8a681",
+    "visitas": 1,
+    "focos": {
+      "ninguno": 1
+    },
+    "transiciones": {
+      "Back desde ninguno": {
+        "pantalla android/home": {
+          "veces": 1,
+          "ms_promedio": 7574
+        }
+      }
+    },
+    "plataforma": "androidtv",
+    "descripcion": "Android TV: auto-9fe8a681 (aprendida automáticamente)"
+  }
+}

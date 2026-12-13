@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Claro TV</title>
+<style>
+  :root {
+    --bg:#0d0f13; --panel:#151820; --panel2:#1b1f29; --line:#262b37; --text:#e7e9ef; --muted:#8b93a7;
+    --ok:#3fb950; --bad:#f85149; --warn:#d29922; --accent:#e5262b; --link:#6cb6ff; --radius:10px;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  a { color:var(--link); }
+  header { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 22px; background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  .brand { font-weight:700; font-size:15px; margin-right:14px; display:flex; align-items:center; gap:8px; }
+  .brand i { width:10px; height:10px; border-radius:50%; background:var(--accent); display:inline-block; }
+  .chip { padding:3px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted); font-size:12px; white-space:nowrap; }
+  .chip.ok { color:var(--ok); border-color:#1f4a2a; } .chip.bad { color:var(--bad); border-color:#5a2626; } .chip.warn { color:var(--warn); border-color:#5a4718; }
+  .wrap { padding:16px 22px 28px; max-width:1500px; margin:0 auto; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; }
+  .card + .card { margin-top:14px; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; font-weight:600; }
+  label { display:block; color:var(--muted); font-size:12px; margin:10px 0 4px; }
+  select, input, textarea { width:100%; background:#0a0c10; color:var(--text); border:1px solid var(--line); border-radius:7px; padding:7px 9px; font:inherit; }
+  textarea { min-height:110px; resize:vertical; }
+  textarea.code { min-height:300px; font:12px/1.55 ui-monospace, Menlo, Consolas, monospace; tab-size:2; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:7px; padding:8px 14px; font:inherit; cursor:pointer; white-space:nowrap; }
+  button.ghost { background:var(--panel2); border:1px solid var(--line); }
+  button.small { padding:5px 10px; font-size:12px; }
+  button:disabled { opacity:.45; cursor:default; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .grow { flex:1; min-width:180px; }
+  .conn { display:grid; grid-template-columns: 170px 1fr 150px auto auto; gap:8px; align-items:end; }
+  .conn label { margin-top:0; }
+  .vpnrow { display:grid; grid-template-columns: minmax(220px, 340px) auto auto 1fr; gap:8px; align-items:end; margin-top:10px; }
+  .vpnrow > label, .vpnrow .hint { margin:0; padding-bottom:8px; }
+  .cuenta { display:grid; grid-template-columns: 1.3fr 1fr auto auto; gap:8px; align-items:end; }
+  .cuenta > label, .cuenta .check { margin-top:0; }
+  .cuenta .check { padding-bottom:8px; }
+  #chip-pass { max-width:340px; overflow:hidden; text-overflow:ellipsis; }
+  .hint { font-size:12px; color:var(--muted); margin-top:8px; }
+  .scan { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .scan .tv { padding:6px 10px; border:1px solid var(--line); border-radius:7px; cursor:pointer; font-size:12px; background:var(--panel2); }
+  .scan .tv:hover { border-color:var(--link); }
+  nav.tabs { display:flex; gap:4px; margin:16px 0 12px; border-bottom:1px solid var(--line); }
+  nav.tabs button { background:transparent; color:var(--muted); border-radius:7px 7px 0 0; padding:9px 16px; border:1px solid transparent; border-bottom:none; }
+  nav.tabs button.active { color:var(--text); background:var(--panel); border-color:var(--line); }
+  .tab[hidden] { display:none !important; }
+  .split { display:grid; grid-template-columns: 460px 1fr; gap:14px; }
+  .check { display:flex; gap:7px; align-items:center; color:var(--muted); font-size:12px; margin-top:7px; }
+  .check input { width:auto; }
+  #log { height:560px; overflow:auto; background:#0a0c10; border:1px solid var(--line); border-radius:7px; padding:10px 12px; font:12px/1.55 ui-monospace, Menlo, Consolas, monospace; white-space:pre-wrap; }
+  .l-ok { color:var(--ok); } .l-bad { color:var(--bad); } .l-warn { color:var(--warn); } .l-head { color:#fff; font-weight:600; } .l-link { color:var(--link); cursor:pointer; text-decoration:underline; }
+  .validation { font-size:12px; margin-top:8px; white-space:pre-wrap; }
+  .OK, .ok { color:var(--ok); } .FALLO, .bad { color:var(--bad); } .OMITIDO, .warn, .OBS { color:var(--warn); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; color:var(--muted); font-weight:500; font-size:12px; padding:6px 8px; border-bottom:1px solid var(--line); }
+  td { padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr.clickable { cursor:pointer; } tr.clickable:hover td, tr.active td { background:var(--panel2); }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; border:1px solid var(--line); }
+  .pill.ok { border-color:#1f4a2a; } .pill.bad { border-color:#5a2626; } .pill.warn { border-color:#5a4718; }
+  .filters { display:grid; grid-template-columns: 120px 150px 140px 150px 1fr auto; gap:8px; align-items:end; }
+  .filters label { margin-top:0; }
+  .evsplit { display:grid; grid-template-columns: minmax(420px, 46%) 1fr; gap:14px; margin-top:12px; }
+  .scroll { max-height:640px; overflow:auto; }
+  .md { font-size:13px; }
+  .md h1 { font-size:18px; margin:0 0 8px; } .md h2 { font-size:13px; margin:16px 0 6px; } .md h3 { font-size:13px; color:var(--text); margin:12px 0 6px; }
+  .md pre { background:#0a0c10; border:1px solid var(--line); border-radius:7px; padding:10px; overflow:auto; font-size:12px; }
+  .md code { background:#0a0c10; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .md table { margin:8px 0; } .md blockquote { border-left:3px solid var(--warn); margin:8px 0; padding:4px 10px; color:var(--warn); }
+  .md a[data-dir] { cursor:pointer; }
+  .scen { border:1px solid var(--line); border-radius:8px; margin-top:10px; overflow:hidden; }
+  .scen > .head { padding:8px 10px; background:var(--panel2); cursor:pointer; display:flex; gap:8px; align-items:center; }
+  .scen > .body { padding:10px; }
+  .thumbs { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+  .thumbs figure { margin:0; width:200px; }
+  .thumbs img { width:200px; border-radius:6px; border:1px solid var(--line); cursor:zoom-in; display:block; }
+  .thumbs figcaption { font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  video { max-width:100%; border-radius:8px; margin:8px 0; }
+  .files a { margin-right:12px; font-size:12px; }
+  .kv { display:grid; grid-template-columns: 150px 1fr; gap:3px 12px; font-size:12px; margin:6px 0 10px; }
+  .kv b { color:var(--muted); font-weight:500; }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; }
+  .stat { background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:10px 14px; min-width:150px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .muted { color:var(--muted); }
+  .docs { display:grid; grid-template-columns: 260px 1fr; gap:14px; }
+  .doclink { padding:7px 9px; border-radius:7px; cursor:pointer; border:1px solid transparent; }
+  .doclink:hover, .doclink.active { background:var(--panel2); border-color:var(--line); }
+  dialog { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:10px; max-width:95vw; padding:8px; }
+  dialog img { max-width:90vw; max-height:86vh; display:block; }
+  @media (max-width: 1100px) { .split, .evsplit, .docs { grid-template-columns: 1fr; } .conn, .cuenta, .vpnrow, .filters { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i></i>QA Claro TV</div>
+  <span class="chip" id="chip-tv">TV …</span>
+  <span class="chip" id="chip-app">App …</span>
+  <span class="chip" id="chip-region">Región …</span>
+  <span class="chip" id="chip-vpn">VPN …</span>
+  <span class="chip" id="chip-kb">Conocimiento …</span>
+  <span class="chip" id="chip-llm">Ollama …</span>
+  <span class="chip" id="chip-pass">Contraseña …</span>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <h2>TV de prueba</h2>
+    <div class="conn">
+      <div><label>Tipo de TV</label>
+        <select id="plataforma"><option value="vidaa">Hisense VIDAA</option><option value="androidtv">Android TV</option></select></div>
+      <div><label>Dirección</label><input id="destino" placeholder="http://192.168.x.x:9226"></div>
+      <div><label>Región (VPN)</label><select id="region"></select></div>
+      <button id="conectar">Conectar</button>
+      <button id="escanear" class="ghost">Buscar TVs en la red</button>
+    </div>
+    <div class="vpnrow">
+      <div><label>VPN de la región (esta Mac)</label><select id="vpn"><option value="">Cargando…</option></select></div>
+      <button id="vpn-conectar" type="button" class="ghost">Conectar VPN</button>
+      <button id="vpn-desconectar" type="button" class="ghost">Desconectar</button>
+      <span class="hint" id="vpninfo"></span>
+    </div>
+    <div class="hint" id="tvinfo">La TV debe estar en la misma red (hotspot) que este equipo. Al elegir una VPN se ajusta la región; el robot confirma el país con el tráfico de la app. El emulador toma el DNS de la Mac al arrancar: conecta la VPN antes de abrirlo.</div>
+    <div id="scan" class="scan"></div>
+    <h2 style="margin-top:16px">Cuenta de prueba</h2>
+    <div class="cuenta">
+      <div><label>Correo</label><input id="cuenta" type="email" autocomplete="off" placeholder="correo@dominio.com"></div>
+      <div><label>Contraseña</label><input id="clave" type="password" autocomplete="new-password" placeholder="contraseña de la cuenta"></div>
+      <label class="check"><input id="pago" type="checkbox"> Tiene método de pago</label>
+      <button id="guardar-cuenta" type="button" class="ghost">Guardar cuenta</button>
+    </div>
+    <div class="hint" id="cuentainfo">El robot entra con esta cuenta aunque el Gherkin nombre otro correo. La contraseña queda solo en este equipo (<code>.panel-cuenta.json</code>): no va a git, al zip ni a las evidencias. Si la dejas vacía al guardar, se conserva la anterior. Sin método de pago, los pasos de renta se omiten. Desde la terminal, las mismas tres cosas van en <code>.env</code>: <code>TV_USER</code>, <code>TV_PASSWORD</code> y <code>TV_PAGO=1</code> o <code>0</code>.</div>
+  </div>
+
+  <nav class="tabs">
+    <button data-tab="ejecutar" class="active">Ejecutar</button>
+    <button data-tab="evidencias">Evidencias</button>
+    <button data-tab="conocimiento">Conocimiento</button>
+    <button data-tab="ayuda">Ayuda</button>
+  </nav>
+
+  <section class="tab" id="tab-ejecutar">
+    <div class="split">
+      <div class="card">
+        <h2>Qué correr</h2>
+        <select id="tipo">
+          <option value="gherkin">Pegar Gherkin y ejecutarlo</option>
+          <option value="smoke">Feature guardado (tickets, Android TV, Hisense)</option>
+          <option value="regresion" data-solo="vidaa">Regresión (contenidos fijos, comparable entre versiones)</option>
+          <option value="exploracion" data-solo="vidaa">Exploración funcional (rota contenidos)</option>
+          <option value="agente" data-solo="vidaa">Feature con agente (Ollama)</option>
+          <option value="generar">Generar feature desde un correo o ticket (Ollama)</option>
+          <option value="kb">Reconstruir base de conocimiento</option>
+        </select>
+        <div id="opt-gherkin">
+          <label>Gherkin · etiquetas: <code>@NI-5</code> ticket, <code>@region:NI</code>, <code>@androidtv</code>. El inicio de sesión usa la cuenta de prueba de arriba.</label>
+          <textarea id="gherkin" class="code" spellcheck="false"></textarea>
+          <div class="row" style="margin-top:8px">
+            <button id="abrir-gherkin" class="small ghost">Abrir archivo .feature…</button>
+            <input type="file" id="gherkin-file" accept=".feature,.txt,text/plain" hidden>
+            <button id="validar" class="small ghost">Validar</button>
+            <button id="ejemplo" class="small ghost">Insertar ejemplo</button>
+          </div>
+          <div id="validation" class="validation"></div>
+        </div>
+        <div id="opt-feature"><label>Feature</label><select id="archivo"></select></div>
+        <div id="opt-texto" hidden><label>Texto del correo o ticket</label><textarea id="texto" placeholder="Ej.: En Kids, el carrusel de Crunchyroll no muestra la chapita del addon…"></textarea></div>
+        <div id="opt-explorar">
+          <label>Solo estas pruebas (regex, opcional)</label><input id="pruebas" placeholder="Addons|Buscador|Claro TV">
+          <label>Nodos a recorrer</label><input id="nodos" placeholder="Inicio,Películas,Series,Kids">
+          <div class="check"><input type="checkbox" id="renta" checked> Incluir renta (solo si la cuenta tiene método de pago)</div>
+        </div>
+        <div class="check"><input type="checkbox" id="todo" checked> Captura de cada paso</div>
+        <div class="check" id="opt-video"><input type="checkbox" id="video"> Grabar video de la pantalla (Android TV)</div>
+        <div class="check"><input type="checkbox" id="traza" checked> Traza (Perfetto + logcat en Android, DevTools + HAR en VIDAA)</div>
+        <div class="check"><input type="checkbox" id="analista" checked> Al terminar, el agente redacta el "Análisis de traza" de cada escenario</div>
+        <div class="row" style="margin-top:14px">
+          <button id="run">Ejecutar</button>
+          <button id="stop" class="ghost" disabled>Detener</button>
+          <span id="jobinfo" class="muted" style="font-size:12px"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Log en vivo</h2>
+        <div id="log" class="muted">Sin ejecución.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-evidencias" hidden>
+    <div class="card">
+      <div class="filters">
+        <div><label>Región</label><select id="f-region"><option value="">Todas</option></select></div>
+        <div><label>Plataforma</label><select id="f-plataforma"><option value="">Todas</option><option value="androidtv">Android TV</option><option value="vidaa">Hisense VIDAA</option></select></div>
+        <div><label>Ticket</label><input id="f-ticket" placeholder="NI-5"></div>
+        <div><label>Resultado</label><select id="f-estado"><option value="">Todos</option><option value="fallos">Con falla (se replicó)</option><option value="ok">Todo OK</option><option value="noconcluyentes">No concluyentes</option><option value="pendientes">Pendientes de automatizar</option><option value="region">Región no coincide</option></select></div>
+        <div><label>Buscar</label><input id="f-q" placeholder="feature, escenario o versión"></div>
+        <button id="f-buscar" class="ghost">Buscar</button>
+      </div>
+      <div class="evsplit">
+        <div class="scroll"><table><thead><tr><th>Fecha</th><th>Región</th><th>Plataforma</th><th>Tickets</th><th>Resultado</th><th>Feature</th></tr></thead><tbody id="runs"></tbody></table>
+          <details style="margin-top:14px"><summary class="muted">Reportes anteriores (exploración, regresión, agente)</summary><div id="oldreports"></div></details>
+        </div>
+        <div class="scroll" id="rundetail"><span class="muted">Elige una corrida.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-conocimiento" hidden>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Base de conocimiento</h2><button id="kb-rebuild" class="small ghost">Reconstruir ahora</button></div>
+      <div class="stats" id="kb-stats" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h2>Pantallas de Android TV</h2>
+      <div class="hint" style="margin-top:0">Se registran solas en cada corrida. Las nuevas aparecen como <code>auto-xxxx</code>: ponles nombre para que el equipo y el agente las reconozcan.</div>
+      <table style="margin-top:8px"><thead><tr><th>Pantalla</th><th>Nombre</th><th>Visitas</th><th>Elementos</th><th>Textos vistos</th></tr></thead><tbody id="kb-android"></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Pantallas de Hisense VIDAA</h2>
+      <table><thead><tr><th>Pantalla</th><th>Ruta</th><th>Puntos</th><th>Descripción</th></tr></thead><tbody id="kb-vidaa"></tbody></table>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-ayuda" hidden>
+    <div class="docs">
+      <div class="card" id="doclist"></div>
+      <div class="card md scroll" id="docview"><span class="muted">Elige un documento.</span></div>
+    </div>
+  </section>
+</div>
+<dialog id="zoom"><img id="zoomimg" alt=""></dialog>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let token = localStorage.getItem('uiToken') || '';
+let platform = 'vidaa';
+let featureList = [];
+let cuentaConfigurada = false;
+const PLATFORM_LABEL = { vidaa: 'Hisense VIDAA', androidtv: 'Android TV', ambas: 'Ambas' };
+
+const api = async (url, options = {}) => {
+  const response = await fetch(url, { ...options, headers: { 'Content-Type': 'application/json', 'x-token': token, ...(options.headers || {}) } });
+  if (response.status === 401) {
+    token = prompt('Token del panel (UI_TOKEN)') || '';
+    localStorage.setItem('uiToken', token);
+    return api(url, options);
+  }
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || response.statusText);
+  return data;
+};
+const file = (p, download) => `/files/${encodeURI(p)}${token ? `?token=${encodeURIComponent(token)}` : ''}${download ? (token ? '&' : '?') + 'descargar' : ''}`;
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtDate = (iso) => new Date(iso).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' });
+
+const EXAMPLES = {
+  androidtv: `# language: es
+@region:NI @androidtv
+Característica: NI-1 Lentitud global en la navegación
+
+  Antecedentes:
+    Dado que el dispositivo Android TV está conectado
+    Y la app de Claro Video está abierta
+
+  @NI-1
+  Escenario: Los nodos cargan en menos de 5 segundos
+    Cuando inicio sesión con "correo@dominio.com"
+    Y entro con el perfil "Administrador"
+    Y paso el tutorial si aparece
+    Entonces la pantalla actual es "home"
+    Y el menú "Películas" carga en menos de 5 segundos
+    Y el menú "Series" carga en menos de 5 segundos
+    Y no aparece la pantalla de error
+    Y la app no se cerró ni se reinició
+`,
+  vidaa: `# language: es
+@region:AR @vidaa
+Característica: Navegación básica en Hisense
+
+  Antecedentes:
+    Dado que el DevTools de la TV está disponible en el puerto 9226
+    Y la página de Claro Video está abierta
+    Y inicio la traza de DevTools
+
+  Escenario: Menú principal
+    Dado estoy en la home
+    Cuando navego al menú "Películas"
+    Y tomo una captura "peliculas"
+    Entonces el menú principal tiene "Series"
+`
+};
+
+function chip(id, state, text) {
+  const el = $(id);
+  el.className = `chip ${state === true ? 'ok' : state === 'warn' ? 'warn' : state === 'muted' ? '' : 'bad'}`;
+  el.textContent = text;
+}
+
+// ---------- pestañas ----------
+document.querySelectorAll('nav.tabs button').forEach((button) => {
+  button.onclick = () => showTab(button.dataset.tab);
+});
+function showTab(name) {
+  document.querySelectorAll('nav.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab').forEach((t) => { t.hidden = t.id !== `tab-${name}`; });
+  if (name === 'evidencias') loadRuns();
+  if (name === 'conocimiento') loadKnowledge();
+  if (name === 'ayuda') loadDocs();
+}
+
+// ---------- TV ----------
+function applyPlatform(value) {
+  platform = value;
+  $('plataforma').value = value;
+  $('destino').placeholder = value === 'androidtv' ? '192.168.x.x:5555 · emulator-5554 · vacío = único dispositivo' : 'http://192.168.x.x:9226';
+  [...$('tipo').options].forEach((o) => { o.hidden = Boolean(o.dataset.solo) && o.dataset.solo !== value; });
+  if ($('tipo').selectedOptions[0]?.hidden) $('tipo').value = 'gherkin';
+  $('opt-video').hidden = value !== 'androidtv';
+  renderFeatures();
+  syncOptions();
+}
+
+async function refreshStatus() {
+  try {
+    const s = await api('/api/estado');
+    const editing = [$('destino'), $('plataforma'), $('region')].includes(document.activeElement);
+    if (!editing) {
+      if (s.target.plataforma !== platform) applyPlatform(s.target.plataforma);
+      $('destino').value = s.target.destino || '';
+      $('region').value = s.target.region || '';
+    }
+    const t = s.tv;
+    chip('chip-tv', t.ok, t.ok ? `${s.target.label} · ${t.browser || t.endpoint}` : `${s.target.label} sin conexión`);
+    chip('chip-app', t.app ? (t.warning ? 'warn' : true) : false, t.warning || t.app || (t.ok && t.error ? t.error : 'App no detectada'));
+    chip('chip-region', s.target.region ? 'warn' : 'muted', s.target.region ? `Región ${s.target.region} (VPN)` : 'Región sin elegir');
+    const kb = s.conocimiento || {};
+    chip('chip-kb', 'muted', `Conocimiento · ${kb.androidtv || 0} Android${kb.androidSinNombre ? ` (${kb.androidSinNombre} sin nombre)` : ''} · ${kb.vidaa || 0} VIDAA · ${kb.documentos || 0} docs`);
+    chip('chip-llm', s.ollama.installed, s.ollama.ok ? `${s.ollama.model}${s.ollama.installed ? '' : ' (no instalado)'}` : 'Ollama sin conexión');
+    applyCuenta(s.cuenta);
+    const v = s.vpn || {};
+    const vpnMismatch = v.conectada?.region && s.target.region && v.conectada.region !== s.target.region;
+    chip('chip-vpn', v.conectada ? (vpnMismatch ? 'warn' : true) : 'muted', !v.soportado ? 'VPN: manual' : v.conectada ? `VPN ${v.conectada.nombre}${vpnMismatch ? ` ≠ ${s.target.region}` : ''}` : 'Sin VPN');
+    if (vpnSupported && (vpnConnected()?.nombre || null) !== (v.conectada?.nombre || null) && document.activeElement !== $('vpn')) loadVpns();
+    const cuentaTxt = s.cuenta?.correo
+      ? `${s.cuenta.correo}${s.cuenta.pago ? ' · con pago' : ' · sin pago'}`
+      : (s.password ? 'Contraseña en .env' : 'Sin cuenta de prueba');
+    chip('chip-pass', s.password ? (s.cuenta?.configurada && !s.cuenta.pago ? 'warn' : true) : false, cuentaTxt);
+    if (!t.ok && t.error) $('tvinfo').textContent = t.error;
+    setRunning(s.job && s.job.running, s.job);
+  } catch (error) {
+    chip('chip-tv', false, error.message);
+  }
+}
+
+$('plataforma').onchange = () => {
+  applyPlatform($('plataforma').value);
+  $('destino').value = '';
+  if (!$('gherkin').value.trim() || Object.values(EXAMPLES).includes($('gherkin').value)) $('gherkin').value = EXAMPLES[platform];
+};
+
+function syncPago() {
+  const bloqueada = cuentaConfigurada && !$('pago').checked;
+  $('renta').disabled = bloqueada;
+  if (bloqueada) $('renta').checked = false;
+}
+function applyCuenta(c, force) {
+  if (!c) return;
+  cuentaConfigurada = Boolean(c.configurada);
+  const editing = [$('cuenta'), $('clave'), $('pago')].includes(document.activeElement);
+  if (!editing || force) {
+    $('cuenta').value = c.correo || '';
+    $('pago').checked = Boolean(c.pago);
+    $('clave').placeholder = c.password ? 'guardada · escribe otra para cambiarla' : 'contraseña de la cuenta';
+  }
+  syncPago();
+}
+function cuentaTocada() {
+  return cuentaConfigurada || $('pago').checked || Boolean($('cuenta').value.trim()) || Boolean($('clave').value);
+}
+function cuentaPayload() {
+  const payload = { correo: $('cuenta').value.trim(), pago: $('pago').checked };
+  if ($('clave').value) payload.password = $('clave').value;
+  return payload;
+}
+$('pago').onchange = syncPago;
+$('guardar-cuenta').onclick = async () => {
+  $('cuentainfo').textContent = 'Guardando…';
+  try {
+    const saved = await api('/api/cuenta', { method: 'POST', body: JSON.stringify(cuentaPayload()) });
+    $('clave').value = '';
+    applyCuenta(saved, true);
+    $('cuentainfo').textContent = saved.password
+      ? `Cuenta guardada${saved.pago ? ', con método de pago' : ', sin método de pago'}. La contraseña queda solo en este equipo.`
+      : 'Cuenta guardada, pero falta la contraseña: el inicio de sesión no va a poder entrar.';
+    refreshStatus();
+  } catch (error) {
+    $('cuentainfo').textContent = error.message;
+  }
+};
+
+$('conectar').onclick = async () => {
+  $('tvinfo').textContent = 'Conectando…';
+  try {
+    const r = await api('/api/tv', { method: 'POST', body: JSON.stringify({ plataforma: $('plataforma').value, destino: $('destino').value, region: $('region').value }) });
+    $('destino').value = r.target.destino || '';
+    $('tvinfo').innerHTML = r.tv.ok
+      ? `<span class="ok">Conectada</span>: ${esc(r.tv.browser || '')}${r.tv.app ? ` · ${esc(r.tv.app)}` : ''}${r.tv.warning ? ` · <span class="warn">${esc(r.tv.warning)}</span>` : ''}`
+      : `<span class="bad">Sin conexión</span>: ${esc(r.tv.error || '')}`;
+    refreshStatus();
+  } catch (error) {
+    $('tvinfo').textContent = error.message;
+  }
+};
+
+// ---------- VPN ----------
+let vpnList = [];
+let vpnSupported = false;
+const vpnConnected = () => vpnList.find((v) => v.conectada) || null;
+async function loadVpns() {
+  const r = await api(`/api/vpn?region=${encodeURIComponent($('region').value)}`).catch((e) => ({ soportado: false, mensaje: e.message, vpns: [] }));
+  vpnList = r.vpns || [];
+  vpnSupported = Boolean(r.soportado);
+  if (!vpnSupported) {
+    $('vpn').innerHTML = `<option value="">${esc(r.mensaje || 'No disponible')}</option>`;
+    ['vpn', 'vpn-conectar', 'vpn-desconectar'].forEach((id) => { $(id).disabled = true; });
+    $('vpninfo').textContent = 'Conecta la VPN a mano en este sistema.';
+    return;
+  }
+  const keep = vpnList.some((v) => v.nombre === $('vpn').value) ? $('vpn').value : '';
+  const selected = vpnConnected()?.nombre || keep || r.sugerida || '';
+  $('vpn').innerHTML = '<option value="">Sin VPN</option>' + vpnList.map((v) => `<option value="${esc(v.nombre)}">${esc(v.nombre)}${v.conectada ? ' · conectada' : ''}</option>`).join('');
+  $('vpn').value = selected;
+  renderVpn();
+}
+function renderVpn() {
+  const current = vpnConnected();
+  const chosen = vpnList.find((v) => v.nombre === $('vpn').value);
+  const mismatch = current?.region && $('region').value && current.region !== $('region').value;
+  $('vpninfo').innerHTML = current
+    ? `<span class="ok">Conectada: ${esc(current.nombre)}</span>${mismatch ? ` <span class="warn">· la región elegida es ${esc($('region').value)}</span>` : ''}`
+    : 'Ninguna VPN conectada: la app sale a internet desde el país de esta Mac.';
+  $('vpn-conectar').disabled = !chosen || chosen.conectada;
+  $('vpn-desconectar').disabled = !current;
+}
+$('vpn').onchange = () => {
+  const chosen = vpnList.find((v) => v.nombre === $('vpn').value);
+  if (chosen?.region && chosen.region !== $('region').value) {
+    $('region').value = chosen.region;
+    saveRegion().then(refreshStatus);
+  }
+  renderVpn();
+};
+$('region').addEventListener('change', () => {
+  if (!vpnConnected()) $('vpn').value = '';
+  loadVpns();
+});
+async function saveRegion() {
+  await api('/api/tv', { method: 'POST', body: JSON.stringify({ plataforma: $('plataforma').value, destino: $('destino').value, region: $('region').value }) }).catch(() => {});
+}
+async function vpnAction(accion) {
+  const nombre = accion === 'conectar' ? $('vpn').value : vpnConnected()?.nombre;
+  if (!nombre) return;
+  ['vpn-conectar', 'vpn-desconectar'].forEach((id) => { $(id).disabled = true; });
+  $('vpninfo').textContent = accion === 'conectar' ? `Conectando ${nombre}… (hasta 45 s)` : `Desconectando ${nombre}…`;
+  try {
+    await api('/api/vpn', { method: 'POST', body: JSON.stringify({ nombre, accion }) });
+    if (accion === 'conectar') await saveRegion();
+    await loadVpns();
+    refreshStatus();
+  } catch (error) {
+    $('vpninfo').innerHTML = `<span class="bad">${esc(error.message)}</span>`;
+    renderVpn();
+  }
+}
+$('vpn-conectar').onclick = () => vpnAction('conectar');
+$('vpn-desconectar').onclick = () => vpnAction('desconectar');
+
+$('escanear').onclick = async () => {
+  $('scan').innerHTML = '<span class="muted" style="font-size:12px">Buscando TVs (puertos 9226 VIDAA y 5555 ADB)…</span>';
+  $('escanear').disabled = true;
+  try {
+    const r = await api('/api/escanear');
+    const redes = r.redes.map((x) => `${x.red} (${x.interfaz})`).join(', ') || 'ninguna';
+    $('scan').innerHTML = `<span class="muted" style="font-size:12px;width:100%">Redes revisadas: ${esc(redes)}</span>` + (r.tvs.length
+      ? r.tvs.map((x) => `<div class="tv" data-p="${x.plataforma}" data-d="${esc(x.destino)}"><b>${esc(x.ip)}</b> · ${PLATFORM_LABEL[x.plataforma]} · <span class="muted">${esc(x.detalle)}</span></div>`).join('')
+      : '<span class="muted" style="font-size:12px">No encontré TVs. Android TV: activa Depuración por red. VIDAA: DevTools en 9226.</span>');
+    $('scan').querySelectorAll('.tv').forEach((el) => {
+      el.onclick = () => { applyPlatform(el.dataset.p); $('destino').value = el.dataset.d; $('conectar').click(); };
+    });
+  } catch (error) {
+    $('scan').textContent = error.message;
+  } finally {
+    $('escanear').disabled = false;
+  }
+};
+
+// ---------- ejecutar ----------
+async function loadFeatures() {
+  featureList = await api('/api/features');
+  renderFeatures();
+}
+
+function renderFeatures() {
+  const all = platform === 'androidtv' ? 'features/androidtv' : 'features';
+  const groups = {};
+  for (const f of featureList.filter((item) => item.plataforma === platform || item.plataforma === 'ambas')) {
+    const group = f.ticket ? `Tickets ${f.region}` : f.path.includes('/panel/') ? 'Pegados desde el panel' : PLATFORM_LABEL[f.plataforma];
+    (groups[group] = groups[group] || []).push(f);
+  }
+  $('archivo').innerHTML = `<option value="${all}">Todos los features de ${PLATFORM_LABEL[platform]}</option>`
+    + Object.entries(groups).map(([group, items]) => `<optgroup label="${esc(group)}">${items.map((f) => `<option value="${esc(f.path)}">${esc(f.path.split('/').pop())}${f.tickets?.length ? ` · ${esc(f.tickets.join(', '))}` : ''}</option>`).join('')}</optgroup>`).join('');
+}
+
+function syncOptions() {
+  const tipo = $('tipo').value;
+  $('opt-gherkin').hidden = tipo !== 'gherkin';
+  $('opt-feature').hidden = !['smoke', 'agente'].includes(tipo);
+  $('opt-texto').hidden = tipo !== 'generar';
+  $('opt-explorar').hidden = !['exploracion', 'regresion'].includes(tipo);
+  [...$('archivo').options].forEach((o, i) => { o.hidden = tipo === 'agente' && i === 0; });
+  if (tipo === 'agente' && $('archivo').selectedIndex === 0) $('archivo').selectedIndex = 1;
+}
+$('tipo').onchange = syncOptions;
+
+function setRunning(running, job) {
+  $('run').disabled = Boolean(running);
+  $('stop').disabled = !running;
+  $('conectar').disabled = Boolean(running);
+  $('jobinfo').textContent = job ? `${job.label} · ${running ? 'corriendo' : `terminó (${job.exitCode})`}` : '';
+}
+
+function logLine(line) {
+  const log = $('log');
+  if (log.classList.contains('muted')) { log.textContent = ''; log.classList.remove('muted'); }
+  const div = document.createElement('div');
+  div.textContent = line;
+  if (/✓/.test(line)) div.className = 'l-ok';
+  else if (/✗|Error/.test(line)) div.className = 'l-bad';
+  else if (/○|⚠|aviso|omitido/.test(line)) div.className = 'l-warn';
+  else if (/^Característica|^\s+Escenario/.test(line)) div.className = 'l-head';
+  const report = line.match(/^Reporte: (\S+)/);
+  if (report) { div.className = 'l-link'; div.onclick = () => openRunByReport(report[1]); }
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+function connectLog() {
+  const source = new EventSource(`/api/log${token ? `?token=${encodeURIComponent(token)}` : ''}`);
+  source.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    if (data.reset) {
+      $('log').textContent = '';
+      (data.lines || []).forEach(logLine);
+      setRunning(data.job && data.job.running, data.job);
+    }
+    if (data.line) logLine(data.line);
+    if (data.done) {
+      setRunning(false, data.job);
+      loadFeatures();
+      refreshStatus();
+      if (data.job.tipo === 'analista' && currentRun) openRun(currentRun, $('runs').querySelector('tr.active'));
+      else if (data.job.output && /^evidencias\/.*resumen\.md$/.test(data.job.output)) openRunByReport(data.job.output);
+    }
+  };
+}
+
+function showValidation(v) {
+  const lines = [];
+  if (v.error) lines.push(`<span class="bad">✗ ${esc(v.error)}</span>`);
+  else {
+    lines.push(`${v.ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'} ${esc(v.feature)} · ${v.escenarios} escenario(s), ${v.pasos} paso(s)`);
+    lines.push(`${v.ejecutables ? '<span class="ok">' : '<span class="warn">'}${v.ejecutables} de ${v.escenarios} escenario(s) se pueden ejecutar en ${esc(PLATFORM_LABEL[platform])}</span>${v.ejecutables < v.escenarios ? '; el resto queda como pendiente de automatizar (validar a mano)' : ''}`);
+  }
+  for (const s of v.sinDefinicion || []) lines.push(`<span class="warn">Paso que el robot todavía no tiene (línea ${s.linea}): ${esc(s.texto)}</span>`);
+  for (const s of v.pendientes || []) lines.push(`<span class="warn">Paso que no existe en ${esc(PLATFORM_LABEL[platform])} (línea ${s.linea}): ${esc(s.texto)}</span>`);
+  for (const s of v.otraPlataforma || []) lines.push(`<span class="muted">Escenario de ${esc(s.plataforma)}, se omite: ${esc(s.escenario)}</span>`);
+  for (const a of v.avisos || []) lines.push(`<span class="warn">⚠ ${esc(a)}</span>`);
+  $('validation').innerHTML = lines.join('\n');
+}
+
+$('validar').onclick = async () => {
+  try { showValidation(await api('/api/validar', { method: 'POST', body: JSON.stringify({ gherkin: $('gherkin').value }) })); }
+  catch (error) { $('validation').textContent = error.message; }
+};
+$('ejemplo').onclick = () => { $('gherkin').value = EXAMPLES[platform]; $('validation').textContent = ''; };
+async function loadGherkinFile(f) {
+  if (!f) return;
+  $('gherkin').value = await f.text();
+  $('tipo').value = 'gherkin';
+  syncOptions();
+  $('validation').textContent = `Cargado: ${f.name}`;
+  $('validar').click();
+}
+$('abrir-gherkin').onclick = () => $('gherkin-file').click();
+$('gherkin-file').onchange = async () => {
+  await loadGherkinFile($('gherkin-file').files[0]);
+  $('gherkin-file').value = '';
+};
+$('gherkin').ondragover = (e) => e.preventDefault();
+$('gherkin').ondrop = (e) => {
+  const f = e.dataTransfer.files[0];
+  if (!f) return;
+  e.preventDefault();
+  loadGherkinFile(f);
+};
+
+$('run').onclick = async () => {
+  const tipo = $('tipo').value;
+  const body = { tipo, archivo: $('archivo').value, texto: $('texto').value, gherkin: $('gherkin').value, env: {} };
+  if (cuentaTocada()) body.cuenta = cuentaPayload();
+  if (['exploracion', 'regresion'].includes(tipo)) {
+    body.env.PRUEBAS = $('pruebas').value;
+    body.env.NODOS = $('nodos').value;
+    if (!$('renta').checked) body.env.RENTA = '0';
+  }
+  if ($('todo').checked) body.env.EVIDENCE = 'todo';
+  if (platform === 'androidtv' && $('video').checked) body.env.VIDEO = '1';
+  if (!$('traza').checked) body.env.TRACE = '0';
+  if ($('analista').checked) body.analista = true;
+  if (tipo === 'gherkin') {
+    const v = await api('/api/validar', { method: 'POST', body: JSON.stringify({ gherkin: body.gherkin }) }).catch((e) => ({ error: e.message }));
+    showValidation(v);
+    if (v.error) return;
+    const faltan = (v.sinDefinicion || []).length + (v.pendientes || []).length;
+    if (faltan && !confirm(`${v.ejecutables} de ${v.escenarios} escenarios se pueden ejecutar. Los demás quedan en el resumen como "pendiente de automatizar" con los ${faltan} pasos que faltan.\n\n¿Ejecutar?`)) return;
+    if ((v.avisos || []).length && !confirm(`Hay avisos:\n${v.avisos.join('\n')}\n\n¿Ejecutar de todas formas?`)) return;
+    const renta = /rento el título|abro un título de renta/i.test(body.gherkin);
+    if (renta && cuentaTocada() && !$('pago').checked && !confirm('Esta cuenta no tiene método de pago. Los pasos de renta se omiten y no se cobra. ¿Continuar?')) return;
+    if (renta && (!cuentaTocada() || $('pago').checked) && !confirm('El Gherkin renta contenido con el método de pago de la cuenta. ¿Continuar?')) return;
+  }
+  if (['exploracion', 'regresion'].includes(tipo) && $('renta').checked && !confirm('La prueba puede rentar contenido con el método de pago de la cuenta. ¿Continuar?')) return;
+  if (!$('region').value && ['gherkin', 'smoke'].includes(tipo) && !confirm('No elegiste región. La evidencia se guardará con la región que detecte el robot (o SIN-REGION). ¿Continuar?')) return;
+  const region = $('region').value;
+  const hasRegionVpn = vpnList.some((v) => v.region === region);
+  if (vpnSupported && region && hasRegionVpn && vpnConnected()?.region !== region && ['gherkin', 'smoke'].includes(tipo)
+    && !confirm(`La región es ${region} pero ${vpnConnected() ? `la VPN conectada es ${vpnConnected().nombre}` : 'no hay VPN conectada'}. El resultado saldrá "no concluyente: región distinta". ¿Ejecutar de todas formas?`)) return;
+  try {
+    await api('/api/ejecutar', { method: 'POST', body: JSON.stringify(body) });
+    if (body.cuenta) {
+      $('clave').value = '';
+      cuentaConfigurada = true;
+      syncPago();
+    }
+  } catch (error) {
+    alert(error.message);
+  }
+};
+$('stop').onclick = () => api('/api/detener', { method: 'POST' });
+
+// ---------- evidencias ----------
+let runs = [];
+async function loadRuns() {
+  const params = new URLSearchParams({ region: $('f-region').value, plataforma: $('f-plataforma').value, ticket: $('f-ticket').value, estado: $('f-estado').value, q: $('f-q').value });
+  runs = await api(`/api/indice?${params}`);
+  $('runs').innerHTML = runs.map((run, i) => {
+    const state = [
+      run.fallos ? `<span class="pill bad">${run.fallos} con falla</span>` : '',
+      run.noConcluyentes ? `<span class="pill warn">${run.noConcluyentes} no concluyentes</span>` : '',
+      run.pendientes ? `<span class="pill">${run.pendientes} pendientes</span>` : '',
+      `<span class="pill ok">${run.ok}/${run.total} OK</span>`
+    ].filter(Boolean).join(' ');
+    const region = `${esc(run.region)}${run.regionDetectada ? (run.regionCoincide ? ' <span class="ok">✓</span>' : ` <span class="warn" title="La app respondió como ${esc(run.regionDetectada)}">⚠ ${esc(run.regionDetectada)}</span>`) : ''}`;
+    return `<tr class="clickable" data-i="${i}"><td>${fmtDate(run.fecha)}</td><td>${region}</td><td>${esc(PLATFORM_LABEL[run.plataforma] || run.plataforma)}${run.version ? ` ${esc(run.version)}` : ''}</td><td>${esc(run.tickets.join(', ') || '—')}</td><td>${state}</td><td>${esc(run.feature)}</td></tr>`;
+  }).join('') || '<tr><td colspan="6" class="muted">Sin corridas con esos filtros.</td></tr>';
+  $('runs').querySelectorAll('tr[data-i]').forEach((tr) => { tr.onclick = () => openRun(runs[Number(tr.dataset.i)], tr); });
+  const old = await api('/api/reportes');
+  $('oldreports').innerHTML = old.filter((r) => !r.run).slice(0, 60).map((r) => `<div class="doclink" data-path="${esc(r.path)}">${esc(r.name)} <span class="muted">${fmtDate(r.mtime)}</span></div>`).join('') || '<span class="muted">Ninguno.</span>';
+  $('oldreports').querySelectorAll('[data-path]').forEach((el) => { el.onclick = () => openOldReport(el.dataset.path); });
+}
+['f-region', 'f-plataforma', 'f-estado'].forEach((id) => { $(id).onchange = loadRuns; });
+$('f-buscar').onclick = loadRuns;
+$('f-q').onkeydown = (e) => { if (e.key === 'Enter') loadRuns(); };
+$('f-ticket').onkeydown = (e) => { if (e.key === 'Enter') loadRuns(); };
+
+async function openRunByReport(reportPath) {
+  showTab('evidencias');
+  await loadRuns();
+  const run = runs.find((item) => item.resumen === reportPath);
+  if (run) openRun(run, $('runs').querySelector(`tr[data-i="${runs.indexOf(run)}"]`));
+}
+
+function verdictOf(s, run) {
+  if (s.veredicto !== undefined) return s.veredicto;
+  if (!s.tickets.length) return '';
+  if (!run.regionCoincide) return 'no concluyente: región distinta';
+  return s.estado === 'FALLO' ? 'se replicó en QC' : s.estado === 'OK' ? 'no se replicó en QC' : '';
+}
+
+let currentRun = null;
+function openRun(run, tr) {
+  currentRun = run;
+  $('runs').querySelectorAll('tr').forEach((row) => row.classList.toggle('active', row === tr));
+  const regionNote = run.regionDetectada
+    ? (run.regionCoincide ? `<span class="ok">la app respondió como ${esc(run.regionDetectada)} ✓</span>` : `<span class="warn">⚠ la app respondió como ${esc(run.regionDetectada)}: revisa la VPN</span>`)
+    : '<span class="muted">sin confirmar desde el tráfico</span>';
+  $('rundetail').innerHTML = `
+    <div class="md"><h1>${esc(run.feature)}</h1></div>
+    <div class="kv">
+      <b>Fecha</b><span>${new Date(run.fecha).toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' })}</span>
+      <b>Región</b><span>${esc(run.region)} · ${regionNote}</span>
+      <b>Plataforma</b><span>${esc(PLATFORM_LABEL[run.plataforma] || run.plataforma)}${run.version ? ` · app ${esc(run.version)}` : ''}${run.dispositivo ? ` · ${esc(run.dispositivo)}` : ''}</span>
+      ${run.archivo ? `<b>Gherkin</b><span><a href="${file(run.archivo)}" target="_blank">${esc(run.archivo)}</a></span>` : ''}
+      <b>Carpeta</b><span>${esc(run.ruta)} · <a href="${file(run.resumen)}" target="_blank">resumen.md</a></span>
+    </div>
+    ${run.escenarios.map((s) => `
+      <div class="scen" data-ruta="${esc(s.ruta || '')}">
+        <div class="head"><span class="pill ${s.estado === 'OK' ? 'ok' : s.estado === 'FALLO' ? 'bad' : s.estado === 'PENDIENTE' ? '' : 'warn'}">${esc(s.estado)}</span>
+          ${s.tickets.length ? `<b>${esc(s.tickets.join(', '))}</b>` : ''} ${esc(s.nombre)}
+          ${verdictOf(s, run) ? `<span class="${/no concluyente/.test(verdictOf(s, run)) ? 'warn' : 'muted'}">· ${esc(verdictOf(s, run))}</span>` : ''}</div>
+        <div class="body" hidden>
+          ${s.pasoFallido ? `<div><b>Paso que falló:</b> ${esc(s.pasoFallido)}</div>` : ''}
+          ${s.error ? `<div class="${s.estado === 'FALLO' ? 'bad' : 'warn'}">${esc(s.error)}</div>` : ''}
+          ${(s.pasosPendientes || []).length ? `<div class="muted" style="margin-top:6px">Pasos que el robot todavía no sabe hacer:</div><ul style="margin:4px 0 0 18px;font-size:12px">${s.pasosPendientes.map((p) => `<li>línea ${p.line}: ${esc(p.text)} <span class="muted">(${esc(p.why)})</span></li>`).join('')}</ul>` : ''}
+          <div class="analysis"></div>
+          ${s.ruta ? `<div class="row" style="margin:8px 0"><button class="small ghost" data-analizar="${esc(s.ruta)}">Redactar análisis (agente)</button></div>` : ''}
+          <div class="ev">${s.ruta ? 'Cargando evidencia…' : '<span class="muted">Sin evidencia: el robot no ejecutó este escenario.</span>'}</div>
+        </div>
+      </div>`).join('')}`;
+  $('rundetail').querySelectorAll('.scen').forEach((box, i) => {
+    box.querySelector('.head').onclick = () => toggleScenario(box);
+    if (i === 0 || ['FALLO', 'NO-CONCLUYENTE'].includes(run.escenarios[i].estado)) toggleScenario(box);
+  });
+  $('rundetail').querySelectorAll('[data-analizar]').forEach((button) => {
+    button.onclick = async () => {
+      try {
+        await api('/api/ejecutar', { method: 'POST', body: JSON.stringify({ tipo: 'analista', archivo: button.dataset.analizar }) });
+        button.textContent = 'Redactando… (ver log en Ejecutar)';
+        button.disabled = true;
+      } catch (error) {
+        alert(error.message);
+      }
+    };
+  });
+}
+
+async function toggleScenario(box) {
+  const body = box.querySelector('.body');
+  body.hidden = !body.hidden;
+  if (body.hidden || body.dataset.loaded || !box.dataset.ruta) return;
+  body.dataset.loaded = '1';
+  try {
+    const ev = await api(`/api/evidencia?dir=${encodeURIComponent(box.dataset.ruta)}`);
+    body.querySelector('.ev').innerHTML = evidenceHtml(ev);
+    const analysis = ev.files.find((f) => f.name === 'analisis.md');
+    if (analysis) {
+      const text = await (await fetch(file(analysis.path))).text();
+      body.querySelector('.analysis').innerHTML = `<div class="card md" style="background:var(--panel2);margin:8px 0">${markdown(text)}<div class="row"><button class="small ghost" data-copy>Copiar párrafo</button></div></div>`;
+      const paragraph = (text.match(/^Análisis de traza:.*$/m) || [''])[0];
+      body.querySelector('[data-copy]').onclick = async (e) => { await navigator.clipboard.writeText(paragraph); e.target.textContent = 'Copiado'; };
+      const button = body.querySelector('[data-analizar]');
+      if (button) button.textContent = 'Volver a redactar (agente)';
+    }
+    body.querySelectorAll('img').forEach((img) => { img.onclick = () => { $('zoomimg').src = img.src; $('zoom').showModal(); }; });
+  } catch (error) {
+    body.querySelector('.ev').textContent = error.message;
+  }
+}
+
+function androidSummary(a) {
+  if (!a) return '';
+  const rows = [];
+  if (a.app) rows.push(['App', `${a.app.package} ${a.app.versionName || ''}`]);
+  if (a.screen) rows.push(['Pantalla final', a.screen]);
+  if (a.menuTimes) rows.push(['Carga de nodos', Object.entries(a.menuTimes).map(([k, v]) => `${k} ${v == null ? '>20 s' : (v / 1000).toFixed(1) + ' s'}`).join(' · ')]);
+  if (a.jank && a.jank.frames != null) rows.push(['Frames lentos', `${a.jank.janky}/${a.jank.frames} (${a.jank.jankyPercent}%) · p90 ${a.jank.p90} ms`]);
+  if (a.tutorial) rows.push(['Tutorial', a.tutorial.audio || a.tutorial.playing ? `reprodujo (${Math.round((a.tutorial.durationMs || a.tutorial.waitedMs) / 1000)} s)` : `no reprodujo en ${Math.round(a.tutorial.waitedMs / 1000)} s`]);
+  if (a.crashes) rows.push(['Crashes / ANR', `${a.crashes.fatal.length} / ${a.crashes.anr.length}`]);
+  if (a.traceError) rows.push(['Traza (error)', a.traceError]);
+  return `<div class="kv">${rows.map(([k, v]) => `<b>${esc(k)}</b><span>${esc(v)}</span>`).join('')}</div>`;
+}
+
+function evidenceHtml(ev) {
+  const images = ev.files.filter((f) => /\.(png|jpe?g)$/i.test(f.name));
+  const videos = ev.files.filter((f) => /\.(webm|mp4)$/i.test(f.name));
+  const others = ev.files.filter((f) => !images.includes(f) && !videos.includes(f));
+  const r = ev.result || {};
+  const label = (name) => ({ 'trace.pftrace': 'traza Perfetto', 'trace.json': 'traza DevTools', 'logcat.txt': 'logcat', 'network.har': 'red (HAR)', 'network.chls': 'Charles', 'result.json': 'detalle JSON' }[name] || name);
+  return `${androidSummary(r.android)}
+    <div class="thumbs">${images.map((f) => `<figure><img src="${file(f.path)}" alt="${esc(f.name)}"><figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div>
+    ${videos.map((f) => `<video controls preload="metadata" src="${file(f.path)}"></video>`).join('')}
+    <div class="files">${others.map((f) => `<a href="${file(f.path, /\.(har|chls|pftrace)$/.test(f.name))}" target="_blank">${esc(label(f.name))}</a>`).join('')}
+      ${others.some((f) => /\.pftrace$/.test(f.name)) ? '<a href="https://ui.perfetto.dev" target="_blank">abrir ui.perfetto.dev</a>' : ''}</div>`;
+}
+
+async function openOldReport(p) {
+  const text = await (await fetch(file(p))).text();
+  $('rundetail').innerHTML = `<div class="md">${markdown(text)}</div>`;
+  $('rundetail').querySelectorAll('a[data-dir]').forEach((a) => {
+    a.onclick = async () => {
+      const ev = await api(`/api/evidencia?dir=${encodeURIComponent(a.dataset.dir)}`);
+      const div = document.createElement('div');
+      div.innerHTML = `<h3>${esc(a.dataset.dir)}</h3>${evidenceHtml(ev)}`;
+      a.after(div);
+    };
+  });
+}
+
+// ---------- conocimiento ----------
+async function loadKnowledge() {
+  const k = await api('/api/conocimiento');
+  const r = k.resumen;
+  $('kb-stats').innerHTML = [
+    [r.androidtv, 'pantallas Android TV'], [r.androidSinNombre, 'nuevas sin nombre'], [r.vidaa, 'pantallas VIDAA'], [r.documentos, 'documentos para el agente']
+  ].map(([n, t]) => `<div class="stat"><b>${n || 0}</b><span>${t}</span></div>`).join('')
+    + `<div class="stat"><b style="font-size:14px">${k.kbActualizado ? fmtDate(k.kbActualizado) : '—'}</b><span>última reconstrucción</span></div>`;
+  $('kb-android').innerHTML = k.android.pantallas.map((p) => `<tr>
+      <td><code>${esc(p.id)}</code>${p.conocida ? '' : ' <span class="pill warn">nueva</span>'}</td>
+      <td><div class="row"><input class="grow" value="${esc(p.nombre || '')}" data-id="${esc(p.id)}" placeholder="nombre de la pantalla"><button class="small ghost" data-save="${esc(p.id)}">Guardar</button></div></td>
+      <td>${p.visitas}</td><td>${p.elementos}</td><td class="muted">${esc(p.textos.join(' · ').slice(0, 160))}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Todavía no hay pantallas: corre un Gherkin en Android TV.</td></tr>';
+  $('kb-android').querySelectorAll('[data-save]').forEach((button) => {
+    button.onclick = async () => {
+      const input = $('kb-android').querySelector(`input[data-id="${button.dataset.save}"]`);
+      try { await api('/api/conocimiento/pantalla', { method: 'POST', body: JSON.stringify({ id: button.dataset.save, nombre: input.value }) }); button.textContent = 'Guardado'; }
+      catch (error) { alert(error.message); }
+    };
+  });
+  $('kb-vidaa').innerHTML = k.vidaa.map((p) => `<tr><td><code>${esc(p.id)}</code></td><td>${esc(p.ruta)}</td><td>${p.puntos}</td><td class="muted">${esc(p.descripcion)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Sin pantallas.</td></tr>';
+}
+$('kb-rebuild').onclick = async () => {
+  try { await api('/api/ejecutar', { method: 'POST', body: JSON.stringify({ tipo: 'kb' }) }); showTab('ejecutar'); }
+  catch (error) { alert(error.message); }
+};
+
+// ---------- ayuda ----------
+async function loadDocs() {
+  const docs = await api('/api/docs');
+  $('doclist').innerHTML = '<h2>Documentos</h2>' + docs.map((d) => `<div class="doclink" data-path="${esc(d.path)}">${esc(d.name.replace(/\.md$/, '').replace(/_/g, ' '))}</div>`).join('');
+  $('doclist').querySelectorAll('.doclink').forEach((el) => {
+    el.onclick = async () => {
+      $('doclist').querySelectorAll('.doclink').forEach((x) => x.classList.toggle('active', x === el));
+      $('docview').innerHTML = markdown(await (await fetch(file(el.dataset.path))).text());
+      $('docview').querySelectorAll('a[data-doc]').forEach((a) => {
+        a.onclick = (e) => {
+          e.preventDefault();
+          const target = [...$('doclist').querySelectorAll('.doclink')].find((x) => x.dataset.path.endsWith(`/${a.dataset.doc}`) || x.dataset.path.endsWith(a.dataset.doc.replace(/^.*\//, '')));
+          if (target) target.click();
+        };
+      });
+    };
+  });
+  const first = $('doclist').querySelector('.doclink');
+  if (first && $('docview').querySelector('.muted')) first.click();
+}
+
+function inline(text) {
+  return esc(text)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
+    .replace(/\[([^\]]+)\]\(([^)]+\.md)\)/g, (m, label, target) => `<a href="#" data-doc="${target.replace(/^(\.\.\/)?(docs\/)?/, '')}">${label}</a>`)
+    .replace(/(^|[\s(])((?:evidencias|artifacts)\/[^\s<)|]+)/g, (m, pre, p) => `${pre}<a data-dir="${p}">${p}</a>`);
+}
+
+function markdown(source) {
+  const out = [];
+  const lines = source.split('\n');
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    if (line.startsWith('```')) {
+      const block = [];
+      for (i += 1; i < lines.length && !lines[i].startsWith('```'); i += 1) block.push(lines[i]);
+      out.push(`<pre>${esc(block.join('\n'))}</pre>`);
+    } else if (/^\|/.test(line)) {
+      const rows = [];
+      for (; i < lines.length && /^\|/.test(lines[i]); i += 1) rows.push(lines[i]);
+      i -= 1;
+      const cells = (row) => row.replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const body = rows.filter((row) => !/^\|[\s|:-]+\|$/.test(row));
+      out.push(`<table><thead><tr>${cells(body[0]).map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.slice(1).map((row) => `<tr>${cells(row).map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+    } else if (/^#{1,4}\s/.test(line)) {
+      const level = Math.min(3, line.match(/^#+/)[0].length);
+      out.push(`<h${level}>${inline(line.replace(/^#+\s*/, ''))}</h${level}>`);
+    } else if (/^\s*[-*]\s+/.test(line)) {
+      const items = [];
+      for (; i < lines.length && /^\s*[-*]\s+/.test(lines[i]); i += 1) items.push(`<li>${inline(lines[i].replace(/^\s*[-*]\s+/, ''))}</li>`);
+      i -= 1;
+      out.push(`<ul>${items.join('')}</ul>`);
+    } else if (/^\s*\d+\.\s+/.test(line)) {
+      const items = [];
+      for (; i < lines.length && /^\s*\d+\.\s+/.test(lines[i]); i += 1) items.push(`<li>${inline(lines[i].replace(/^\s*\d+\.\s+/, ''))}</li>`);
+      i -= 1;
+      out.push(`<ol>${items.join('')}</ol>`);
+    } else if (/^>\s?/.test(line)) {
+      out.push(`<blockquote>${inline(line.replace(/^>\s?/, ''))}</blockquote>`);
+    } else if (line.trim()) {
+      out.push(`<p>${inline(line)}</p>`);
+    }
+  }
+  return out.join('\n');
+}
+
+$('zoom').onclick = () => $('zoom').close();
+
+(async () => {
+  const regions = await api('/api/regiones').catch(() => []);
+  $('region').innerHTML = '<option value="">Sin elegir</option>' + regions.map((r) => `<option>${r}</option>`).join('');
+  $('f-region').innerHTML = '<option value="">Todas</option>' + ['SIN-REGION', ...regions].map((r) => `<option>${r}</option>`).join('');
+  const t = await api('/api/tv').catch(() => null);
+  applyCuenta(await api('/api/cuenta').catch(() => null), true);
+  applyPlatform(t ? t.target.plataforma : 'vidaa');
+  if (t) { $('destino').value = t.target.destino || ''; $('region').value = t.target.region || ''; }
+  loadVpns();
+  $('gherkin').value = EXAMPLES[platform];
+  connectLog();
+  await loadFeatures();
+  await refreshStatus();
+  setInterval(refreshStatus, 15000);
+})();
+</script>
+</body>
+</html>

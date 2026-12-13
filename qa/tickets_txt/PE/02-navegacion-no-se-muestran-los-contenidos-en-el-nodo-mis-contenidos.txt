@@ -1,0 +1,34 @@
+STV_TATA | CV - PE 3.11.0 - OPE - Hisense - Navegación - No se muestran los contenidos en el nodo Mis contenidos
+
+PRIORIDAD: CRITICAL
+DISPOSITIVOS: STV_HISENSE
+REGIÓN: PE
+AMBIENTE: PROD
+VERSIÓN APP: 3.11.0
+S.O.: VIDAA
+CUENTA: qc_hntv_pe@outlook.com
+
+Description=>
+
+Se reporta que, al ingresar al nodo Mis contenidos en la aplicación Claro Video para dispositivos Hisense con sistema operativo VIDAA, no se muestran los contenidos de sus secciones (Seguir viendo, Mis favoritos, Mis alquileres y Mi lista).
+
+Análisis de traza: El nodo Mis contenidos se muestra en el menú y se carga su estructura con seis carruseles: Seguir viendo, Mis favoritos, Mis grabaciones, Por grabar, Mis alquileres y Mi lista (peticiones #41 y #811). Sin embargo, al ingresar al nodo la aplicación solo consulta el carrusel de Mis grabaciones (#815) y muestra una imagen genérica (#813). En ningún momento se solicitan los contenidos de Seguir viendo, Mis favoritos, Mis alquileres ni Mi lista, aun cuando en la misma sesión se rentó una película (#506), que debería aparecer en Mis alquileres.
+
+Evidencia visual: Pendiente.
+Traza: https://drive.google.com/file/d/177wKREnn2sp3jnxWsb13MlyXLqpzU_nn/view?usp=share_link
+
+STEP BY STEP:
+
+1. Ingresar a la aplicación Claro Video.
+2. Iniciar sesión con una cuenta válida.
+3. Rentar o reproducir un contenido.
+4. Acceder al nodo Mis contenidos.
+5. Revisar los carruseles Seguir viendo, Mis alquileres y Mi lista.
+
+RESULTADO OBTENIDO:
+
+Los carruseles del nodo Mis contenidos no muestran contenido.
+
+RESULTADO ESPERADO:
+
+La aplicación debe mostrar en cada carrusel de Mis contenidos los contenidos correspondientes a la cuenta.

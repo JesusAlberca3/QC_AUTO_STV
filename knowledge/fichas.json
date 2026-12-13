@@ -1,0 +1,624 @@
+{
+  "titles": {
+    "Náufrago": {
+      "hash": "#/movies",
+      "title": "Náufrago",
+      "originalTitle": "CAST AWAY (2000)",
+      "genre": "Aventuras, Drama",
+      "year": "2000",
+      "rating": "+12 Años",
+      "duration": "2 h 18 min",
+      "description": "Chuck Noland, un ingeniero de sistemas de FedEx cuya existencia dominada las 24 horas del día, termina abruptamente cuando un angustioso accidente de avión lo d...",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T08:50:52.277Z",
+      "firstSeenAt": "2026-12-08T08:18:06.547Z",
+      "priceChanged": false
+    },
+    "Duna: Parte Dos": {
+      "hash": "#/movies",
+      "title": "Duna: Parte Dos",
+      "originalTitle": "DUNE: PART TWO (2024)",
+      "genre": "acción, ciencia ficción",
+      "year": "2024",
+      "rating": "+12 Años",
+      "duration": "2 h 39 min",
+      "description": "En su travesía mítica, Paul Atreides se alía con Chani y los fremen en busca de venganza y decide luchar por impedir un futuro terrible que solo él puede prever...",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T08:51:16.006Z",
+      "firstSeenAt": "2026-12-08T08:19:15.854Z",
+      "priceChanged": false
+    },
+    "Amigos por Siempre": {
+      "hash": "#/movies",
+      "title": "Amigos por Siempre",
+      "originalTitle": "THE UPSIDE (2017)",
+      "genre": "comedia, Drama",
+      "year": "2017",
+      "rating": "+12 Años",
+      "duration": "1 h 54 min",
+      "description": "Una mirada cómica a la relación entre un hombre rico con cuadriplejia y un hombre desempleado con antecedentes penales que es contratado para ayudarlo.",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T08:51:43.255Z",
+      "firstSeenAt": "2026-12-08T08:19:41.811Z",
+      "priceChanged": false
+    },
+    "Un Vecino Gruñón": {
+      "hash": "#/movies",
+      "title": "Un Vecino Gruñón",
+      "originalTitle": "A MAN CALLED OTTO (2022)",
+      "genre": "comedia, Drama",
+      "year": "2022",
+      "rating": "+12 Años",
+      "duration": "2 h 6 min",
+      "description": "Un viudo gruñón forma una amistad inesperada con sus nuevos vecinos que cambia su mundo.",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T08:52:09.411Z",
+      "firstSeenAt": "2026-12-08T08:20:06.226Z",
+      "priceChanged": false
+    },
+    "El hombre araña 3": {
+      "hash": "#/movies",
+      "title": "El hombre araña 3",
+      "originalTitle": "Spider-Man 3 (2007)",
+      "genre": "Acción, Aventuras",
+      "year": "2007",
+      "rating": "+12 Años",
+      "duration": "2 h 19 min",
+      "description": "Peter Parker se enfrenta a su costado más oscuro: un hombre araña negro busca cobrar venganza.",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Ver trailer",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T08:52:35.037Z",
+      "firstSeenAt": "2026-12-08T08:20:32.248Z",
+      "priceChanged": false
+    },
+    "Los pitufos 2": {
+      "hash": "#/movies",
+      "title": "Los pitufos 2",
+      "originalTitle": "Smurfs 2, The",
+      "genre": "Aventuras, Comedy",
+      "year": "2013",
+      "rating": "+7 Años",
+      "duration": "1 h 44 min",
+      "description": "Gargamel es ahora el hechicero de moda, pero no deja de acechar a los Pitufos.",
+      "buttons": [
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "desconocido",
+      "readAt": "2026-12-08T08:24:34.730Z",
+      "firstSeenAt": "2026-12-08T08:24:00.607Z",
+      "priceChanged": false
+    },
+    "Sonido de la muerte": {
+      "hash": "#/movies",
+      "title": "Sonido de la muerte",
+      "originalTitle": "Whistle",
+      "genre": "Misterio, Thriller",
+      "year": "2025",
+      "rating": "+16 Años",
+      "duration": "1 h 40 min",
+      "description": "Unos estudiantes desatan una maldición mortal al usar un antiguo silbato azteca.",
+      "episode": "",
+      "buttons": [
+        "$690 Alquilar película 48 h",
+        "Ver trailer",
+        "Quitar de Mi lista"
+      ],
+      "prices": [
+        "$690"
+      ],
+      "priceTexts": [
+        "$690"
+      ],
+      "badges": [],
+      "access": "pago",
+      "readAt": "2026-12-08T18:49:49.366Z",
+      "firstSeenAt": "2026-12-08T08:27:37.758Z",
+      "priceChanged": false
+    },
+    "Identidad Oculta": {
+      "hash": "#/movies",
+      "title": "Identidad Oculta",
+      "originalTitle": "Identity",
+      "genre": "Acción, Thriller",
+      "year": "2025",
+      "rating": "+16 Años",
+      "duration": "2 h 24 min",
+      "description": "Un excomando ayuda a una testigo con prosopagnosia y descubre una trama de corrupción.",
+      "buttons": [
+        "Reproducir",
+        "Ver trailer",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T08:37:59.462Z",
+      "firstSeenAt": "2026-12-08T08:32:55.039Z",
+      "priceChanged": false
+    },
+    "El ruido que viene del cielo": {
+      "hash": "#/movies",
+      "title": "El ruido que viene del cielo",
+      "originalTitle": "Sky Beasts: The Screaming Sky (aka Ceroboh)",
+      "genre": "Fantasía, Horror",
+      "year": "2022",
+      "rating": "+16 Años",
+      "duration": "1 h 27 min",
+      "description": "Una invasión extraterrestre desata la paranoia de un grupo, con consecuencias mortales.",
+      "buttons": [
+        "$430 Alquilar película 48 h",
+        "Ver trailer",
+        "Agregar a Mi lista"
+      ],
+      "prices": [
+        "$430"
+      ],
+      "priceTexts": [
+        "$430"
+      ],
+      "badges": [],
+      "access": "pago",
+      "readAt": "2026-12-08T08:34:13.335Z",
+      "firstSeenAt": "2026-12-08T08:34:13.248Z",
+      "priceChanged": false
+    },
+    "Anora": {
+      "hash": "#/movies",
+      "title": "Anora",
+      "originalTitle": "Anora",
+      "genre": "Comedia-drama",
+      "year": "2024",
+      "rating": "+16 Años",
+      "duration": "2 h 19 min",
+      "description": "Una trabajadora sexual de Brooklyn se casa impulsivamente con el hijo de un oligarca ruso.",
+      "buttons": [
+        "Reproducir",
+        "Ver trailer",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T08:41:01.119Z",
+      "firstSeenAt": "2026-12-08T08:38:13.308Z",
+      "priceChanged": true,
+      "previousPrices": [
+        "$430"
+      ]
+    },
+    "Rubirosa": {
+      "hash": "#/series",
+      "title": "Rubirosa",
+      "originalTitle": "Rubirosa",
+      "genre": "Acción, Biography",
+      "year": "2018",
+      "rating": "+16 Años",
+      "duration": "40 min",
+      "description": "Flor vuelve a República Dominicana por exigencia de su padre. Rubi une fuerzas con Candelaria.",
+      "episode": "Temporada 1 | Episodio 2: El infiltrado",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T08:48:45.272Z",
+      "firstSeenAt": "2026-12-08T08:48:45.272Z",
+      "priceChanged": false
+    },
+    "Socias en Guerra": {
+      "hash": "#/movies",
+      "title": "Socias en Guerra",
+      "originalTitle": "LIKE A BOSS (2020)",
+      "genre": "comedia",
+      "year": "2020",
+      "rating": "+16 Años",
+      "duration": "1 h 21 min",
+      "description": "Dos amigas con visiones opuestas dirigen una empresa de cosméticos y ponen a prueba su relación cuando una poderosa empresaria intenta controlarlas.",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T08:52:59.041Z",
+      "firstSeenAt": "2026-12-08T08:52:59.041Z",
+      "priceChanged": false
+    },
+    "Hunter x Hunter": {
+      "hash": "#/series",
+      "title": "Hunter x Hunter",
+      "originalTitle": "Hunter x Hunter",
+      "genre": "Acción, Aventuras",
+      "year": "2016",
+      "rating": "+12 Años",
+      "duration": "23 min",
+      "description": "Gon emprende un viaje para convertirse en Cazador como lo fue su padre.",
+      "episode": "Temporada 1 | Episodio 1: Partida y compañeros",
+      "buttons": [
+        "Reproducir",
+        "Ver trailer",
+        "Quitar de Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-09T19:42:07.956Z",
+      "firstSeenAt": "2026-12-08T09:09:42.558Z",
+      "priceChanged": false
+    },
+    "John Wick 3: Parabellum": {
+      "hash": "#/movies",
+      "title": "John Wick 3: Parabellum",
+      "originalTitle": "JOHN WICK: CHAPTER 3 - PARABELLUM (2019)",
+      "genre": "Acción, Aventuras",
+      "year": "2019",
+      "rating": "+16 Años",
+      "duration": "2 h 3 min",
+      "description": "Con una recompensa global por su cabeza, John lucha por sobrevivir contra un ejército de asesinos y la poderosa Alta Mesa.",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Quitar de Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-09T19:25:29.990Z",
+      "firstSeenAt": "2026-12-08T09:11:09.619Z",
+      "priceChanged": false
+    },
+    "Robin Hood": {
+      "hash": "#/series",
+      "title": "Robin Hood",
+      "originalTitle": "I See Him",
+      "genre": "Aventuras, Drama",
+      "year": "2025",
+      "rating": "+16 Años",
+      "duration": "59 min",
+      "description": "El hijo de un guardabosque lo pierde todo. De la sangre nace una leyenda. Comienza la lucha por el alma de Inglaterra.",
+      "episode": "Temporada 1 | Episodio 1: Lo veo",
+      "buttons": [
+        "Reproducir",
+        "Quitar de Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-09T19:20:54.838Z",
+      "firstSeenAt": "2026-12-08T09:12:52.588Z",
+      "priceChanged": false
+    },
+    "Highclere Un Castillo Fuera De Serie Especial De Navidad": {
+      "hash": "#/series",
+      "title": "Highclere Un Castillo Fuera De Serie Especial De Navidad",
+      "originalTitle": "",
+      "genre": "",
+      "year": "",
+      "rating": "",
+      "duration": "",
+      "description": "El verdadero Downton Abbey, Highclere castle, se transforma en un maravilloso castillo invernal mientras el equipo prepara el árbol de Navidad más grande de su historia.",
+      "episode": "Temporada 1 | Episodio 1: Highclere Un Castillo Fuera De Serie Especial De Navidad",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-09T19:44:47.606Z",
+      "firstSeenAt": "2026-12-08T09:14:39.636Z",
+      "priceChanged": false
+    },
+    "Bad Bunny - Bad Bunny & Reggaeton": {
+      "hash": "#/movies",
+      "title": "Bad Bunny - Bad Bunny & Reggaeton",
+      "originalTitle": "Bad Bunny - Bad Bunny & Reggaeton",
+      "genre": "Documental, Concierto",
+      "year": "2024",
+      "rating": "+7 Años",
+      "duration": "42 min",
+      "description": "Este documental se sumerge en la historia del reggaetón y los artistas que ayudaron a llevarlo a la escena mundial en la que se encuentra hoy. También explora la carrera de la estr...",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-09T19:22:42.232Z",
+      "firstSeenAt": "2026-12-08T09:18:09.133Z",
+      "priceChanged": false
+    },
+    "Proud Mary": {
+      "hash": "#/movies",
+      "title": "Proud Mary",
+      "originalTitle": "Proud Mary",
+      "genre": "R&B",
+      "year": "1971",
+      "rating": "Todos",
+      "duration": "5 min",
+      "description": "Sigue la letra y canta junto a tus amigos y familiares esta popular canción de Karaoke \"Proud Mary\" Al Estilo De Ike & Tina Turner.",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T18:34:38.464Z",
+      "firstSeenAt": "2026-12-08T09:19:39.260Z",
+      "priceChanged": false
+    },
+    "Ellas... se mueven": {
+      "hash": "#/movies",
+      "title": "Ellas... se mueven",
+      "originalTitle": "Ellas... se mueven",
+      "genre": "Documental, Entertainment",
+      "year": "2011",
+      "rating": "Todos",
+      "duration": "1 h 1 min",
+      "description": "Los trabajos que implican nomadismo, que exigen largas estancias fuera del hogar, que se realizan al aire libre y suponen fuerza física o el manejo de maquinaria compleja han sido ...",
+      "episode": "",
+      "buttons": [
+        "$1129 SUSCRIBITE",
+        "Agregar a Mi lista"
+      ],
+      "prices": [
+        "$1129"
+      ],
+      "priceTexts": [
+        "$1129"
+      ],
+      "badges": [],
+      "access": "pago",
+      "readAt": "2026-12-09T19:18:08.133Z",
+      "firstSeenAt": "2026-12-08T09:21:01.294Z",
+      "priceChanged": false
+    },
+    "El Elevador de Albie": {
+      "hash": "#/series",
+      "title": "El Elevador de Albie",
+      "originalTitle": "Elevador de Albie, El",
+      "genre": "Infantil, Educativo",
+      "year": "2023",
+      "rating": "Todos",
+      "duration": "14 min",
+      "description": "Albie aprende a modular su voz con la ayuda de una cantante de ópera.",
+      "episode": "Temporada 1 | Episodio 1: La voz del elevador",
+      "buttons": [
+        "Ver trailer",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-09T19:19:33.649Z",
+      "firstSeenAt": "2026-12-08T09:22:08.798Z",
+      "priceChanged": false
+    },
+    "El Mofles en Acapulco": {
+      "hash": "#/movies",
+      "title": "El Mofles en Acapulco",
+      "originalTitle": "El Mofles en Acapulco",
+      "genre": "comedia",
+      "year": "1988",
+      "rating": "+16 Años",
+      "duration": "1 h 30 min",
+      "description": "\"El Mofles\" decepcionado de sus amigos del taller mecánico, decide irse al \"Paraiso Tropical\" que es Acapulco a buscar una nueva vida; ahí consigue trabajo de lanchero, donde hace ...",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T19:08:33.613Z",
+      "firstSeenAt": "2026-12-08T09:24:58.475Z",
+      "priceChanged": false
+    },
+    "El motín": {
+      "hash": "#/movies",
+      "title": "El motín",
+      "originalTitle": "Mutiny (Código: Venganza)",
+      "genre": "Acción, Thriller",
+      "year": "2026",
+      "rating": "+16 Años",
+      "duration": "1 h 35 min",
+      "description": "Después de presenciar el asesinato de su jefe, Cole Reed es incriminado por el crimen.",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Ver trailer",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T18:43:29.782Z",
+      "firstSeenAt": "2026-12-08T18:42:59.933Z",
+      "priceChanged": false
+    },
+    "John Wick": {
+      "hash": "#/movies",
+      "title": "John Wick",
+      "originalTitle": "JOHN WICK",
+      "genre": "Acción, Aventuras",
+      "year": "2014",
+      "rating": "+16 Años",
+      "duration": "1 h 41 min",
+      "description": "Un exasesino caza a sus atacantes con ferocidad y se vuelve una leyenda del inframundo.",
+      "episode": "",
+      "buttons": [
+        "$4299 IVA Incluido SUSCRIBITE",
+        "Agregar a Mi lista"
+      ],
+      "prices": [
+        "$4299"
+      ],
+      "priceTexts": [
+        "IVA Incluido"
+      ],
+      "badges": [],
+      "access": "pago",
+      "readAt": "2026-12-08T18:59:49.585Z",
+      "firstSeenAt": "2026-12-08T18:59:49.585Z",
+      "priceChanged": false
+    },
+    "Robin Hood: Men In Tights": {
+      "hash": "#/movies",
+      "title": "Robin Hood: Men In Tights",
+      "originalTitle": "Robin Hood: Men In Tights",
+      "genre": "Aventuras, Comedy",
+      "year": "1993",
+      "rating": "+12 Años",
+      "duration": "1 h 44 min",
+      "description": "Robin Hood recibe el tratamiento de Mel Brooks en esta parodia del héroe de la era de las Cruzadas.",
+      "episode": "",
+      "buttons": [
+        "$4299 IVA Incluido SUSCRIBITE",
+        "Agregar a Mi lista"
+      ],
+      "prices": [
+        "$4299"
+      ],
+      "priceTexts": [
+        "IVA Incluido"
+      ],
+      "badges": [],
+      "access": "pago",
+      "readAt": "2026-12-08T19:01:05.874Z",
+      "firstSeenAt": "2026-12-08T19:01:05.874Z",
+      "priceChanged": false
+    },
+    "Acapulco": {
+      "hash": "#/movies",
+      "title": "Acapulco",
+      "originalTitle": "Acapulco",
+      "genre": "Comedy",
+      "year": "1951",
+      "rating": "+12 Años",
+      "duration": "1 h 24 min",
+      "description": "Una comedia en donde el amor entre un hotelero y su hermosa empleada vive divertidos enredos.",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T19:02:39.615Z",
+      "firstSeenAt": "2026-12-08T19:02:39.615Z",
+      "priceChanged": false
+    },
+    "Robinson Crusoe": {
+      "hash": "#/movies",
+      "title": "Robinson Crusoe",
+      "originalTitle": "Robinson Crusoe",
+      "genre": "Aventuras",
+      "year": "1970",
+      "rating": "+12 Años",
+      "duration": "1 h 50 min",
+      "description": "La lucha de un naufrago por sobrevivir en una isla desierta. Versión de la obra de Daniel Defoe.",
+      "episode": "",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-08T19:06:39.917Z",
+      "firstSeenAt": "2026-12-08T19:06:39.917Z",
+      "priceChanged": false
+    },
+    "Highclere Un Castillo Fuera De Serie": {
+      "hash": "#/series",
+      "title": "Highclere Un Castillo Fuera De Serie",
+      "originalTitle": "",
+      "genre": "",
+      "year": "",
+      "rating": "",
+      "duration": "",
+      "description": "La propiedad se prepara para la celebración de la Pascua, un evento que reúne a las familias con una divertida búsqueda de huevos de pascua. ¿Saldrá según lo previsto el primer evento de la temporada?",
+      "episode": "Temporada 1 | Episodio 1: Episodio 1",
+      "buttons": [
+        "Reproducir",
+        "Agregar a Mi lista"
+      ],
+      "prices": [],
+      "priceTexts": [],
+      "badges": [],
+      "access": "incluido",
+      "readAt": "2026-12-09T19:44:34.577Z",
+      "firstSeenAt": "2026-12-09T19:16:13.620Z",
+      "priceChanged": false
+    }
+  },
+  "updatedAt": "2026-12-09T19:44:47.606Z"
+}

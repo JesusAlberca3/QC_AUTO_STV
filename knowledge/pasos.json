@@ -1,0 +1,1037 @@
+[
+  {
+    "id": "paso-01",
+    "plantilla": "el DevTools de la TV está disponible",
+    "regex": "^(?:que )?el DevTools de la TV está disponible(?: en el puerto (\\d+))?$",
+    "ejemplos": [
+      "que el DevTools de la TV está disponible en el puerto 9226"
+    ],
+    "ejecuciones": 33,
+    "pasaron": 33,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 364,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/home",
+      "#/series",
+      "#/movies",
+      "#/livePlayer"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-02",
+    "plantilla": "la página de Claro Video está abierta",
+    "regex": "^la página de Claro Video está abierta$",
+    "ejemplos": [
+      "la página de Claro Video está abierta"
+    ],
+    "ejecuciones": 32,
+    "pasaron": 32,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 7,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/home",
+      "#/series",
+      "#/movies",
+      "#/livePlayer"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-03",
+    "plantilla": "el dispositivo Android TV está conectado",
+    "regex": "^(?:que )?el dispositivo Android TV está conectado$",
+    "ejemplos": [
+      "que el dispositivo Android TV está conectado"
+    ],
+    "ejecuciones": 48,
+    "pasaron": 45,
+    "fallaron": 3,
+    "omitidos": 0,
+    "ms_promedio": 514,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "android/loginForm",
+      "android/home",
+      "android/profiles"
+    ],
+    "ultimo_error": "No hay DevTools en http://192.168.2.7:9226. The operation was aborted due to timeout"
+  },
+  {
+    "id": "paso-04",
+    "plantilla": "la app de Claro Video está abierta",
+    "regex": "^la app de Claro Video está abierta$",
+    "ejemplos": [
+      "la app de Claro Video está abierta"
+    ],
+    "ejecuciones": 45,
+    "pasaron": 42,
+    "fallaron": 3,
+    "omitidos": 0,
+    "ms_promedio": 6494,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "android/profiles",
+      "android/loginForm",
+      "android/auto-c0a05bfc",
+      "android/home",
+      "android/landing",
+      "android/auto-abf319b6"
+    ],
+    "ultimo_error": "La app mostró un error esperando que cargue la app: Estamos experimentando fallas. Por el momento no pudimos completar la acción. Por favor intenta más tarde."
+  },
+  {
+    "id": "paso-05",
+    "plantilla": "el menú \"<texto>\" carga en menos de <número> segundos",
+    "regex": "^el menú \"([^\"]*)\" carga en menos de (\\d+) segundos?$",
+    "ejemplos": [
+      "el menú \"Películas\" carga en menos de 5 segundos",
+      "el menú \"Series\" carga en menos de 5 segundos",
+      "el menú \"Inicio\" carga en menos de 5 segundos"
+    ],
+    "ejecuciones": 1,
+    "pasaron": 0,
+    "fallaron": 1,
+    "omitidos": 0,
+    "ms_promedio": 16151,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "android/home"
+    ],
+    "ultimo_error": "El menú \"Películas\" tardó 5.7 s en mostrar contenido (límite 5 s)"
+  },
+  {
+    "id": "paso-06",
+    "plantilla": "la app no se cerró ni se reinició",
+    "regex": "^la app no se cerró ni se reinició$",
+    "ejemplos": [
+      "la app no se cerró ni se reinició"
+    ],
+    "ejecuciones": 1,
+    "pasaron": 1,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 82,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "android/home"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-07",
+    "plantilla": "no aparece la pantalla de error",
+    "regex": "^no aparece la pantalla de error$",
+    "ejemplos": [
+      "no aparece la pantalla de error"
+    ],
+    "ejecuciones": 1,
+    "pasaron": 1,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 2146,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "android/home"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-08",
+    "plantilla": "la pantalla actual es \"<texto>\"",
+    "regex": "^la pantalla actual es \"([^\"]*)\"$",
+    "ejemplos": [
+      "la pantalla actual es \"home\""
+    ],
+    "ejecuciones": 13,
+    "pasaron": 12,
+    "fallaron": 1,
+    "omitidos": 0,
+    "ms_promedio": 2894,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "android/home"
+    ],
+    "ultimo_error": "Se esperaba la pantalla \"home\" y está en \"unknown\""
+  },
+  {
+    "id": "paso-09",
+    "plantilla": "inicio la traza",
+    "regex": "^inicio la traza(?: de DevTools)?$",
+    "ejemplos": [
+      "inicio la traza de DevTools"
+    ],
+    "ejecuciones": 31,
+    "pasaron": 19,
+    "fallaron": 12,
+    "omitidos": 0,
+    "ms_promedio": 1454,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/home",
+      "#/movies"
+    ],
+    "ultimo_error": "No pude iniciar la traza de DevTools: Tiempo agotado en Tracing.start (20000 ms)"
+  },
+  {
+    "id": "paso-10",
+    "plantilla": "la página tiene título",
+    "regex": "^la página tiene título$",
+    "ejemplos": [
+      "la página tiene título"
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-11",
+    "plantilla": "la dirección contiene \"<texto>\"",
+    "regex": "^la dirección contiene \"([^\"]*)\"$",
+    "ejemplos": [
+      "la dirección contiene \"clarovideo\""
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-12",
+    "plantilla": "la ruta contiene \"<texto>\"",
+    "regex": "^la ruta contiene \"([^\"]*)\"$",
+    "ejemplos": [
+      "la ruta contiene \"#/home\"",
+      "la ruta contiene \"#/livePlayer\"",
+      "la ruta contiene \"#/search\"",
+      "la ruta contiene \"#/vodPlayer\""
+    ],
+    "ejecuciones": 5,
+    "pasaron": 5,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 0,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/home",
+      "#/livePlayer"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-13",
+    "plantilla": "veo el texto \"<texto>\"",
+    "regex": "^veo el texto \"([^\"]*)\"$",
+    "ejemplos": [
+      "veo el texto \"Reiniciar\""
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-14",
+    "plantilla": "el punto de conocimiento \"<texto>\" es visible",
+    "regex": "^el punto de conocimiento \"([^\"]*)\" es visible$",
+    "ejemplos": [
+      "el punto de conocimiento \"inicio\" es visible",
+      "el punto de conocimiento \"claro-tv\" es visible",
+      "el punto de conocimiento \"peliculas\" es visible",
+      "el punto de conocimiento \"series\" es visible"
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-15",
+    "plantilla": "actualizo el conocimiento de la pantalla \"<texto>\"",
+    "regex": "^actualizo el conocimiento de la pantalla \"([^\"]*)\"$",
+    "ejemplos": [
+      "actualizo el conocimiento de la pantalla \"home\""
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-16",
+    "plantilla": "la pantalla \"<texto>\" está presente",
+    "regex": "^la pantalla \"([^\"]*)\" está presente$",
+    "ejemplos": [
+      "la pantalla \"home\" está presente"
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-17",
+    "plantilla": "el texto \"<texto>\" queda como punto \"<texto>\"",
+    "regex": "^el texto \"([^\"]*)\" queda como punto \"([^\"]*)\"$",
+    "ejemplos": [],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-18",
+    "plantilla": "pulso el punto de conocimiento \"<texto>\"",
+    "regex": "^pulso el punto de conocimiento \"([^\"]*)\"$",
+    "ejemplos": [],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-19",
+    "plantilla": "pulso la tecla \"<texto>\"",
+    "regex": "^pulso la tecla \"([^\"]*)\"$",
+    "ejemplos": [
+      "pulso la tecla \"ArrowDown\"",
+      "pulso la tecla \"ArrowRight\"",
+      "pulso la tecla \"Enter\""
+    ],
+    "ejecuciones": 2,
+    "pasaron": 2,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 3278,
+    "teclas_ultima_vez": [
+      "ArrowDown"
+    ],
+    "pantallas": [
+      "android/home"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-20",
+    "plantilla": "espero <número> segundos",
+    "regex": "^espero (\\d+) segundos?$",
+    "ejemplos": [
+      "espero 3 segundos",
+      "espero 4 segundos",
+      "espero 5 segundos"
+    ],
+    "ejecuciones": 5,
+    "pasaron": 5,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 3202,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/home",
+      "#/livePlayer"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-21",
+    "plantilla": "grabo la pantalla",
+    "regex": "^grabo (?:video de )?la pantalla$",
+    "ejemplos": [
+      "grabo la pantalla"
+    ],
+    "ejecuciones": 3,
+    "pasaron": 3,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 12,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/home"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-22",
+    "plantilla": "tomo una captura \"<texto>\"",
+    "regex": "^tomo una captura \"([^\"]*)\"$",
+    "ejemplos": [
+      "tomo una captura \"peliculas\"",
+      "tomo una captura \"ficha-de-renta\""
+    ],
+    "ejecuciones": 1,
+    "pasaron": 1,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 677,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "android/home"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-23",
+    "plantilla": "estoy en la home",
+    "regex": "^(?:estoy en|vuelvo a) la home$",
+    "ejemplos": [
+      "estoy en la home"
+    ],
+    "ejecuciones": 36,
+    "pasaron": 33,
+    "fallaron": 3,
+    "omitidos": 0,
+    "ms_promedio": 4503,
+    "teclas_ultima_vez": [
+      "Enter"
+    ],
+    "pantallas": [
+      "#/home",
+      "android/loginForm",
+      "android/home"
+    ],
+    "ultimo_error": "No hay sesión iniciada (pantalla loginForm); inicia sesión antes de ir a la home"
+  },
+  {
+    "id": "paso-24",
+    "plantilla": "navego al menú \"<texto>\"",
+    "regex": "^navego al menú \"([^\"]*)\"$",
+    "ejemplos": [
+      "navego al menú \"Series\"",
+      "navego al menú \"Películas\"",
+      "navego al menú \"Claro TV\"",
+      "navego al menú \"Inicio\"",
+      "navego al menú \"Canales\""
+    ],
+    "ejecuciones": 40,
+    "pasaron": 39,
+    "fallaron": 1,
+    "omitidos": 0,
+    "ms_promedio": 13955,
+    "teclas_ultima_vez": [
+      "ArrowRight",
+      "Enter"
+    ],
+    "pantallas": [
+      "#/home",
+      "android/home",
+      "#/livePlayer",
+      "android/auto-9fe8a681",
+      "android/auto-49767534",
+      "android/auto-d1d7fc6b"
+    ],
+    "ultimo_error": "Tiempo agotado esperando la home (pantalla actual: unknown)"
+  },
+  {
+    "id": "paso-25",
+    "plantilla": "sintonizo el canal \"<número>\"",
+    "regex": "^sintonizo el canal \"?(\\d+)\"?$",
+    "ejemplos": [
+      "sintonizo el canal \"56\"",
+      "sintonizo el canal \"5\"",
+      "sintonizo el canal \"83\""
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-26",
+    "plantilla": "la reproducción avanza durante <número> segundos",
+    "regex": "^la reproducción avanza durante (\\d+) segundos?$",
+    "ejemplos": [
+      "la reproducción avanza durante 8 segundos",
+      "la reproducción avanza durante 10 segundos",
+      "la reproducción avanza durante 5 segundos"
+    ],
+    "ejecuciones": 1,
+    "pasaron": 0,
+    "fallaron": 1,
+    "omitidos": 0,
+    "ms_promedio": 11162,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/livePlayer"
+    ],
+    "ultimo_error": "No hay reproducción (no-arranca): 6 de 6 segmentos de video o audio fallaron (MissingAllowOriginHeader); el video nunca arrancó: tiempo en 0 y sin datos"
+  },
+  {
+    "id": "paso-27",
+    "plantilla": "analizo la reproducción durante <número> segundos",
+    "regex": "^analizo la reproducción durante (\\d+) segundos?$",
+    "ejemplos": [],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-28",
+    "plantilla": "abro el primer título de la sección",
+    "regex": "^abro el primer título de la sección$",
+    "ejemplos": [
+      "abro el primer título de la sección"
+    ],
+    "ejecuciones": 4,
+    "pasaron": 3,
+    "fallaron": 1,
+    "omitidos": 0,
+    "ms_promedio": 11990,
+    "teclas_ultima_vez": [
+      "ArrowDown",
+      "ArrowDown",
+      "ArrowDown",
+      "Enter"
+    ],
+    "pantallas": [
+      "#/series",
+      "#/movies"
+    ],
+    "ultimo_error": "Tiempo agotado esperando que abra la ficha"
+  },
+  {
+    "id": "paso-29",
+    "plantilla": "abro el título \"<texto>\"",
+    "regex": "^abro el título \"([^\"]*)\"$",
+    "ejemplos": [
+      "abro el título \"El Mofles en Acapulco\"",
+      "abro el título \"Juntos y libres\""
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-30",
+    "plantilla": "la ficha tiene título, año, duración, clasificación y sinopsis",
+    "regex": "^la ficha tiene título, año, duración, clasificación y sinopsis$",
+    "ejemplos": [
+      "la ficha tiene título, año, duración, clasificación y sinopsis"
+    ],
+    "ejecuciones": 3,
+    "pasaron": 3,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 131,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/movies",
+      "#/series"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-31",
+    "plantilla": "la ficha muestra un precio",
+    "regex": "^la ficha muestra un precio$",
+    "ejemplos": [
+      "la ficha muestra un precio"
+    ],
+    "ejecuciones": 1,
+    "pasaron": 1,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 37,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/movies"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-32",
+    "plantilla": "el precio de la ficha es \"<texto>\"",
+    "regex": "^el precio de la ficha es \"([^\"]*)\"$",
+    "ejemplos": [],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-33",
+    "plantilla": "la ficha tiene el botón \"<texto>\"",
+    "regex": "^la ficha tiene el botón \"([^\"]*)\"$",
+    "ejemplos": [
+      "la ficha tiene el botón \"Reproducir\""
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-34",
+    "plantilla": "reviso las fichas de los primeros <número> títulos",
+    "regex": "^reviso las fichas de los primeros (\\d+) títulos$",
+    "ejemplos": [
+      "reviso las fichas de los primeros 5 títulos"
+    ],
+    "ejecuciones": 2,
+    "pasaron": 2,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 128624,
+    "teclas_ultima_vez": [
+      "ArrowDown",
+      "Enter",
+      "Back",
+      "ArrowRight",
+      "Enter",
+      "Back",
+      "ArrowRight",
+      "Enter",
+      "Back",
+      "ArrowRight",
+      "Enter",
+      "Back",
+      "ArrowRight",
+      "Enter",
+      "Back",
+      "ArrowRight",
+      "Enter",
+      "Back"
+    ],
+    "pantallas": [
+      "#/home"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-35",
+    "plantilla": "la pantalla no tiene textos rotos",
+    "regex": "^la pantalla no tiene textos rotos$",
+    "ejemplos": [
+      "la pantalla no tiene textos rotos"
+    ],
+    "ejecuciones": 8,
+    "pasaron": 8,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 149,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/home",
+      "#/movies"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-36",
+    "plantilla": "las imágenes de la pantalla cargaron",
+    "regex": "^las imágenes de la pantalla cargaron$",
+    "ejemplos": [
+      "las imágenes de la pantalla cargaron"
+    ],
+    "ejecuciones": 6,
+    "pasaron": 6,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 88,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/home"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-37",
+    "plantilla": "reproduzco el título",
+    "regex": "^reproduzco el título$",
+    "ejemplos": [
+      "reproduzco el título"
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-38",
+    "plantilla": "abro el buscador",
+    "regex": "^abro el buscador$",
+    "ejemplos": [
+      "abro el buscador"
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-39",
+    "plantilla": "busco \"<texto>\"",
+    "regex": "^busco \"([^\"]*)\"$",
+    "ejemplos": [
+      "busco \"rocky\"",
+      "busco \"zxqwv\"",
+      "busco \"El Mofles en Acapulco\"",
+      "busco \"Juntos y libres\""
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-40",
+    "plantilla": "la búsqueda trae al menos <número> resultados",
+    "regex": "^la búsqueda trae al menos (\\d+) resultados?$",
+    "ejemplos": [
+      "la búsqueda trae al menos 1 resultado"
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-41",
+    "plantilla": "la búsqueda trae \"<texto>\"",
+    "regex": "^la búsqueda trae \"([^\"]*)\"$",
+    "ejemplos": [
+      "la búsqueda trae \"Rocky\""
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-42",
+    "plantilla": "la búsqueda no trae resultados",
+    "regex": "^la búsqueda no trae resultados$",
+    "ejemplos": [
+      "la búsqueda no trae resultados"
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-43",
+    "plantilla": "inicio sesión con \"<texto>\"",
+    "regex": "^inicio sesión con \"([^\"]*)\"$",
+    "ejemplos": [
+      "inicio sesión con \"qc_hntv_ar@outlook.com\"",
+      "inicio sesión con \"qc_hntv_mx@outlook.com\"",
+      "inicio sesión con \"ni-voc-201-monitoreo@claro.com.ni\"",
+      "inicio sesión con \"qc_hntv_pe@outlook.com\""
+    ],
+    "ejecuciones": 26,
+    "pasaron": 21,
+    "fallaron": 5,
+    "omitidos": 0,
+    "ms_promedio": 18653,
+    "teclas_ultima_vez": [
+      "ArrowDown",
+      "Enter",
+      "Enter",
+      "Enter",
+      "Enter",
+      "Enter"
+    ],
+    "pantallas": [
+      "#/home",
+      "android/profiles",
+      "android/loginForm",
+      "android/auto-abf319b6",
+      "android/home",
+      "android/loading"
+    ],
+    "ultimo_error": "Tiempo agotado esperando la pantalla de entrada (pantalla actual: unknown)"
+  },
+  {
+    "id": "paso-44",
+    "plantilla": "inicio sesión con \"<texto>\" y una contraseña inválida",
+    "regex": "^inicio sesión con \"([^\"]*)\" y una contraseña inválida$",
+    "ejemplos": [
+      "inicio sesión con \"qc_hntv_ar@outlook.com\" y una contraseña inválida",
+      "inicio sesión con \"qc_hntv_mx@outlook.com\" y una contraseña inválida"
+    ],
+    "ejecuciones": 9,
+    "pasaron": 9,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 37248,
+    "teclas_ultima_vez": [
+      "ArrowDown",
+      "Enter",
+      "Enter",
+      "Enter",
+      "Enter",
+      "Enter"
+    ],
+    "pantallas": [
+      "android/loginForm"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-45",
+    "plantilla": "entro con el perfil \"<texto>\"",
+    "regex": "^entro con el perfil \"([^\"]*)\"$",
+    "ejemplos": [
+      "entro con el perfil \"adminARG\"",
+      "entro con el perfil \"Administrador\""
+    ],
+    "ejecuciones": 10,
+    "pasaron": 10,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": 6490,
+    "teclas_ultima_vez": [
+      "Enter"
+    ],
+    "pantallas": [
+      "#/home",
+      "android/home",
+      "android/tutorial"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-46",
+    "plantilla": "entro con el primer perfil",
+    "regex": "^entro con el primer perfil$",
+    "ejemplos": [
+      "entro con el primer perfil"
+    ],
+    "ejecuciones": 11,
+    "pasaron": 3,
+    "fallaron": 8,
+    "omitidos": 0,
+    "ms_promedio": 1671,
+    "teclas_ultima_vez": [
+      "Enter"
+    ],
+    "pantallas": [
+      "android/profiles",
+      "android/tutorial",
+      "android/home"
+    ],
+    "ultimo_error": "Paso sin definición: entro con el primer perfil"
+  },
+  {
+    "id": "paso-47",
+    "plantilla": "paso el tutorial si aparece",
+    "regex": "^paso el tutorial si aparece$",
+    "ejemplos": [
+      "paso el tutorial si aparece"
+    ],
+    "ejecuciones": 13,
+    "pasaron": 11,
+    "fallaron": 2,
+    "omitidos": 0,
+    "ms_promedio": 31102,
+    "teclas_ultima_vez": [
+      "Enter",
+      "Enter"
+    ],
+    "pantallas": [
+      "#/home",
+      "android/home",
+      "android/auto-abf319b6"
+    ],
+    "ultimo_error": "Tiempo agotado esperando la home después del tutorial (pantalla actual: unknown)"
+  },
+  {
+    "id": "paso-48",
+    "plantilla": "el tutorial muestra su video",
+    "regex": "^el tutorial muestra su video$",
+    "ejemplos": [
+      "el tutorial muestra su video"
+    ],
+    "ejecuciones": 7,
+    "pasaron": 5,
+    "fallaron": 0,
+    "omitidos": 2,
+    "ms_promedio": 0,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/home",
+      "android/home"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-49",
+    "plantilla": "el menú principal tiene \"<texto>\"",
+    "regex": "^el menú principal tiene \"([^\"]*)\"$",
+    "ejemplos": [
+      "el menú principal tiene \"Inicio\"",
+      "el menú principal tiene \"Claro TV\"",
+      "el menú principal tiene \"Películas\"",
+      "el menú principal tiene \"Series\"",
+      "el menú principal tiene \"Mis contenidos\""
+    ],
+    "ejecuciones": 21,
+    "pasaron": 19,
+    "fallaron": 2,
+    "omitidos": 0,
+    "ms_promedio": 1472,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/home",
+      "android/home"
+    ],
+    "ultimo_error": "El menú principal no tiene \"Mis contenidos\". Tiene: Inicio, Claro TV, Películas, Series"
+  },
+  {
+    "id": "paso-50",
+    "plantilla": "estoy en la pantalla de entrada",
+    "regex": "^estoy en la pantalla de entrada$",
+    "ejemplos": [
+      "estoy en la pantalla de entrada"
+    ],
+    "ejecuciones": 11,
+    "pasaron": 9,
+    "fallaron": 0,
+    "omitidos": 2,
+    "ms_promedio": 7652,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/home",
+      "android/landing",
+      "android/loginForm"
+    ],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-51",
+    "plantilla": "abro un título incluido",
+    "regex": "^abro un título incluido$",
+    "ejemplos": [
+      "abro un título incluido"
+    ],
+    "ejecuciones": 0,
+    "pasaron": 0,
+    "fallaron": 0,
+    "omitidos": 0,
+    "ms_promedio": null,
+    "teclas_ultima_vez": null,
+    "pantallas": [],
+    "ultimo_error": null
+  },
+  {
+    "id": "paso-52",
+    "plantilla": "abro un título de renta",
+    "regex": "^abro un título de renta$",
+    "ejemplos": [
+      "abro un título de renta"
+    ],
+    "ejecuciones": 2,
+    "pasaron": 1,
+    "fallaron": 1,
+    "omitidos": 0,
+    "ms_promedio": 110542,
+    "teclas_ultima_vez": [
+      "Enter"
+    ],
+    "pantallas": [
+      "#/movies"
+    ],
+    "ultimo_error": "Tiempo agotado esperando que abra la ficha"
+  },
+  {
+    "id": "paso-53",
+    "plantilla": "rento el título",
+    "regex": "^rento el título$",
+    "ejemplos": [
+      "rento el título"
+    ],
+    "ejecuciones": 1,
+    "pasaron": 0,
+    "fallaron": 1,
+    "omitidos": 0,
+    "ms_promedio": 61161,
+    "teclas_ultima_vez": null,
+    "pantallas": [
+      "#/my-settings/my-Accounts/manage-payments/payment/finish-subscription"
+    ],
+    "ultimo_error": "Tiempo agotado esperando que \"Anora\" quede rentado (botones pulsados: $430 Alquilar película 48 h > ALQUILAR > ALQUILAR)"
+  }
+]
