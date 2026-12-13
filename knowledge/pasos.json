@@ -48,11 +48,11 @@
     "ejemplos": [
       "que el dispositivo Android TV está conectado"
     ],
-    "ejecuciones": 57,
-    "pasaron": 53,
+    "ejecuciones": 61,
+    "pasaron": 57,
     "fallaron": 4,
     "omitidos": 0,
-    "ms_promedio": 433,
+    "ms_promedio": 405,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/loginForm",
@@ -68,11 +68,11 @@
     "ejemplos": [
       "la app de Claro Video está abierta"
     ],
-    "ejecuciones": 52,
-    "pasaron": 49,
+    "ejecuciones": 56,
+    "pasaron": 53,
     "fallaron": 3,
     "omitidos": 0,
-    "ms_promedio": 6657,
+    "ms_promedio": 6822,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/profiles",
@@ -111,11 +111,11 @@
     "ejemplos": [
       "la app no se cerró ni se reinició"
     ],
-    "ejecuciones": 3,
-    "pasaron": 3,
+    "ejecuciones": 4,
+    "pasaron": 4,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 88,
+    "ms_promedio": 100,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/home"
@@ -129,11 +129,11 @@
     "ejemplos": [
       "no aparece la pantalla de error"
     ],
-    "ejecuciones": 3,
-    "pasaron": 3,
+    "ejecuciones": 4,
+    "pasaron": 4,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 2121,
+    "ms_promedio": 2105,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/home"
@@ -147,11 +147,11 @@
     "ejemplos": [
       "la pantalla actual es \"home\""
     ],
-    "ejecuciones": 13,
-    "pasaron": 12,
+    "ejecuciones": 15,
+    "pasaron": 14,
     "fallaron": 1,
     "omitidos": 0,
-    "ms_promedio": 2894,
+    "ms_promedio": 2802,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/home"
@@ -358,11 +358,11 @@
       "espero 5 segundos",
       "espero 15 segundos"
     ],
-    "ejecuciones": 7,
-    "pasaron": 7,
+    "ejecuciones": 8,
+    "pasaron": 8,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 6573,
+    "ms_promedio": 7627,
     "teclas_ultima_vez": null,
     "pantallas": [
       "#/home",
@@ -399,11 +399,11 @@
       "tomo una captura \"ficha-de-renta\"",
       "tomo una captura \"tv-en-vivo\""
     ],
-    "ejecuciones": 3,
-    "pasaron": 3,
+    "ejecuciones": 4,
+    "pasaron": 4,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 401,
+    "ms_promedio": 423,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/home",
@@ -419,11 +419,11 @@
     "ejemplos": [
       "estoy en la home"
     ],
-    "ejecuciones": 37,
-    "pasaron": 33,
+    "ejecuciones": 38,
+    "pasaron": 34,
     "fallaron": 4,
     "omitidos": 0,
-    "ms_promedio": 4491,
+    "ms_promedio": 4822,
     "teclas_ultima_vez": [
       "Enter"
     ],
@@ -446,11 +446,11 @@
       "navego al menú \"Inicio\"",
       "navego al menú \"Alquiler\""
     ],
-    "ejecuciones": 62,
-    "pasaron": 60,
+    "ejecuciones": 74,
+    "pasaron": 72,
     "fallaron": 2,
     "omitidos": 0,
-    "ms_promedio": 17064,
+    "ms_promedio": 18058,
     "teclas_ultima_vez": [
       "ArrowRight",
       "Enter"
@@ -808,11 +808,11 @@
       "inicio sesión con \"ni-voc-201-monitoreo@claro.com.ni\"",
       "inicio sesión con \"qc_hntv_pe@outlook.com\""
     ],
-    "ejecuciones": 31,
-    "pasaron": 26,
+    "ejecuciones": 32,
+    "pasaron": 27,
     "fallaron": 5,
     "omitidos": 0,
-    "ms_promedio": 19763,
+    "ms_promedio": 20268,
     "teclas_ultima_vez": [
       "ArrowUp",
       "Enter",
@@ -866,11 +866,11 @@
       "entro con el perfil \"adminARG\"",
       "entro con el perfil \"Administrador\""
     ],
-    "ejecuciones": 11,
-    "pasaron": 10,
+    "ejecuciones": 12,
+    "pasaron": 11,
     "fallaron": 1,
     "omitidos": 0,
-    "ms_promedio": 6084,
+    "ms_promedio": 6220,
     "teclas_ultima_vez": [
       "Enter"
     ],
@@ -889,11 +889,11 @@
     "ejemplos": [
       "entro con el primer perfil"
     ],
-    "ejecuciones": 15,
-    "pasaron": 7,
+    "ejecuciones": 16,
+    "pasaron": 8,
     "fallaron": 8,
     "omitidos": 0,
-    "ms_promedio": 2529,
+    "ms_promedio": 2822,
     "teclas_ultima_vez": [
       "Enter"
     ],
@@ -911,11 +911,11 @@
     "ejemplos": [
       "paso el tutorial si aparece"
     ],
-    "ejecuciones": 17,
-    "pasaron": 15,
+    "ejecuciones": 19,
+    "pasaron": 17,
     "fallaron": 2,
     "omitidos": 0,
-    "ms_promedio": 29298,
+    "ms_promedio": 31116,
     "teclas_ultima_vez": [
       "Enter",
       "Enter"
@@ -934,11 +934,11 @@
     "ejemplos": [
       "el tutorial muestra su video"
     ],
-    "ejecuciones": 7,
-    "pasaron": 5,
+    "ejecuciones": 8,
+    "pasaron": 6,
     "fallaron": 0,
     "omitidos": 2,
-    "ms_promedio": 0,
+    "ms_promedio": 1,
     "teclas_ultima_vez": null,
     "pantallas": [
       "#/home",
@@ -957,11 +957,11 @@
       "el menú principal tiene \"Series\"",
       "el menú principal tiene \"Mis contenidos\""
     ],
-    "ejecuciones": 21,
-    "pasaron": 19,
+    "ejecuciones": 23,
+    "pasaron": 21,
     "fallaron": 2,
     "omitidos": 0,
-    "ms_promedio": 1472,
+    "ms_promedio": 1575,
     "teclas_ultima_vez": null,
     "pantallas": [
       "#/home",
@@ -976,11 +976,11 @@
     "ejemplos": [
       "estoy en la pantalla de entrada"
     ],
-    "ejecuciones": 12,
-    "pasaron": 10,
+    "ejecuciones": 13,
+    "pasaron": 11,
     "fallaron": 0,
     "omitidos": 2,
-    "ms_promedio": 7183,
+    "ms_promedio": 8014,
     "teclas_ultima_vez": null,
     "pantallas": [
       "#/home",

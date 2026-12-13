@@ -2245,9 +2245,9 @@
   },
   "android/profiles": {
     "hash": "android/profiles",
-    "visitas": 8,
+    "visitas": 10,
     "focos": {
-      "ViewGroup": 8
+      "ViewGroup": 10
     },
     "transiciones": {
       "Enter desde ViewGroup": {
@@ -2256,8 +2256,8 @@
           "ms_promedio": 3876
         },
         "pantalla android/tutorial": {
-          "veces": 6,
-          "ms_promedio": 3811
+          "veces": 8,
+          "ms_promedio": 3747
         }
       }
     },
@@ -2266,38 +2266,38 @@
   },
   "android/home": {
     "hash": "android/home",
-    "visitas": 172,
+    "visitas": 234,
     "focos": {
-      "home_tabs_top_menu_1": 18,
-      "home_tabs_top_menu_2": 14,
-      "home_tabs_top_menu_3": 27,
+      "home_tabs_top_menu_1": 24,
+      "home_tabs_top_menu_2": 18,
+      "home_tabs_top_menu_3": 35,
       "banners_scrolling_fragment_root": 2,
-      "home_tabs_top_menu_4": 27,
-      "home_tabs_top_menu_5": 18,
-      "home_tabs_top_menu_6": 13,
-      "home_tabs_top_menu_7": 16,
-      "home_tabs_top_menu_8": 13,
-      "home_tabs_top_menu_9": 10,
-      "home_tabs_top_menu_10": 10,
-      "avatar_image_card_bg": 4
+      "home_tabs_top_menu_4": 35,
+      "home_tabs_top_menu_5": 24,
+      "home_tabs_top_menu_6": 18,
+      "home_tabs_top_menu_7": 23,
+      "home_tabs_top_menu_8": 19,
+      "home_tabs_top_menu_9": 15,
+      "home_tabs_top_menu_10": 15,
+      "avatar_image_card_bg": 6
     },
     "transiciones": {
       "ArrowRight desde home_tabs_top_menu_1": {
         "foco home_tabs_top_menu_2": {
-          "veces": 11,
-          "ms_promedio": 2849
+          "veces": 14,
+          "ms_promedio": 2796
         }
       },
       "ArrowRight desde home_tabs_top_menu_2": {
         "foco home_tabs_top_menu_3": {
-          "veces": 11,
-          "ms_promedio": 2953
+          "veces": 14,
+          "ms_promedio": 2960
         }
       },
       "Enter desde home_tabs_top_menu_3": {
         "foco home_tabs_top_menu_3": {
-          "veces": 11,
-          "ms_promedio": 5610
+          "veces": 14,
+          "ms_promedio": 5776
         }
       },
       "ArrowDown desde home_tabs_top_menu_3": {
@@ -2320,50 +2320,50 @@
       },
       "ArrowRight desde home_tabs_top_menu_3": {
         "foco home_tabs_top_menu_4": {
-          "veces": 12,
-          "ms_promedio": 2701
+          "veces": 16,
+          "ms_promedio": 2720
         }
       },
       "Enter desde home_tabs_top_menu_4": {
         "foco home_tabs_top_menu_4": {
-          "veces": 10,
-          "ms_promedio": 5510
+          "veces": 12,
+          "ms_promedio": 5726
         }
       },
       "Enter desde home_tabs_top_menu_1": {
         "foco home_tabs_top_menu_1": {
-          "veces": 7,
-          "ms_promedio": 4828
+          "veces": 10,
+          "ms_promedio": 4866
         }
       },
       "ArrowLeft desde home_tabs_top_menu_4": {
         "foco home_tabs_top_menu_3": {
-          "veces": 7,
-          "ms_promedio": 3919
+          "veces": 10,
+          "ms_promedio": 3946
         }
       },
       "ArrowLeft desde home_tabs_top_menu_3": {
         "foco home_tabs_top_menu_2": {
-          "veces": 3,
-          "ms_promedio": 3095
+          "veces": 4,
+          "ms_promedio": 2988
         }
       },
       "ArrowLeft desde home_tabs_top_menu_2": {
         "foco home_tabs_top_menu_1": {
-          "veces": 3,
-          "ms_promedio": 2642
+          "veces": 4,
+          "ms_promedio": 2624
         }
       },
       "ArrowRight desde home_tabs_top_menu_4": {
         "foco home_tabs_top_menu_5": {
-          "veces": 10,
-          "ms_promedio": 2964
+          "veces": 13,
+          "ms_promedio": 2912
         }
       },
       "ArrowRight desde home_tabs_top_menu_5": {
         "foco home_tabs_top_menu_6": {
-          "veces": 9,
-          "ms_promedio": 2808
+          "veces": 12,
+          "ms_promedio": 2864
         }
       },
       "Enter desde home_tabs_top_menu_6": {
@@ -2378,50 +2378,50 @@
       },
       "Enter desde home_tabs_top_menu_5": {
         "foco home_tabs_top_menu_5": {
-          "veces": 4,
-          "ms_promedio": 5915
+          "veces": 5,
+          "ms_promedio": 5654
         }
       },
       "ArrowLeft desde home_tabs_top_menu_5": {
         "foco home_tabs_top_menu_4": {
-          "veces": 5,
-          "ms_promedio": 2918
+          "veces": 7,
+          "ms_promedio": 2819
         }
       },
       "ArrowRight desde home_tabs_top_menu_6": {
         "foco home_tabs_top_menu_7": {
-          "veces": 7,
-          "ms_promedio": 2691
+          "veces": 10,
+          "ms_promedio": 2693
         }
       },
       "Enter desde home_tabs_top_menu_7": {
         "foco home_tabs_top_menu_7": {
-          "veces": 5,
-          "ms_promedio": 8816
+          "veces": 7,
+          "ms_promedio": 8713
         }
       },
       "ArrowRight desde home_tabs_top_menu_7": {
         "foco home_tabs_top_menu_8": {
-          "veces": 7,
-          "ms_promedio": 2693
+          "veces": 10,
+          "ms_promedio": 2720
         }
       },
       "Enter desde home_tabs_top_menu_8": {
         "foco home_tabs_top_menu_8": {
-          "veces": 3,
-          "ms_promedio": 7198
+          "veces": 4,
+          "ms_promedio": 7109
         }
       },
       "ArrowRight desde home_tabs_top_menu_8": {
         "foco home_tabs_top_menu_9": {
-          "veces": 6,
-          "ms_promedio": 2711
+          "veces": 9,
+          "ms_promedio": 2760
         }
       },
       "Enter desde home_tabs_top_menu_9": {
         "pantalla android/auto-77275814": {
-          "veces": 1,
-          "ms_promedio": 4790
+          "veces": 2,
+          "ms_promedio": 4487
         },
         "pantalla android/auto-58cfdd26": {
           "veces": 1,
@@ -2430,56 +2430,56 @@
       },
       "ArrowRight desde home_tabs_top_menu_9": {
         "foco home_tabs_top_menu_10": {
-          "veces": 4,
-          "ms_promedio": 4021
+          "veces": 6,
+          "ms_promedio": 3898
         }
       },
       "Enter desde home_tabs_top_menu_10": {
         "foco home_tabs_top_menu_10": {
-          "veces": 2,
-          "ms_promedio": 4412
+          "veces": 3,
+          "ms_promedio": 4969
         }
       },
       "ArrowRight desde home_tabs_top_menu_10": {
         "foco avatar_image_card_bg": {
-          "veces": 4,
-          "ms_promedio": 2949
+          "veces": 6,
+          "ms_promedio": 2835
         }
       },
       "ArrowLeft desde avatar_image_card_bg": {
         "foco home_tabs_top_menu_10": {
-          "veces": 4,
-          "ms_promedio": 2683
+          "veces": 6,
+          "ms_promedio": 2673
         }
       },
       "ArrowLeft desde home_tabs_top_menu_10": {
         "foco home_tabs_top_menu_9": {
-          "veces": 4,
-          "ms_promedio": 2717
+          "veces": 6,
+          "ms_promedio": 2694
         }
       },
       "ArrowLeft desde home_tabs_top_menu_9": {
         "foco home_tabs_top_menu_8": {
-          "veces": 4,
-          "ms_promedio": 2780
+          "veces": 6,
+          "ms_promedio": 2723
         }
       },
       "ArrowLeft desde home_tabs_top_menu_8": {
         "foco home_tabs_top_menu_7": {
-          "veces": 4,
-          "ms_promedio": 2663
+          "veces": 6,
+          "ms_promedio": 2660
         }
       },
       "ArrowLeft desde home_tabs_top_menu_7": {
         "foco home_tabs_top_menu_6": {
-          "veces": 4,
-          "ms_promedio": 2899
+          "veces": 6,
+          "ms_promedio": 2798
         }
       },
       "ArrowLeft desde home_tabs_top_menu_6": {
         "foco home_tabs_top_menu_5": {
-          "veces": 4,
-          "ms_promedio": 2729
+          "veces": 6,
+          "ms_promedio": 2701
         }
       }
     },
@@ -2488,22 +2488,22 @@
   },
   "android/landing": {
     "hash": "android/landing",
-    "visitas": 16,
+    "visitas": 20,
     "focos": {
-      "register_bt \"REGÍSTRATE\"": 8,
-      "signIn_bt \"INICIA SESIÓN\"": 8
+      "register_bt \"REGÍSTRATE\"": 10,
+      "signIn_bt \"INICIA SESIÓN\"": 10
     },
     "transiciones": {
       "ArrowDown desde register_bt \"REGÍSTRATE\"": {
         "foco signIn_bt \"INICIA SESIÓN\"": {
-          "veces": 8,
-          "ms_promedio": 2577
+          "veces": 10,
+          "ms_promedio": 2570
         }
       },
       "Enter desde signIn_bt \"INICIA SESIÓN\"": {
         "pantalla android/loginForm": {
-          "veces": 8,
-          "ms_promedio": 4685
+          "veces": 10,
+          "ms_promedio": 4666
         }
       }
     },
@@ -2512,29 +2512,30 @@
   },
   "android/loginForm": {
     "hash": "android/loginForm",
-    "visitas": 36,
+    "visitas": 45,
     "focos": {
-      "emailIdText \"Ingresa tu correo electrónico\"": 8,
-      "login_btn \"SIGUIENTE\"": 16,
-      "passwordtext \"••••••••\"": 8,
+      "emailIdText \"Ingresa tu correo electrónico\"": 10,
+      "login_btn \"SIGUIENTE\"": 20,
+      "passwordtext \"••••••••\"": 10,
       "emailIdText \"qc_hntv_mx@outlook.com\"": 3,
-      "emailIdText \"qc_hntv_ar@outlook.com\"": 1
+      "emailIdText \"qc_hntv_ar@outlook.com\"": 1,
+      "emailIdText \"qc_hntv_gt@outlook.com\"": 1
     },
     "transiciones": {
       "Enter desde emailIdText \"Ingresa tu correo electrónico\"": {
         "pantalla android/email": {
-          "veces": 8,
-          "ms_promedio": 6299
+          "veces": 10,
+          "ms_promedio": 6298
         }
       },
       "Enter desde login_btn \"SIGUIENTE\"": {
         "foco passwordtext \"••••••••\"": {
-          "veces": 5,
-          "ms_promedio": 3337
+          "veces": 6,
+          "ms_promedio": 3827
         },
         "pantalla android/profiles": {
-          "veces": 7,
-          "ms_promedio": 8658
+          "veces": 9,
+          "ms_promedio": 8628
         }
       },
       "ArrowUp desde passwordtext \"••••••••\"": {
@@ -2545,6 +2546,10 @@
         "foco emailIdText \"qc_hntv_ar@outlook.com\"": {
           "veces": 1,
           "ms_promedio": 2543
+        },
+        "foco emailIdText \"qc_hntv_gt@outlook.com\"": {
+          "veces": 1,
+          "ms_promedio": 2541
         }
       },
       "Enter desde emailIdText \"qc_hntv_mx@outlook.com\"": {
@@ -2555,20 +2560,26 @@
       },
       "ArrowUp desde login_btn \"SIGUIENTE\"": {
         "foco passwordtext \"••••••••\"": {
-          "veces": 4,
-          "ms_promedio": 2522
+          "veces": 5,
+          "ms_promedio": 2523
         }
       },
       "Enter desde passwordtext \"••••••••\"": {
         "pantalla android/password": {
-          "veces": 4,
-          "ms_promedio": 6875
+          "veces": 5,
+          "ms_promedio": 6801
         }
       },
       "Enter desde emailIdText \"qc_hntv_ar@outlook.com\"": {
         "pantalla android/email": {
           "veces": 1,
           "ms_promedio": 7712
+        }
+      },
+      "Enter desde emailIdText \"qc_hntv_gt@outlook.com\"": {
+        "pantalla android/email": {
+          "veces": 1,
+          "ms_promedio": 7674
         }
       }
     },
@@ -2577,19 +2588,19 @@
   },
   "android/email": {
     "hash": "android/email",
-    "visitas": 12,
+    "visitas": 15,
     "focos": {
-      "next \"SIGUIENTE\"": 12
+      "next \"SIGUIENTE\"": 15
     },
     "transiciones": {
       "Enter desde next \"SIGUIENTE\"": {
         "pantalla android/password": {
-          "veces": 8,
-          "ms_promedio": 5602
+          "veces": 10,
+          "ms_promedio": 5593
         },
         "pantalla android/loginForm": {
-          "veces": 4,
-          "ms_promedio": 4545
+          "veces": 5,
+          "ms_promedio": 4532
         }
       }
     },
@@ -2598,15 +2609,15 @@
   },
   "android/password": {
     "hash": "android/password",
-    "visitas": 12,
+    "visitas": 15,
     "focos": {
-      "register \"SIGUIENTE\"": 12
+      "register \"SIGUIENTE\"": 15
     },
     "transiciones": {
       "Enter desde register \"SIGUIENTE\"": {
         "pantalla android/loginForm": {
-          "veces": 12,
-          "ms_promedio": 4602
+          "veces": 15,
+          "ms_promedio": 4590
         }
       }
     },
@@ -2615,16 +2626,16 @@
   },
   "android/tutorial": {
     "hash": "android/tutorial",
-    "visitas": 7,
+    "visitas": 9,
     "focos": {
-      "btnVerTutorial \"REPRODUCIR TUTORIAL\"": 6,
+      "btnVerTutorial \"REPRODUCIR TUTORIAL\"": 8,
       "btnAccept \"ACEPTAR\"": 1
     },
     "transiciones": {
       "Enter desde btnVerTutorial \"REPRODUCIR TUTORIAL\"": {
         "pantalla android/home": {
-          "veces": 3,
-          "ms_promedio": 41470
+          "veces": 5,
+          "ms_promedio": 41270
         },
         "pantalla android/auto-abf319b6": {
           "veces": 1,
@@ -2709,15 +2720,15 @@
   },
   "android/auto-e48214ce": {
     "hash": "android/auto-e48214ce",
-    "visitas": 2,
+    "visitas": 3,
     "focos": {
-      "ninguno": 2
+      "ninguno": 3
     },
     "transiciones": {
       "Back desde ninguno": {
         "pantalla android/home": {
-          "veces": 2,
-          "ms_promedio": 4428
+          "veces": 3,
+          "ms_promedio": 4904
         }
       }
     },

@@ -270,7 +270,65 @@
       "anr": 0,
       "servidores": [],
       "region": "AR"
+    },
+    "2100_pe-android-tv-3-11-prod-issues-de-las-se@2026-12-13T03:00:53.236Z": {
+      "fecha": "2026-12-13T03:00:53.236Z",
+      "plataforma": "androidtv",
+      "version": "3.11.0",
+      "regionElegida": "PE",
+      "regionDetectada": "PE",
+      "coincide": true,
+      "vpn": "PE_PROD",
+      "escenarios": 9,
+      "ok": 1,
+      "fallos": 0,
+      "noConcluyentes": 0,
+      "pendientes": 8,
+      "menus": {
+        "Películas": 6.093,
+        "Series": 4.08,
+        "Alquiler": 7.215,
+        "Premium": 6.34,
+        "TV en vivo": 3.555,
+        "Mis contenidos": 5.411,
+        "Catálogo": 3.615
+      },
+      "jankPercent": 61.02,
+      "crashes": 0,
+      "anr": 0,
+      "servidores": [
+        {
+          "host": "pelivechannelsdash-5.clarovideo.com",
+          "tipo": "live",
+          "code": "PE"
+        }
+      ],
+      "region": "PE"
+    },
+    "2114_acceso-a-claro-video-en-android-tv@2026-12-13T03:14:15.249Z": {
+      "fecha": "2026-12-13T03:14:15.249Z",
+      "plataforma": "androidtv",
+      "version": "3.11.0",
+      "regionElegida": "GT",
+      "regionDetectada": "GT",
+      "coincide": true,
+      "vpn": "GT_IPTV_UAT",
+      "escenarios": 3,
+      "ok": 3,
+      "fallos": 0,
+      "noConcluyentes": 0,
+      "pendientes": 0,
+      "menus": {
+        "Inicio": 4.118,
+        "Películas": 7.904,
+        "Series": 5.946
+      },
+      "jankPercent": 64.34,
+      "crashes": 0,
+      "anr": 0,
+      "servidores": [],
+      "region": "GT"
     }
   },
-  "actualizado": "2026-12-13T02:38:28.030Z"
+  "actualizado": "2026-12-13T03:19:01.455Z"
 }
