@@ -192,7 +192,9 @@ async function main() {
   const { TvSession } = require('./session');
   const session = await TvSession.open();
   const runName = files.length === 1 ? features[0].name : path.basename(target);
-  const evidence = new RunEvidence({ name: runName, file: files.length === 1 ? files[0] : target, platform, region });
+  const vpn = await require('../ui/vpn').connected();
+  if (vpn) console.log(`VPN: ${vpn.nombre} (salida por ${vpn.salida})`);
+  const evidence = new RunEvidence({ name: runName, file: files.length === 1 ? files[0] : target, platform, region, vpn });
   const accountLine = [
     process.env.TV_USER ? `cuenta ${process.env.TV_USER}` : '',
     process.env.TV_PAGO === '1' ? 'con método de pago' : process.env.TV_PAGO === '0' ? 'sin método de pago' : ''

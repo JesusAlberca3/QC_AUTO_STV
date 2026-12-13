@@ -441,7 +441,7 @@ function renderVpn() {
   const chosen = vpnList.find((v) => v.nombre === $('vpn').value);
   const mismatch = current?.region && $('region').value && current.region !== $('region').value;
   $('vpninfo').innerHTML = current
-    ? `<span class="ok">Conectada: ${esc(current.nombre)}</span>${mismatch ? ` <span class="warn">· la región elegida es ${esc($('region').value)}</span>` : ''}`
+    ? `<span class="ok">Conectada: ${esc(current.nombre)}</span> <span class="hint">· sale por AWS EE. UU. (ambiente de pruebas)</span>${mismatch ? ` <span class="warn">· la región elegida es ${esc($('region').value)}</span>` : ''}`
     : 'Ninguna VPN conectada: la app sale a internet desde el país de esta Mac.';
   $('vpn-conectar').disabled = !chosen || chosen.conectada;
   $('vpn-desconectar').disabled = !current;

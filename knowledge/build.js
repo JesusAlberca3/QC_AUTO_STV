@@ -223,6 +223,8 @@ function loadCases() {
 }
 
 function main() {
+  const regiones = require('./regiones');
+  const aprendidas = regiones.learn();
   const catalog = readJson(path.join(__dirname, 'catalog.json'), { screens: {} });
   const android = readJson(path.join(__dirname, 'androidtv.json'), { screens: {} });
   const fichas = readJson(path.join(__dirname, 'fichas.json'), { titles: {} });
@@ -281,6 +283,7 @@ function main() {
     });
   }
   docs.push(...androidDocs(android));
+  docs.push(...regiones.docs());
   if (catalog.remote) {
     docs.push({
       id: 'control-remoto',
@@ -325,6 +328,7 @@ function main() {
   fs.writeFileSync(out('kb.jsonl'), `${docs.map((doc) => JSON.stringify(doc)).join('\n')}\n`);
   const count = (tipo) => docs.filter((doc) => doc.tipo === tipo).length;
   console.log(`knowledge/kb.jsonl: ${docs.length} documentos`);
+  console.log(`  regiones ${count('region')} (corridas observadas: ${aprendidas.total}, nuevas ${aprendidas.added})`);
   console.log(`  pasos ${count('paso')}, pantallas ${count('pantalla')}, escenarios ${count('escenario')}, fallas ${count('falla')}, casos ${count('caso')}, fichas ${count('ficha')}`);
   console.log(`knowledge/pasos.json: ${pasos.length} pasos (${pasos.filter((item) => item.ejecuciones).length} con ejecuciones registradas)`);
   console.log(`knowledge/mapa.json: ${Object.keys(mapa).length} pantallas con navegación registrada (${journal.filter((item) => item.type === 'key').length} teclas en el registro)`);

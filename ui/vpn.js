@@ -4,6 +4,9 @@ const { execFile } = require('child_process');
 const { REGIONS } = require('../smoke/gherkin');
 const { REGION_NAMES } = require('../smoke/evidence');
 
+// Las VPN del laboratorio terminan en servidores de AWS en EE. UU. (Ashburn): es el ambiente de pruebas.
+// La IP pública sale como EE. UU. aunque el backend asigne el país de la VPN (pais=peru).
+const SALIDA_PRUEBAS = 'AWS EE. UU. (ambiente de pruebas)';
 const VPN_TYPE = /L2TP|PPTP|IPSec|IKEv2|VPN/i;
 const STATE = { Connected: 'conectada', Disconnected: 'desconectada', Connecting: 'conectando', Disconnecting: 'desconectando', Invalid: 'inválida' };
 
@@ -124,4 +127,15 @@ async function disconnect(nombre) {
   return list();
 }
 
-module.exports = { parseList, suggest, supported, list, status, connect, disconnect };
+// VPN conectada ahora mismo (null si no hay, o si el sistema no la puede listar).
+async function connected() {
+  try {
+    const { vpns } = await list();
+    const vpn = vpns.find((item) => item.conectada);
+    return vpn ? { nombre: vpn.nombre, region: vpn.region, ambiente: vpn.ambiente, salida: SALIDA_PRUEBAS } : null;
+  } catch {
+    return null;
+  }
+}
+
+module.exports = { SALIDA_PRUEBAS, connected, parseList, suggest, supported, list, status, connect, disconnect };

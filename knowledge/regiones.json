@@ -1,0 +1,196 @@
+{
+  "_nota": "Parte curada a mano: lo que se sabe de cada región y cómo se comporta la app ahí. La parte 'observado' la escribe knowledge/regiones.js (npm run kb:regiones) a partir de evidencias/; no se edita a mano. Sin contraseñas.",
+  "generales": [
+    {
+      "id": "vpn-aws-eeuu",
+      "texto": "Las VPN del laboratorio (L2TP en macOS, nombradas PAIS_AMBIENTE) terminan en servidores de AWS en EE. UU. (Ashburn, Virginia): es el ambiente de pruebas. La IP pública sale como EE. UU., pero el backend de Claro asigna el país de la VPN (pais=peru, pais=mexico). Los servidores Akamai de imágenes y API pueden responder desde EE. UU.; no es una falla de la región.",
+      "analisis": false
+    },
+    {
+      "id": "vpn-antes-del-emulador",
+      "texto": "El emulador toma DNS y rutas de la Mac al arrancar: la VPN se conecta antes de iniciar el emulador (arranque en frío) y se reinstala la app para quitar sesión y caché de otra región.",
+      "analisis": false
+    },
+    {
+      "id": "region-por-ip",
+      "texto": "La región de una corrida se confirma con pais= (país que el servidor deduce de la IP) y no con region= (derivado de la cuenta). Una cuenta de un país con la IP de otro deja la home cargando y la prueba se marca no concluyente por región distinta.",
+      "analisis": false
+    },
+    {
+      "id": "emulador-limites",
+      "texto": "El emulador de Android TV solo tiene Widevine L3 y los porcentajes de frames lentos no son representativos de una TV real; sirven para comparar versiones en el mismo equipo. Reproducción de video y DRM requieren una TV real para concluir.",
+      "analisis": true,
+      "cuando": "en vivo|canal|reprodu|trickplay|miniatura|frames|fluidez|congel|lent"
+    },
+    {
+      "id": "tutorial-intermitente",
+      "texto": "El video del tutorial de la primera vez es intermitente en cualquier región: a veces no carga (spinner con el botón ACEPTAR sin verse) y otras se reproduce unos segundos.",
+      "analisis": false
+    }
+  ],
+  "regiones": {
+    "MX": {
+      "nombre": "México",
+      "servidor": "mexico",
+      "vpn": {
+        "sugeridas": [
+          "MX_OTT",
+          "MX_OPE",
+          "MX_IPTV",
+          "MX_BERC"
+        ],
+        "nota": "Sin VPN, la Mac del laboratorio sale como México: las cuentas MX funcionan sin conectar nada."
+      },
+      "cuentas": [
+        "qc_hntv_mx@outlook.com"
+      ],
+      "plataformas": {
+        "androidtv": {
+          "menus": [
+            "Inicio",
+            "Películas",
+            "Series",
+            "Canales"
+          ],
+          "comportamientos": [
+            {
+              "id": "mx-atv-menus",
+              "texto": "En México el menú de Android TV es Inicio, Películas, Series y Canales; todo cabe en la barra sin desplazarla.",
+              "analisis": true,
+              "cuando": "menú|menu|navego|nodo"
+            },
+            {
+              "id": "mx-atv-canales",
+              "texto": "Canales abre la TV en vivo a pantalla completa y en el emulador reproduce con la cuenta MX. Una tecla Atrás vuelve a la home y una segunda abre '¿Seguro que quieres salir?' con SALIR enfocado: el robot cancela y nunca pulsa OK ahí.",
+              "analisis": true,
+              "cuando": "en vivo|canales|canal"
+            },
+            {
+              "id": "mx-atv-tiempos",
+              "texto": "Referencia en emulador (cuenta MX, app 3.11.0): cada menú muestra contenido entre 3 y 3.6 segundos; una vez Películas tardó 5.7 s en una corrida de ticket NI hecha con IP de México.",
+              "analisis": false
+            }
+          ]
+        }
+      },
+      "servidores": {
+        "tv_en_vivo": "mxlivechannelsvosdash.clarovideo.com",
+        "licencia_drm": "widevine-claromex-vod.clarovideo.net",
+        "api_android_tv": "mfwkandroidtv-api.clarovideo.net",
+        "imagenes": [
+          "clarovideocdn9.clarovideo.net",
+          "clarovideocdn0-a.akamaihd.net"
+        ]
+      },
+      "pendientes": []
+    },
+    "PE": {
+      "nombre": "Perú",
+      "servidor": "peru",
+      "vpn": {
+        "sugeridas": [
+          "PE_PROD",
+          "PE_IPTV",
+          "PE_BERC"
+        ],
+        "nota": "PE_PROD se conectó y la app respondió como Perú (pais=peru, countryCode=PE). Sale por AWS EE. UU."
+      },
+      "cuentas": [
+        "qc_hntv_pe@outlook.com",
+        "qc_lgtv_pe@outlook.com"
+      ],
+      "plataformas": {
+        "androidtv": {
+          "menus": [
+            "Catálogo",
+            "Películas",
+            "Series",
+            "Alquiler",
+            "Premium",
+            "TV en vivo",
+            "Mis contenidos"
+          ],
+          "comportamientos": [
+            {
+              "id": "pe-atv-menus",
+              "texto": "En Perú el menú de Android TV no tiene Inicio. Son Catálogo, Películas, Series, Alquiler, Premium, TV en vivo y Mis contenidos, más tres pestañas solo de imagen sin texto accesible (Claro Sports, Kids y el perfil). La barra se desplaza: las pestañas fuera de pantalla no existen en la jerarquía hasta llegar a ellas con las flechas, por eso el robot las recorre.",
+              "analisis": true,
+              "cuando": "menú|menu|navego|nodo|pestaña"
+            },
+            {
+              "id": "pe-atv-cuenta-sin-vpn",
+              "texto": "La cuenta de Perú con una IP de México deja la home cargando (logo y tres puntos) después del tutorial: el servidor responde countryCode=PE para la cuenta y pais=mexico para la IP. Se necesita la VPN PE_PROD conectada antes de arrancar el emulador.",
+              "analisis": false
+            },
+            {
+              "id": "pe-atv-vivo-emulador",
+              "texto": "En el emulador la TV en vivo de Perú no mostró imagen en 15 s: el reproductor Bitmovin descargó segmentos de audio y video e inicializó los decodificadores pero quedó en espera (stall) sin primer fotograma. No se concluyó si es límite del emulador (Widevine L3) o falla del canal; no reportarlo como reproducción exitosa ni como falla sin probarlo en una TV real.",
+              "analisis": true,
+              "cuando": "en vivo|canal|reprodu"
+            },
+            {
+              "id": "pe-atv-iconos-403",
+              "texto": "Los iconos de proveedores (Universal+, AtresPlayer, Edye, Liga 1 Max, Picardía, RTVE) y las cintas 'Número 1' a 'Número 4' responden 403 AccessDenied (XML de S3) en la ruta /pregeneracion/cms/peru/prod/…, mientras que el logo de Claro TV de la misma ruta responde 200. No se determinó si el objeto falta o es de permisos; puede estar relacionado con el reporte de chapitas que no se ven.",
+              "analisis": true,
+              "cuando": "chapita|icono|ícono|ribbon|cinta|imagen|miniatura|403"
+            },
+            {
+              "id": "pe-atv-tiempos",
+              "texto": "Referencia en emulador (cuenta PE con PE_PROD, app 3.11.0): cada menú muestra contenido entre 3.4 y 5.6 segundos. Una pestaña lejana puede tardar medio minuto en el paso por el desplazamiento de la barra, no por la carga del contenido.",
+              "analisis": false
+            }
+          ]
+        }
+      },
+      "servidores": {
+        "tv_en_vivo": "pelivechannelsdash-5.clarovideo.com (CNAME a pelivechannelsdash-5.media.claro.com.pe, IPs 179.6.120.15 a 18, Lima, AS12252 América Móvil Perú)",
+        "imagenes": [
+          "clarovideocdn-s3-1.clarovideo.net",
+          "clarovideocdn-s3-3.clarovideo.net",
+          "clarovideocdn5.clarovideo.net"
+        ],
+        "akamai": "zr.peru.akadns.net y zrsecure.clarovideo.akadns.net: la configuración es de Perú, pero desde la VPN de pruebas los servidores que responden están en Ashburn, EE. UU. (unos 80 ms)"
+      },
+      "tickets": [
+        "ADTV-PE-01 a ADTV-PE-08 (Operación, PROD 3.11.0, Android TV): features/tickets/PE/pe-adtv-3.11-prod-sesiones-tata.feature"
+      ],
+      "pendientes": [
+        "Automatizar TV en vivo, trickplay, 'Ir al en vivo', llaves de idioma y texto de renta (7 de los 8 casos ADTV-PE siguen pendientes).",
+        "Probar la reproducción de TV en vivo en una TV real."
+      ]
+    },
+    "NI": {
+      "nombre": "Nicaragua",
+      "servidor": "nicaragua",
+      "vpn": {
+        "sugeridas": [
+          "NI_OPE",
+          "NI_BERC"
+        ],
+        "nota": "La única corrida (ticket NI-1, 11 de diciembre) no tenía la VPN NI conectada: la app respondió como México y la evidencia quedó marcada como no concluyente por región distinta."
+      },
+      "cuentas": [],
+      "plataformas": {
+        "androidtv": {
+          "menus": [],
+          "comportamientos": [
+            {
+              "id": "ni-atv-sin-datos",
+              "texto": "Todavía no hay mediciones válidas de Nicaragua: el único intento (NI-1, lentitud en la navegación) se corrió con IP de México y por eso no cuenta. El tiempo de 5.7 s en Películas de esa corrida es de México.",
+              "analisis": true,
+              "cuando": "."
+            }
+          ]
+        }
+      },
+      "servidores": {},
+      "tickets": [
+        "NI-1 a NI-8 (Samsung 3.11.0): ver features/tickets/README.md; NI-1 tiene Gherkin para Android TV en features/tickets/NI/ni-1-lentitud-navegacion.feature"
+      ],
+      "pendientes": [
+        "Repetir NI-1 con NI_OPE (o NI_BERC) conectada antes de arrancar el emulador.",
+        "Aprender los menús de Nicaragua y las cuentas de prueba."
+      ]
+    }
+  }
+}

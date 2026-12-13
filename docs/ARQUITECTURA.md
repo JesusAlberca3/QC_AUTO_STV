@@ -130,7 +130,11 @@ Los modos exploración y regresión (VIDAA) siguen escribiendo en `artifacts/` c
 | `knowledge/journal/AAAA-MM-DD.jsonl` | Cada tecla (pantalla/foco origen y destino, ms) y cada paso (resultado) | `journal.js` (ambas plataformas) |
 | `knowledge/pasos.json` | Pasos disponibles con ejemplos, ejecuciones y último error | `knowledge/build.js` |
 | `knowledge/mapa.json` | Grafo de navegación por pantalla | `knowledge/build.js` |
+| `knowledge/regiones.json` | Contexto curado por región (MX, PE, NI): menús, servidores, comportamientos, cuentas (sin contraseña), VPN y pendientes | a mano, revisado por QA |
+| `knowledge/regiones-observado.json` | Corridas resumidas por región (región detectada, VPN, tiempos por menú, frames lentos, crashes, servidores). No se borra aunque se limpie `evidencias/` | `knowledge/regiones.js` (`npm run kb:regiones`, y en cada `kb:build`) |
 | `knowledge/kb.jsonl` | Documentos para el agente (BM25): pasos, pantallas, escenarios, tickets, matriz, fichas | `knowledge/build.js` |
+
+**Contexto por región.** `kb.jsonl` incluye un documento `tipo: region` por región probada (más uno general) que mezcla lo curado con lo observado. Solo cuentan para tiempos y servidores las corridas donde la app respondió como esa región. Los comportamientos de `regiones.json` marcados `"analisis": true` y con un `"cuando"` (expresión regular) que coincida con el nombre o los pasos del escenario se convierten en hechos "Conocimiento previo de PE: …" que el analista puede citar. Para agregar una región nueva: copiar un bloque de `regiones.json`, llenar menús, servidores, cuentas y comportamientos, y correr `npm run kb:build`.
 
 El panel reconstruye `kb.jsonl`, `mapa.json` y `pasos.json` al terminar cada Gherkin. Las pantallas nuevas de Android se pueden nombrar en la pestaña Conocimiento.
 

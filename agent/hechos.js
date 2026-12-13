@@ -1,6 +1,7 @@
 // Hechos verificables de un escenario: los calcula código, no el modelo.
 // Cada hecho tiene un id (H1, H2…) y un texto con las cifras exactas que el analista puede citar.
 const fs = require('fs');
+const regiones = require('../knowledge/regiones');
 const path = require('path');
 
 const PLATFORM_LABEL = { vidaa: 'Hisense VIDAA', androidtv: 'Android TV' };
@@ -136,6 +137,9 @@ function collect(dir) {
       ? `Región de la prueba ${run.region}; la app respondió como ${run.regionDetectada}${run.regionCoincide ? '' : ' (no coincide: la evidencia puede no ser de la región del ticket)'}`
       : `Región de la prueba ${run.region} (no confirmada desde el tráfico)` });
   }
+  if (run?.vpn) {
+    facts.push({ tipo: 'contexto', texto: `La prueba usó la VPN ${run.vpn.nombre}, que sale por ${run.vpn.salida}: la IP pública y los servidores Akamai de imágenes y API pueden aparecer en EE. UU. aunque el servicio asigne ${run.region || 'la región'}` });
+  }
   if (scenario?.cdn?.regional?.length) {
     facts.push({ tipo: 'contexto', texto: `Servidores por región que usó la app: ${scenario.cdn.regional.map((cdn) => `${cdn.host} (${cdn.tipo}, ${cdn.code})`).join(', ')}` });
   }
@@ -144,6 +148,13 @@ function collect(dir) {
   }
 
   const steps = result.steps || [];
+  const conocimiento = regiones.factsFor({
+    region: run?.region,
+    plataforma: platform,
+    texto: `${result.scenario} ${steps.map((step) => step.text).join(' ')}`
+  }).slice(0, 3);
+  for (const item of conocimiento) facts.push({ tipo: 'conocimiento', texto: `Conocimiento previo${run?.region ? ` de ${run.region}` : ''}: ${item.texto}` });
+
   const passed = steps.filter((step) => step.status === 'passed');
   const failedStep = steps.find((step) => step.status === 'failed');
   if (passed.length) facts.push({ tipo: 'pasos', texto: `Pasos completados: ${passed.length} de ${steps.length} (${passed.slice(-3).map((step) => `"${step.text}"`).join(', ')}${passed.length > 3 ? ' entre otros' : ''})` });

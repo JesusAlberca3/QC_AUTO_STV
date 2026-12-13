@@ -48,11 +48,11 @@
     "ejemplos": [
       "que el dispositivo Android TV está conectado"
     ],
-    "ejecuciones": 48,
-    "pasaron": 45,
+    "ejecuciones": 51,
+    "pasaron": 48,
     "fallaron": 3,
     "omitidos": 0,
-    "ms_promedio": 514,
+    "ms_promedio": 484,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/loginForm",
@@ -68,11 +68,11 @@
     "ejemplos": [
       "la app de Claro Video está abierta"
     ],
-    "ejecuciones": 45,
-    "pasaron": 42,
+    "ejecuciones": 48,
+    "pasaron": 45,
     "fallaron": 3,
     "omitidos": 0,
-    "ms_promedio": 6494,
+    "ms_promedio": 6627,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/profiles",
@@ -111,11 +111,11 @@
     "ejemplos": [
       "la app no se cerró ni se reinició"
     ],
-    "ejecuciones": 1,
-    "pasaron": 1,
+    "ejecuciones": 2,
+    "pasaron": 2,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 82,
+    "ms_promedio": 83,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/home"
@@ -129,11 +129,11 @@
     "ejemplos": [
       "no aparece la pantalla de error"
     ],
-    "ejecuciones": 1,
-    "pasaron": 1,
+    "ejecuciones": 2,
+    "pasaron": 2,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 2146,
+    "ms_promedio": 2155,
     "teclas_ultima_vez": null,
     "pantallas": [
       "android/home"
@@ -355,17 +355,19 @@
     "ejemplos": [
       "espero 3 segundos",
       "espero 4 segundos",
-      "espero 5 segundos"
+      "espero 5 segundos",
+      "espero 15 segundos"
     ],
-    "ejecuciones": 5,
-    "pasaron": 5,
+    "ejecuciones": 6,
+    "pasaron": 6,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 3202,
+    "ms_promedio": 5169,
     "teclas_ultima_vez": null,
     "pantallas": [
       "#/home",
-      "#/livePlayer"
+      "#/livePlayer",
+      "android/auto-77275814"
     ],
     "ultimo_error": null
   },
@@ -393,16 +395,18 @@
     "regex": "^tomo una captura \"([^\"]*)\"$",
     "ejemplos": [
       "tomo una captura \"peliculas\"",
-      "tomo una captura \"ficha-de-renta\""
+      "tomo una captura \"ficha-de-renta\"",
+      "tomo una captura \"tv-en-vivo\""
     ],
-    "ejecuciones": 1,
-    "pasaron": 1,
+    "ejecuciones": 2,
+    "pasaron": 2,
     "fallaron": 0,
     "omitidos": 0,
-    "ms_promedio": 677,
+    "ms_promedio": 466,
     "teclas_ultima_vez": null,
     "pantallas": [
-      "android/home"
+      "android/home",
+      "android/auto-77275814"
     ],
     "ultimo_error": null
   },
@@ -437,13 +441,13 @@
       "navego al menú \"Películas\"",
       "navego al menú \"Claro TV\"",
       "navego al menú \"Inicio\"",
-      "navego al menú \"Canales\""
+      "navego al menú \"Alquiler\""
     ],
-    "ejecuciones": 40,
-    "pasaron": 39,
-    "fallaron": 1,
+    "ejecuciones": 53,
+    "pasaron": 51,
+    "fallaron": 2,
     "omitidos": 0,
-    "ms_promedio": 13955,
+    "ms_promedio": 15604,
     "teclas_ultima_vez": [
       "ArrowRight",
       "Enter"
@@ -453,8 +457,7 @@
       "android/home",
       "#/livePlayer",
       "android/auto-9fe8a681",
-      "android/auto-49767534",
-      "android/auto-d1d7fc6b"
+      "android/auto-77275814"
     ],
     "ultimo_error": "Tiempo agotado esperando la home (pantalla actual: unknown)"
   },
@@ -801,11 +804,11 @@
       "inicio sesión con \"ni-voc-201-monitoreo@claro.com.ni\"",
       "inicio sesión con \"qc_hntv_pe@outlook.com\""
     ],
-    "ejecuciones": 26,
-    "pasaron": 21,
+    "ejecuciones": 29,
+    "pasaron": 24,
     "fallaron": 5,
     "omitidos": 0,
-    "ms_promedio": 18653,
+    "ms_promedio": 18137,
     "teclas_ultima_vez": [
       "ArrowDown",
       "Enter",
@@ -880,11 +883,11 @@
     "ejemplos": [
       "entro con el primer perfil"
     ],
-    "ejecuciones": 11,
-    "pasaron": 3,
+    "ejecuciones": 14,
+    "pasaron": 6,
     "fallaron": 8,
     "omitidos": 0,
-    "ms_promedio": 1671,
+    "ms_promedio": 2177,
     "teclas_ultima_vez": [
       "Enter"
     ],
@@ -902,11 +905,11 @@
     "ejemplos": [
       "paso el tutorial si aparece"
     ],
-    "ejecuciones": 13,
-    "pasaron": 11,
+    "ejecuciones": 16,
+    "pasaron": 14,
     "fallaron": 2,
     "omitidos": 0,
-    "ms_promedio": 31102,
+    "ms_promedio": 28316,
     "teclas_ultima_vez": [
       "Enter",
       "Enter"

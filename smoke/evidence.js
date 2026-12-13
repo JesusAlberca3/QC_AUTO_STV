@@ -121,12 +121,13 @@ function rel(file) {
 }
 
 class RunEvidence {
-  constructor({ name, file, platform, region }) {
+  constructor({ name, file, platform, region, vpn }) {
     this.startedAt = new Date();
     this.name = name;
     this.file = file;
     this.platform = platform;
     this.region = region || null;
+    this.vpn = vpn || null;
     this.staging = path.join(ROOT, '_en-curso', `${localStamp(this.startedAt).day}-${localStamp(this.startedAt).time}-${slug(name, 30)}`);
     this.scenarios = [];
     fs.mkdirSync(this.staging, { recursive: true });
@@ -195,6 +196,7 @@ class RunEvidence {
       plataforma: this.platform,
       version: version || null,
       dispositivo: device || null,
+      vpn: this.vpn,
       origen: origin.origin,
       ambiente: origin.environment,
       versionReportada: origin.version,
@@ -277,6 +279,7 @@ function summaryMarkdown(record) {
     `- Fecha: ${date}`,
     `- Región: ${regionLine}`,
     `- Plataforma: ${PLATFORM_LABEL[record.plataforma] || record.plataforma}${record.version ? ` · app ${record.version}` : ''}${record.dispositivo ? ` · ${record.dispositivo}` : ''}`,
+    record.vpn ? `- VPN: ${record.vpn.nombre} · sale por ${record.vpn.salida}; por eso la IP pública y los servidores Akamai de imágenes y API pueden verse en EE. UU. aunque el servicio asigne ${record.region || 'la región'}` : '',
     reported ? `- Origen: ${reported}` : '',
     record.archivo ? `- Gherkin: ${record.archivo}` : '',
     `- Resultado: ${counts} (de ${record.total})`,

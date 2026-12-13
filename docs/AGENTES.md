@@ -2,6 +2,16 @@
 
 Regla del proyecto: **el LLM orquesta, interpreta y redacta; el código fijo ejecuta los pasos y decide pasa o falla.** Los hechos (números de petición, tiempos, errores, región) los calcula el robot; el modelo nunca los inventa ni cambia el veredicto.
 
+## Quién hace qué en el análisis de un escenario
+
+| Qué | Quién | Detalle |
+|---|---|---|
+| Identificar el error en la traza, el logcat y el HAR | **Código fijo** (`agent/hechos.js`) | Reglas y expresiones regulares: consultas lentas, repetidas o fallidas (#n y segundos), errores HTTP, certificados, formato inesperado, errores del reproductor, crashes y ANR, tiempos por nodo, frames lentos, región y servidores. Cada hallazgo es un hecho numerado (H1, H2…) |
+| Veredicto (reproducida, no reproducida, no concluyente, ambiente) | **Código fijo** | Sale del resultado de los pasos y de la región detectada; el modelo no lo cambia |
+| Conocimiento de la región | Código + base de conocimiento | `knowledge/regiones.json` agrega hechos "Conocimiento previo de PE: …" cuando aplican al escenario |
+| Redactar el párrafo "Análisis de traza" | **Modelo** `glm-5.3-flash` en Ollama en la nube (o Ollama local; sin modelo, una plantilla) | Solo recibe los hechos y dos párrafos de ejemplo de tickets reales |
+| Verificar el párrafo | **Código fijo** | Rechaza cifras o hechos que no existan; si el modelo falla dos veces usa la plantilla |
+
 ## Implementado: Analista de evidencia
 
 Toma la carpeta de un escenario en `evidencias/` y escribe `analisis.md` con el párrafo **"Análisis de traza"** en el estilo de los tickets de Claro, el veredicto y la lista de hechos que respaldan cada frase.
