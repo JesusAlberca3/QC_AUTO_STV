@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "node --test knowledge/regiones.test.js smoke/net-capture.test.js smoke/gherkin.test.js smoke/knowledge.test.js smoke/trace.test.js smoke/har.test.js smoke/playback.test.js smoke/content.test.js smoke/charles.test.js smoke/drivers/androidtv.test.js smoke/account.test.js smoke/run.test.js ui/tv.test.js ui/cuenta.test.js ui/vpn.test.js smoke/evidence.test.js agent/analista.test.js",
+    "test": "node --test knowledge/regiones.test.js smoke/net-capture.test.js smoke/gherkin.test.js smoke/knowledge.test.js smoke/trace.test.js smoke/har.test.js smoke/playback.test.js smoke/content.test.js smoke/charles.test.js smoke/drivers/androidtv.test.js smoke/drivers/webos.test.js smoke/account.test.js smoke/run.test.js ui/tv.test.js ui/cuenta.test.js ui/vpn.test.js smoke/evidence.test.js agent/analista.test.js",
     "smoke": "node smoke/run.js features",
     "smoke:acceso": "node smoke/run.js features/00-acceso.feature",
     "smoke:home": "node smoke/run.js features/01-home.feature",
@@ -25,6 +25,7 @@
     "har:chls": "node smoke/charles.js",
     "smoke:learn": "node smoke/learn.js",
     "android:smoke": "node smoke/run.js features/androidtv --plataforma=androidtv",
+    "webos:smoke": "node smoke/run.js features/webos --plataforma=webos",
     "android:check": "node smoke/android.js check",
     "android:screen": "node smoke/android.js screen",
     "android:keys": "node smoke/android.js keys",

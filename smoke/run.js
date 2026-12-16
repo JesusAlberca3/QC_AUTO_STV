@@ -6,7 +6,7 @@ const { runStep, missingOn } = require('./steps');
 const { applyAccount } = require('./account');
 const { RunEvidence } = require('./evidence');
 
-// Uso: node smoke/run.js <feature o carpeta> [--plataforma=androidtv|vidaa] [--region=NI] [--vpn=NI_OPE] [--apk=ruta] [--sin-vpn] [--sin-reinstalar]
+// Uso: node smoke/run.js <feature o carpeta> [--plataforma=androidtv|vidaa|webos] [--region=NI] [--vpn=NI_OPE] [--apk=ruta] [--sin-vpn] [--sin-reinstalar]
 function parseArgs(argv) {
   const options = { target: null };
   for (const arg of argv) {
@@ -169,11 +169,13 @@ function inferPlatform(options, target, features) {
     const name = String(value || '').toLowerCase().replace(/[^a-z]/g, '');
     if (['androidtv', 'android'].includes(name)) return 'androidtv';
     if (['vidaa', 'hisense'].includes(name)) return 'vidaa';
+    if (['webos', 'lg'].includes(name)) return 'webos';
     return null;
   };
   return pick(options.platform)
     || pick(process.env.PLATFORM)
     || (/[\\/]androidtv([\\/]|$)/i.test(target) ? 'androidtv' : null)
+    || (/[\\/]webos([\\/]|$)/i.test(target) ? 'webos' : null)
     || features.map((feature) => tagInfo(feature.tags).platform).find(Boolean)
     || 'vidaa';
 }
@@ -201,7 +203,7 @@ async function prepareApp({ guard, apk, skip }) {
 
 async function main() {
   if (process.argv.slice(2).some((arg) => ['--help', '-h', '--ayuda'].includes(arg))) {
-    console.log('Uso: node smoke/run.js <feature o carpeta> [--plataforma=androidtv|vidaa] [--region=NI] [--vpn=NI_OPE] [--apk=ruta] [--sin-vpn] [--sin-reinstalar]');
+    console.log('Uso: node smoke/run.js <feature o carpeta> [--plataforma=androidtv|vidaa|webos] [--region=NI] [--vpn=NI_OPE] [--apk=ruta] [--sin-vpn] [--sin-reinstalar]');
     console.log('Orden: primero la VPN de la región (se conecta sola), luego el APK se desinstala e instala de nuevo (Android), luego la prueba.');
     console.log('Variables: EVIDENCE=todo (captura de cada paso) | EVIDENCE=fallos (solo fallos), VIDEO=0 (sin video en Android), NET_CAPTURE=0 (sin .har/.chls), TRACE=0, TV_VPN, ANDROID_APK, TV_USER, TV_PASSWORD, TV_PAGO=1|0');
     return;

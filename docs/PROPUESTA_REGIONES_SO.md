@@ -5,7 +5,7 @@ Objetivo: validar tickets de cualquier región (NI, PE, HN, SV, AR…) en las TV
 ## Situación actual
 
 - Una computadora con el panel, una VPN de región compartida por hotspot y una TV en ese hotspot.
-- Plataformas automatizadas: **Hisense VIDAA** (CDP) y **Android TV** (ADB).
+- Plataformas automatizadas: **Hisense VIDAA** (CDP), **Android TV** (ADB) y **LG webOS** (CDP 9998, base; validar con `.ipk` de desarrollo).
 - La región se elige a mano en el panel y el robot la **confirma** con el tráfico de la app; si no coincide lo marca.
 - La evidencia queda en `evidencias/<REGIÓN>/<plataforma-versión>/<fecha>/...` con índice consultable.
 
@@ -83,7 +83,7 @@ flowchart LR
 | Android TV / Google TV | Sony, TCL, Xiaomi, Philips, Chromecast | ADB por red (5555) | uiautomator | **Hecho (base)**: login, perfil, tutorial, menú | Depuración por red |
 | Fire TV (Fire OS) | Amazon | ADB (igual que Android) | uiautomator | Bajo | Depuración ADB; app de Fire TV |
 | **Tizen** | **Samsung** (tickets NI, SV, HN) | `sdb` (26101) + app en modo debug → inspector web = CDP | DOM (se reutiliza casi todo el driver VIDAA) | Medio | Developer Mode en la TV con la IP de la computadora; **build .wgt de Claro firmado con certificado de desarrollo** (la app de tienda no se puede inspeccionar) |
-| webOS | LG | `ares-cli` (SSH 9922) + `ares-inspect` → CDP | DOM | Medio | Developer Mode app de LG; build `.ipk` de desarrollo |
+| webOS | LG | `ares-cli` (SSH 9922) + `ares-inspect` → CDP (9998) | DOM | **Hecho (base)**: driver + panel + smoke acceso/menú; falta validar en TV con `.ipk` real | Developer Mode app de LG; build `.ipk` de desarrollo |
 | Roku | Roku, TCL Roku | ECP REST (8060): teclas y consulta de pantalla | `query/app-ui` (XML) + captura en modo dev | Medio | Developer mode; canal de desarrollo |
 | tvOS | Apple TV | XCUITest (Appium) | árbol de accesibilidad | Alto | Mac + Xcode + build firmado por Claro |
 
@@ -96,9 +96,9 @@ Notas:
 ## Orden sugerido
 
 1. **Ahora**: Fase 1 de regiones + Android TV y VIDAA. Ampliar pasos de Android para los tickets frecuentes (buscar y reproducir VOD, adelantar, EPG, renta).
-2. **Siguiente**: Tizen (Samsung concentra los tickets de NI, SV y HN). Pedir el build `.wgt` de desarrollo y una TV con Developer Mode. Driver = adaptar el de VIDAA a `sdb`.
+2. **Siguiente**: Validar webOS en TV física con el `.ipk` de desarrollo; Tizen (Samsung concentra tickets de NI, SV y HN) con build `.wgt` y Developer Mode.
 3. **Después**: Fase 2 de regiones (nodos con router VPN) para las 2–3 regiones con más tickets.
-4. **Más adelante**: webOS, Roku, panel central (Fase 3).
+4. **Más adelante**: Roku, panel central (Fase 3).
 
 ## Qué se necesita decidir
 

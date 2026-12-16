@@ -6,27 +6,33 @@ const path = require('path');
 const config = require('../smoke/config');
 const { AndroidTvDriver } = require('../smoke/drivers/androidtv');
 const { parseGherkin, tagInfo, REGIONS, PLATFORM_LABEL } = require('../smoke/gherkin');
-const { defined, missingOn, platformOfStep } = require('../smoke/steps');
+const { defined, missingOn, platformOfStep, hasConnectStep } = require('../smoke/steps');
 const cuenta = require('./cuenta');
 
 const STATE_FILE = path.join(config.root, '.panel-tv.json');
 const PLATFORMS = {
   vidaa: { label: 'Hisense VIDAA', port: 9226 },
-  androidtv: { label: 'Android TV', port: 5555 }
+  androidtv: { label: 'Android TV', port: 5555 },
+  webos: { label: 'LG webOS', port: 9998 }
 };
 
 function platformOf(value) {
   const name = String(value || '').toLowerCase().replace(/[^a-z]/g, '');
   if (name === 'hisense' || name === 'vidaa') return 'vidaa';
   if (name === 'android' || name === 'androidtv') return 'androidtv';
+  if (name === 'lg' || name === 'webos') return 'webos';
   return null;
 }
 
 function defaults() {
   const plataforma = platformOf(process.env.PLATFORM) || 'vidaa';
+  let destino = '';
+  if (plataforma === 'androidtv') destino = process.env.ANDROID_SERIAL || '';
+  else if (plataforma === 'webos') destino = process.env.TV_CDP || 'http://192.168.2.7:9998';
+  else destino = config.resolveCdp();
   return {
     plataforma,
-    destino: plataforma === 'androidtv' ? (process.env.ANDROID_SERIAL || '') : config.resolveCdp(),
+    destino,
     region: regionOf(process.env.REGION),
     apk: process.env.ANDROID_APK || '',
     vpn: process.env.TV_VPN || ''
@@ -41,18 +47,31 @@ function regionOf(value) {
 let current = (() => {
   try {
     const saved = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
-    if (platformOf(saved.plataforma)) return { plataforma: platformOf(saved.plataforma), destino: String(saved.destino || ''), region: regionOf(saved.region), apk: String(saved.apk || ''), vpn: String(saved.vpn || '') };
+    if (platformOf(saved.plataforma)) {
+      return {
+        plataforma: platformOf(saved.plataforma),
+        destino: String(saved.destino || ''),
+        region: regionOf(saved.region),
+        apk: String(saved.apk || ''),
+        vpn: String(saved.vpn || '')
+      };
+    }
   } catch {}
   return defaults();
 })();
 
 function normalizeTarget(plataforma, destino) {
   const raw = String(destino || '').trim();
-  if (plataforma === 'vidaa') {
-    if (!raw) return config.resolveCdp();
+  if (plataforma === 'vidaa' || plataforma === 'webos') {
+    const port = PLATFORMS[plataforma].port;
+    if (!raw) {
+      return plataforma === 'webos'
+        ? (process.env.TV_CDP || `http://192.168.2.7:${port}`)
+        : config.resolveCdp();
+    }
     const withScheme = /^https?:\/\//.test(raw) ? raw : `http://${raw}`;
     const url = new URL(withScheme);
-    if (!url.port) url.port = String(PLATFORMS.vidaa.port);
+    if (!url.port) url.port = String(port);
     return `${url.protocol}//${url.host}`;
   }
   if (!raw) return '';
@@ -67,9 +86,15 @@ function getTarget() {
 
 function setTarget({ plataforma, destino, region, apk, vpn }) {
   const platform = platformOf(plataforma);
-  if (!platform) throw Object.assign(new Error('Tipo de TV desconocido: usa vidaa o androidtv'), { status: 400 });
+  if (!platform) throw Object.assign(new Error('Tipo de TV desconocido: usa vidaa, androidtv o webos'), { status: 400 });
   if (region && !regionOf(region)) throw Object.assign(new Error(`Región desconocida: ${region}`), { status: 400 });
-  current = { plataforma: platform, destino: normalizeTarget(platform, destino), region: regionOf(region), apk: String(apk ?? current.apk ?? '').trim(), vpn: String(vpn ?? current.vpn ?? '').trim() };
+  current = {
+    plataforma: platform,
+    destino: normalizeTarget(platform, destino),
+    region: regionOf(region),
+    apk: String(apk ?? current.apk ?? '').trim(),
+    vpn: String(vpn ?? current.vpn ?? '').trim()
+  };
   fs.writeFileSync(STATE_FILE, `${JSON.stringify(current, null, 2)}\n`);
   return getTarget();
 }
@@ -79,20 +104,36 @@ function jobEnv() {
   const account = cuenta.envForJob();
   const vpn = current.vpn ? { TV_VPN: current.vpn } : {};
   if (current.plataforma === 'androidtv') {
-    return { PLATFORM: 'androidtv', ...region, ...vpn, ...(current.apk ? { ANDROID_APK: current.apk } : {}), ...(current.destino ? { ANDROID_SERIAL: current.destino } : {}), ...account };
+    return {
+      PLATFORM: 'androidtv',
+      ...region,
+      ...vpn,
+      ...(current.apk ? { ANDROID_APK: current.apk } : {}),
+      ...(current.destino ? { ANDROID_SERIAL: current.destino } : {}),
+      ...account
+    };
   }
-  return { PLATFORM: 'vidaa', ...region, ...vpn, TV_CDP: current.destino || config.resolveCdp(), ...account };
+  return {
+    PLATFORM: current.plataforma,
+    ...region,
+    ...vpn,
+    TV_CDP: current.destino || normalizeTarget(current.plataforma, ''),
+    ...account
+  };
 }
 
-async function vidaaStatus(endpoint) {
-  const tv = { plataforma: 'vidaa', endpoint, ok: false, app: null, browser: null };
+async function cdpStatus(plataforma, endpoint) {
+  const tv = { plataforma, endpoint, ok: false, app: null, browser: null };
   try {
     const version = await (await fetch(`${endpoint}/json/version`, { signal: AbortSignal.timeout(4000) })).json();
     tv.browser = version.Browser;
     const targets = await (await fetch(`${endpoint}/json/list`, { signal: AbortSignal.timeout(4000) })).json();
-    const page = targets.find((target) => target.type === 'page' && /clarovideo/i.test(target.url));
+    const page = targets.find((target) => target.type === 'page' && /clarovideo|claro.?video/i.test(target.url || ''));
     tv.ok = true;
     tv.app = page ? new URL(page.url).hash || page.url : null;
+    if (!page && plataforma === 'webos') {
+      tv.warning = 'DevTools responde; abre la app Claro Video (.ipk de desarrollo) en la TV';
+    }
   } catch (error) {
     tv.error = error.message;
   }
@@ -129,7 +170,9 @@ async function androidStatus(serial, busy) {
 }
 
 function status(busy) {
-  return current.plataforma === 'androidtv' ? androidStatus(current.destino, busy) : vidaaStatus(current.destino || config.resolveCdp());
+  if (current.plataforma === 'androidtv') return androidStatus(current.destino, busy);
+  const endpoint = current.destino || normalizeTarget(current.plataforma, '');
+  return cdpStatus(current.plataforma, endpoint);
 }
 
 function localSubnets() {
@@ -182,12 +225,14 @@ async function scan({ timeoutMs = 400, concurrency = 96 } = {}) {
   const results = [];
   for (const item of found) {
     const result = { ip: item.host, puerto: item.port, plataforma: item.plataforma, interfaz: item.subnet.interfaz };
-    if (item.plataforma === 'vidaa') {
+    if (item.plataforma === 'vidaa' || item.plataforma === 'webos') {
       try {
         const version = await (await fetch(`http://${item.host}:${item.port}/json/version`, { signal: AbortSignal.timeout(2000) })).json();
         result.detalle = version.Browser || 'DevTools';
       } catch {
-        result.detalle = 'puerto 9226 abierto (sin DevTools)';
+        result.detalle = item.plataforma === 'webos'
+          ? 'puerto 9998 abierto (¿inspector webOS?)'
+          : 'puerto 9226 abierto (sin DevTools)';
       }
       result.destino = `http://${item.host}:${item.port}`;
     } else {
@@ -196,11 +241,25 @@ async function scan({ timeoutMs = 400, concurrency = 96 } = {}) {
     }
     results.push(result);
   }
-  return { redes: subnets.map(({ base, interfaz, propia }) => ({ red: `${base}.0/24`, interfaz, propia })), tvs: results.sort((a, b) => a.ip.localeCompare(b.ip, undefined, { numeric: true })) };
+  return {
+    redes: subnets.map(({ base, interfaz, propia }) => ({ red: `${base}.0/24`, interfaz, propia })),
+    tvs: results.sort((a, b) => a.ip.localeCompare(b.ip, undefined, { numeric: true }))
+  };
 }
 
 function validateGherkin(text, plataforma = current.plataforma) {
-  const result = { ok: false, feature: null, escenarios: 0, ejecutables: 0, pasos: 0, sinDefinicion: [], pendientes: [], otraPlataforma: [], avisos: [], error: null };
+  const result = {
+    ok: false,
+    feature: null,
+    escenarios: 0,
+    ejecutables: 0,
+    pasos: 0,
+    sinDefinicion: [],
+    pendientes: [],
+    otraPlataforma: [],
+    avisos: [],
+    error: null
+  };
   let feature;
   try {
     feature = parseGherkin(String(text || ''));
@@ -221,10 +280,18 @@ function validateGherkin(text, plataforma = current.plataforma) {
     if (seen.has(step.line)) continue;
     seen.add(step.line);
     if (!defined(step.text)) result.sinDefinicion.push({ linea: step.line, texto: `${step.keyword} ${step.text}` });
-    else if (missingOn(step.text, plataforma)) result.pendientes.push({ linea: step.line, texto: `${step.keyword} ${step.text}`, motivo: missingOn(step.text, plataforma) });
+    else if (missingOn(step.text, plataforma)) {
+      result.pendientes.push({
+        linea: step.line,
+        texto: `${step.keyword} ${step.text}`,
+        motivo: missingOn(step.text, plataforma)
+      });
+    }
     const stepPlatform = platformOfStep(step.text);
     if (stepPlatform && stepPlatform !== plataforma) {
-      result.avisos.push(`Línea ${step.line}: "${step.text}" es de ${PLATFORMS[stepPlatform].label}, pero la TV elegida es ${PLATFORMS[plataforma].label}`);
+      result.avisos.push(
+        `Línea ${step.line}: "${step.text}" es de ${PLATFORMS[stepPlatform].label}, pero la TV elegida es ${PLATFORMS[plataforma].label}`
+      );
     }
   }
   for (const scenario of feature.scenarios) {
@@ -235,11 +302,12 @@ function validateGherkin(text, plataforma = current.plataforma) {
     }
     if ([...feature.background, ...scenario.steps].every((step) => !missingOn(step.text, plataforma))) result.ejecutables += 1;
   }
-  const starts = all.some((step) => platformOfStep(step.text) === plataforma);
-  if (!starts) {
-    result.avisos.push(plataforma === 'androidtv'
-      ? 'Falta el paso de conexión: agrega "Dado que el dispositivo Android TV está conectado" y "Y la app de Claro Video está abierta" (en Antecedentes)'
-      : 'Falta el paso de conexión: agrega "Dado que el DevTools de la TV está disponible" y "Y la página de Claro Video está abierta" (en Antecedentes)');
+  if (!hasConnectStep(all, plataforma)) {
+    result.avisos.push(
+      plataforma === 'androidtv'
+        ? 'Falta el paso de conexión: agrega "Dado que el dispositivo Android TV está conectado" y "Y la app de Claro Video está abierta" (en Antecedentes)'
+        : 'Falta el paso de conexión: agrega "Dado que el DevTools de la TV está disponible" y "Y la página de Claro Video está abierta" (en Antecedentes)'
+    );
   }
   result.ok = result.ejecutables > 0 && !result.avisos.some((item) => item.includes('es de'));
   return result;
@@ -247,7 +315,13 @@ function validateGherkin(text, plataforma = current.plataforma) {
 
 function savePastedFeature(text) {
   const firstLine = (String(text).match(/Caracter[ií]stica:\s*(.+)/i) || [])[1] || 'gherkin';
-  const slug = firstLine.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'gherkin';
+  const slug = firstLine
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 40) || 'gherkin';
   const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
   const dir = path.join(config.root, 'features', 'panel', current.plataforma);
   fs.mkdirSync(dir, { recursive: true });
@@ -280,4 +354,17 @@ function knowledgeSummary() {
   };
 }
 
-module.exports = { PLATFORMS, REGIONS, getTarget, setTarget, jobEnv, status, scan, validateGherkin, savePastedFeature, knowledgeSummary, normalizeTarget, cuenta };
+module.exports = {
+  PLATFORMS,
+  REGIONS,
+  getTarget,
+  setTarget,
+  jobEnv,
+  status,
+  scan,
+  validateGherkin,
+  savePastedFeature,
+  knowledgeSummary,
+  normalizeTarget,
+  cuenta
+};

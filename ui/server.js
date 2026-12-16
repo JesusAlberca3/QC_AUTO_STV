@@ -32,7 +32,10 @@ const JOBS = {
 const VIDAA_ONLY = ['exploracion', 'regresion', 'agente'];
 
 function defaultFeatures() {
-  return tv.getTarget().plataforma === 'androidtv' ? 'features/androidtv' : 'features';
+  const plataforma = tv.getTarget().plataforma;
+  if (plataforma === 'androidtv') return 'features/androidtv';
+  if (plataforma === 'webos') return 'features/webos';
+  return 'features';
 }
 
 let job = null;
@@ -92,8 +95,8 @@ function startJob(body) {
   if (body.tipo === 'agente' && !body.archivo) throw Object.assign(new Error('Elige un .feature'), { status: 400 });
   if (body.tipo === 'analista' && !String(body.archivo || '').startsWith('evidencias/')) throw Object.assign(new Error('Elige una carpeta de evidencias/'), { status: 400 });
   const target = tv.getTarget();
-  if (target.plataforma === 'androidtv' && VIDAA_ONLY.includes(body.tipo)) {
-    throw Object.assign(new Error(`"${kind.label}" todavía solo existe para Hisense VIDAA. En Android TV usa Smoke o Gherkin pegado`), { status: 400 });
+  if (target.plataforma !== 'vidaa' && VIDAA_ONLY.includes(body.tipo)) {
+    throw Object.assign(new Error(`"${kind.label}" todavía solo existe para Hisense VIDAA. En ${target.label} usa Smoke o Gherkin pegado`), { status: 400 });
   }
   if (body.tipo === 'gherkin') {
     const check = tv.validateGherkin(body.gherkin, target.plataforma);
@@ -224,7 +227,9 @@ function features() {
     ...listFiles('features/generados', isFeature).map(tag('vidaa')),
     ...listFiles('features/panel/vidaa', isFeature).map(tag('vidaa')),
     ...listFiles('features/androidtv', isFeature).map(tag('androidtv')),
-    ...listFiles('features/panel/androidtv', isFeature).map(tag('androidtv'))
+    ...listFiles('features/panel/androidtv', isFeature).map(tag('androidtv')),
+    ...listFiles('features/webos', isFeature).map(tag('webos')),
+    ...listFiles('features/panel/webos', isFeature).map(tag('webos'))
   ];
 }
 

@@ -1,8 +1,10 @@
 const { loginEmail } = require('./account');
 
-// Plataformas donde el paso funciona. Sin "on", el paso lee el DOM de VIDAA y solo existe ahí.
-const BOTH = ['vidaa', 'androidtv'];
+// Plataformas donde el paso funciona. Sin "on", el paso lee el DOM (VIDAA / webOS).
+const DOM = ['vidaa', 'webos'];
+const BOTH = ['vidaa', 'androidtv', 'webos'];
 const ANDROID = ['androidtv'];
+const CDP_OR_ANDROID_FIRST_PROFILE = ['androidtv', 'vidaa', 'webos'];
 
 const steps = [
   {
@@ -207,7 +209,7 @@ const steps = [
   },
   {
     pattern: /^entro con el primer perfil$/i,
-    on: ANDROID,
+    on: CDP_OR_ANDROID_FIRST_PROFILE,
     run: (session) => session.chooseProfile(null)
   },
   {
@@ -253,7 +255,7 @@ function defined(text) {
 }
 
 function platformsOf(step) {
-  return step.on || ['vidaa'];
+  return step.on || DOM;
 }
 
 // null si el paso funciona en la plataforma; si no, el motivo para el reporte.
@@ -264,13 +266,25 @@ function missingOn(text, platform) {
   return null;
 }
 
+// Pasos de conexión exclusivos de una plataforma. DevTools es compartido VIDAA/webOS → null.
 const PLATFORM_STEPS = {
-  vidaa: [/DevTools de la TV está disponible/i, /la página de Claro Video está abierta/i],
   androidtv: [/el dispositivo Android TV está conectado/i]
 };
+const CDP_CONNECT = [/DevTools de la TV está disponible/i, /la página de Claro Video está abierta/i];
 
 function platformOfStep(text) {
+  if (CDP_CONNECT.some((re) => re.test(text))) return null;
   return Object.keys(PLATFORM_STEPS).find((platform) => PLATFORM_STEPS[platform].some((re) => re.test(text))) || null;
+}
+
+function hasConnectStep(steps, platform) {
+  if (platform === 'androidtv') {
+    return steps.some((step) => /dispositivo Android TV está conectado/i.test(step.text));
+  }
+  if (platform === 'vidaa' || platform === 'webos') {
+    return steps.some((step) => /DevTools de la TV está disponible/i.test(step.text));
+  }
+  return false;
 }
 
 async function runStep(session, text) {
@@ -285,5 +299,6 @@ module.exports = {
   defined,
   missingOn,
   platformOfStep,
+  hasConnectStep,
   runStep
 };

@@ -1,107 +1,207 @@
-# Guía para el equipo: instalar y probar en TVs físicas
+# Guía del paquete ZIP — QA Claro TV
 
-## 1. Requisitos
+Robot de pruebas para Claro Video en Smart TV (Android TV, Hisense VIDAA y LG webOS). Este documento es el instructivo que viaja dentro del zip como `INSTALAR.md`.
+
+---
+
+## Parte A — Quién reparte el zip (una vez por versión)
+
+En la máquina donde está el proyecto completo:
+
+```bash
+npm run empaquetar
+```
+
+Salida: `dist/qa-claro-tv-AAAAMMDD.zip` (fecha del día).
+
+**Qué incluye:** código, features, base de conocimiento, docs, lanzadores Mac/Windows/**Linux** e `INSTALAR.md`.
+
+**Qué no incluye:** `node_modules`, evidencias, contraseñas, `.env`, llaves de adb, journal.
+
+**Cómo compartir:** enviar el zip por el canal interno del equipo (Drive, Teams, etc.). Cada persona recibe **el mismo zip**; las cuentas y la TV se configuran en su propia computadora.
+
+**Linux (recomendado si hay TV física en la misma LAN):** además del zip, se puede entregar la imagen Docker `qa-claro-tv-VERSION.tar.gz` (`docker load` + `docker compose up`). En Linux, `network_mode: host` ve bien la red local (ADB 5555, DevTools 9226, webOS 9998). Detalle en `docs/WEBOS.md` y más abajo en “Opción Docker en Linux”.
+
+Opcional: adjuntar el APK / `.ipk` de prueba firmado por la empresa (no va dentro del zip) y las credenciales de cuenta por un canal seguro aparte.
+
+---
+
+## Parte B — Quién lo recibe: instalación paso a paso
+
+Destinado a QC con **Android TV física** en la misma red (también sirve para Hisense). Tiempo estimado: 15–25 minutos la primera vez.
+
+### Paso 1 — Requisitos en la computadora
 
 | Qué | Para qué | Dónde |
 |---|---|---|
-| Node.js 20 o superior | Ejecutar el robot y el panel | https://nodejs.org (instalador LTS) |
-| adb (Android platform-tools) | Solo para Android TV | https://developer.android.com/tools/releases/platform-tools (descomprimir y agregar a PATH, o instalar Android Studio) |
-| La TV en la misma red que la computadora | Conexión directa | Hotspot de la computadora o mismo router |
+| Node.js **20** o superior (LTS) | Correr el panel y el robot | https://nodejs.org |
+| **adb** (Android platform-tools) | Solo si vas a probar Android TV | https://developer.android.com/tools/releases/platform-tools |
+| Misma red Wi‑Fi/LAN que la TV | Que el panel llegue a la TV | Router o hotspot de la PC |
 
-Si `adb` no está en el PATH, definir `ADB=C:\ruta\platform-tools\adb.exe` (Windows) o `ADB=/ruta/platform-tools/adb` en el archivo `.env`.
+Comprobar en una terminal:
 
-## 2. Instalar y abrir el panel
-
-1. Descomprimir el zip (`qa-claro-tv-AAAAMMDD.zip`).
-2. Doble clic en **Iniciar panel.command** (Mac) o **Iniciar panel.bat** (Windows).
-   La primera vez instala dependencias (1–2 minutos) y crea `.env` desde `.env.example`.
-3. Se abre `http://localhost:8080`. En **Cuenta de prueba** escribir el correo, la contraseña y marcar **Tiene método de pago** si esa cuenta puede rentar. Pulsar **Guardar cuenta**.
-   La contraseña queda en `.panel-cuenta.json` de esa computadora (no entra al zip ni a git).
-   Para correr sin panel, las mismas tres cosas van en `.env`: `TV_USER`, `TV_PASSWORD` y `TV_PAGO=1` o `TV_PAGO=0`.
-
-Desde terminal es lo mismo: `npm ci --omit=dev` y `npm run panel`.
-
-## 3. Conectar la TV
-
-### Android TV / Google TV (Sony, TCL, Xiaomi, Chromecast, etc.)
-
-1. Ajustes → Preferencias del dispositivo → Información → pulsar **Compilación** 7 veces.
-2. Ajustes → Preferencias del dispositivo → **Opciones de desarrollador** → activar **Depuración USB** y **Depuración por red / ADB inalámbrico**.
-3. En el panel: Tipo **Android TV** → **Buscar TVs en la red** → clic en la TV (o escribir `IP:5555` y **Conectar**).
-4. La TV muestra "¿Permitir depuración?": marcar **Permitir siempre** y aceptar.
-5. El chip de App debe mostrar `Claro x.y.z`. Si dice "no instalada", instalar el APK: `adb install -r archivo.apk`.
-
-### Hisense VIDAA
-
-1. La TV debe tener el DevTools de la app en el puerto 9226 (como se usa hoy en el laboratorio).
-2. En el panel: Tipo **Hisense VIDAA** → **Buscar TVs en la red** o escribir `http://IP:9226` → **Conectar**.
-3. Abrir Claro Video en la TV antes de ejecutar.
-
-### Emulador (sin TV física)
-
-Android Studio → Device Manager → TV 1080p → instalar el APK → en el panel dirección `emulator-5554`.
-Arrancar siempre en frío (**Cold Boot**): con un snapshot viejo el reloj queda atrasado y la app falla por HTTPS.
-
-## 4. Región y VPN (hotspot)
-
-Cada región (NI, PE, HN, SV…) se prueba con la VPN de ese país compartida por hotspot:
-
-```mermaid
-flowchart LR
-  TV[TV de prueba] -- Wi-Fi del hotspot --> PC[Computadora con el panel]
-  PC -- VPN de la región, túnel completo --> Internet[(Servicios de Claro en la región)]
-  PC -. red local del hotspot 192.168.x.x .-> TV
+```bash
+node -v          # debe ser v20 o mayor
+adb version      # debe responder (Android TV)
 ```
 
-1. En la computadora: conectar la VPN de la región en **túnel completo** (todo el tráfico por la VPN).
-2. Activar el hotspot / Compartir Internet hacia Wi-Fi (Mac: Compartir Internet; Windows: Zona con cobertura inalámbrica móvil).
-3. Conectar la TV a ese Wi-Fi. La TV queda en la red local del hotspot (Mac suele ser `192.168.2.x`, Windows `192.168.137.x`).
-4. El panel corre en esa misma computadora y llega a la TV por la red local; el tráfico de la app sale por la VPN.
-5. En el panel elegir la **Región** de la VPN y **Conectar**.
+Si `adb` no está en el PATH: descomprime platform-tools y anota la ruta; más adelante la pondrás en `.env` como `ADB=...`.
 
-En macOS el panel hace los pasos de VPN por ti: en la fila **VPN** de la tarjeta de TV aparece la lista de VPN del sistema (la sugerida para la región queda preseleccionada). **Conectar** la activa y **Desconectar** la baja. Conecta la VPN **antes de arrancar el emulador**: el emulador toma las rutas y el DNS de la Mac al iniciar. En Windows y Linux se conecta a mano, como en los pasos de arriba. Las VPN de prueba salen por AWS EE. UU., así que la IP pública no será del país; lo que cuenta es el país que el servidor asigna (`pais=` en el registro).
+### Paso 2 — Descomprimir el zip
 
-Para empezar limpio en un emulador o TV Android: `npm run android:reinstalar -- /ruta/a/la-app.apk` desinstala la app (borra datos y caché), la instala de nuevo y olvida la sesión que el robot recordaba para ese dispositivo.
+1. Baja `qa-claro-tv-AAAAMMDD.zip`.
+2. Descomprime en una carpeta propia, por ejemplo:
+   - Mac: `~/Documentos/qa-claro-tv`
+   - Windows: `C:\Users\<tu_usuario>\Documents\qa-claro-tv`
+3. No ejecutes desde dentro del zip sin descomprimir.
 
-El robot confirma la región con el tráfico de la app (`region=nicaragua`). Si no coincide, el resumen marca **⚠ revisa la VPN** y el buscador permite filtrar esas corridas.
+### Paso 3 — Abrir el panel (primera vez)
 
-Problemas comunes:
+| Sistema | Acción |
+|---|---|
+| **Mac** | Doble clic en `Iniciar panel.command`. Si macOS bloquea: clic derecho → Abrir → Abrir. |
+| **Windows** | Doble clic en `Iniciar panel.bat`. Si SmartScreen avisa: Más información → Ejecutar de todas formas. |
+| **Linux** | En terminal, dentro de la carpeta descomprimida: `chmod +x "Iniciar panel.sh" && ./"Iniciar panel.sh"` (o los comandos de abajo). |
+
+La primera vez:
+
+1. Instala dependencias (`npm ci`, 1–2 minutos).
+2. Crea `.env` a partir de `.env.example` si no existe.
+3. Abre el navegador en `http://localhost:8080` (en Linux el script intenta abrirlo; si no, ábrelo a mano).
+
+Si el lanzador falla, en terminal dentro de la carpeta descomprimida:
+
+```bash
+npm ci --omit=dev
+cp -n .env.example .env   # si aún no hay .env
+npm run panel
+```
+
+#### Opción Docker en Linux (TV física en la LAN)
+
+```bash
+gunzip -c qa-claro-tv-1.0.0-linux.tar.gz | docker load
+# Copia docker-compose.yml y crea .env (PLATFORM, TV_CDP o ANDROID_SERIAL, TV_USER, TV_PASSWORD…)
+mkdir -p evidencias .android-keys
+docker compose up
+```
+
+El compose usa `network_mode: host` para alcanzar la TV. Para LG: `PLATFORM=webos` y `TV_CDP=http://IP_TV:9998`.
+
+### Paso 4 — Cuenta de prueba
+
+En el panel, bloque **Cuenta de prueba**:
+
+1. Correo de la cuenta QC.
+2. Contraseña.
+3. Marcar **Tiene método de pago** solo si esa cuenta puede rentar / flujos de pago.
+4. **Guardar cuenta**.
+
+La contraseña queda solo en `.panel-cuenta.json` de **tu** computadora (no se sube ni vuelve al zip).
+
+Sin panel, lo mismo va en `.env`: `TV_USER`, `TV_PASSWORD`, `TV_PAGO=1` o `TV_PAGO=0`.
+
+### Paso 5 — Preparar la Android TV física
+
+En la TV:
+
+1. **Ajustes → Preferencias del dispositivo → Información** → pulsar **Compilación** 7 veces (activa opciones de desarrollador).
+2. **Opciones de desarrollador** → activar **Depuración USB** y **Depuración por red** (o ADB inalámbrico).
+3. Anota la IP de la TV (Ajustes de red / estado).
+4. Instala la app Claro Video de prueba si aún no está (APK firmado de la empresa):
+
+```bash
+adb connect IP_DE_LA_TV:5555
+adb install -r /ruta/al/APK.apk
+```
+
+### Paso 6 — Conectar la TV desde el panel
+
+1. Tipo de TV: **Android TV**.
+2. **Buscar TVs en la red**, o escribir `IP:5555` (ejemplo: `192.168.1.50:5555`) y **Conectar**.
+3. En la TV aparece “¿Permitir depuración USB?” → marca **Permitir siempre** y acepta.
+4. El chip de App debe mostrar algo como `Claro 3.11.0`. Si dice “no instalada”, vuelve al paso 5 con el APK.
+
+### Paso 7 — Región y VPN (si la prueba es por país)
+
+Las VPN de prueba suelen salir por **AWS EE. UU.**; lo que importa es el país que el backend asigna, no la IP pública.
+
+1. En la PC: conecta la VPN de la región en **túnel completo**.
+2. (Recomendado) Comparte internet por hotspot y conecta la TV a ese Wi‑Fi, para que el tráfico de la app salga por la VPN y el panel siga viendo la TV en LAN.
+3. En el panel elige la **Región** (PE, MX, NI…) que corresponde a esa VPN.
+4. En macOS, la fila **VPN** del panel puede conectar/desconectar servicios L2TP del sistema. En Windows/Linux, la VPN se conecta a mano.
+
+Si la región que responde la app no coincide con la elegida, el resumen marca aviso y el veredicto puede ser **no concluyente**.
+
+### Paso 8 — Ejecutar un caso
+
+1. Pestaña **Ejecutar**.
+2. Pegar Gherkin, **Abrir archivo…** o arrastrar un `.feature`.
+3. **Validar** (el panel avisa pasos que aún no existen en esa plataforma).
+4. Opciones: capturas, video, traza de red (según lo que necesiten).
+5. **Ejecutar**. El log muestra cada paso (✓ / ✗).
+
+Al terminar se abre la evidencia. En disco:
+
+`evidencias/<REGIÓN>/<plataforma-versión>/<fecha>/<hora_feature>/`
+
+Ahí están `resumen.md`, capturas, `video-*.mp4`, `logcat.txt`, `network.har` / `network.chls`, etc.
+
+### Paso 9 — Compartir resultados de una corrida
+
+- Copia el `resumen.md` al ticket.
+- Adjunta la carpeta del escenario (o comprime el día / la región dentro de `evidencias/`).
+- Opcional: en el escenario, **Redactar análisis (agente)** genera el párrafo de traza para pegar en el ticket (requiere Ollama configurado; si no está, el reporte igual sirve sin ese párrafo).
+
+---
+
+## Hisense VIDAA (resumen)
+
+1. La TV debe exponer DevTools de la app en el puerto **9226**.
+2. Panel: tipo **Hisense VIDAA** → `http://IP:9226` → **Conectar**.
+3. Abrir Claro Video en la TV antes de ejecutar.
+4. No hace falta `adb`.
+
+## LG webOS (resumen)
+
+1. Activar **Developer Mode** en la TV LG e instalar el **`.ipk` de desarrollo** de Claro (la app de tienda no se inspecciona).
+2. Abrir la app en la TV; el inspector queda en el puerto **9998** (`http://IP:9998`).
+3. Panel: tipo **LG webOS** → `http://IP:9998` → **Conectar**.
+4. Detalle: `docs/WEBOS.md`.
+
+## Emulador Android (opcional)
+
+Android Studio → Device Manager → TV 1080p → instalar APK → en el panel `emulator-5554`.  
+Arranque en **Cold Boot** (sin snapshot viejo): si el reloj va atrasado, la app falla por HTTPS.  
+Conecta la VPN **antes** de arrancar el emulador.
+
+---
+
+## Problemas frecuentes
 
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
-| El panel no encuentra la TV | La VPN bloquea la red local | Activar "permitir acceso a la red local" en el cliente VPN |
-| La app responde como MX u otra región | La VPN no es túnel completo o se cayó | Reconectar la VPN y volver a abrir la app |
-| "Chain validation failed" / splash infinito | Reloj de la TV/emulador desfasado | Fecha automática en la TV; emulador en Cold Boot |
-| `unauthorized` en adb | La TV no aceptó la llave | Aceptar el diálogo en la TV con "Permitir siempre" |
-| `Varios dispositivos` | Hay más de una TV en adb | Escribir la dirección exacta en el panel |
+| `node` no se reconoce | Node no instalado o no en PATH | Instalar Node 20 LTS y reabrir la terminal |
+| `adb` no se reconoce | platform-tools no en PATH | Agregar al PATH o poner `ADB=ruta` en `.env` |
+| El panel no encuentra la TV | Otra red / VPN bloquea LAN | Misma Wi‑Fi; en la VPN permitir red local |
+| `unauthorized` en adb | No aceptaron la llave | Diálogo en la TV → **Permitir siempre** |
+| `Varios dispositivos` | Más de un adb conectado | Usar la IP exacta `IP:5555` en el panel |
+| App responde otra región | VPN caída o no es túnel completo | Reconectar VPN, reabrir la app |
+| Splash infinito / error de certificado | Reloj desfasado | Fecha automática en la TV; emulador en Cold Boot |
+| “no instalada” | Falta el APK de prueba | `adb install -r archivo.apk` |
 
-## 5. Ejecutar un caso o un ticket
+---
 
-Un archivo Gherkin se puede pegar en el cuadro de texto, **abrir desde el Finder/Explorador de archivos** con el botón "Abrir archivo…" (por ejemplo desde Documentos) o **arrastrar** sobre el cuadro. Al cargarlo se valida solo y el panel avisa qué pasos el robot todavía no sabe hacer en esa plataforma.
+## Contenido del zip (referencia)
 
-1. Pestaña **Ejecutar** → **Pegar Gherkin y ejecutarlo** → pegar el Gherkin del ticket → **Validar**.
-   La validación marca pasos que el robot no conoce (con su línea) y pasos de la otra plataforma.
-2. Marcar opciones: captura de cada paso, video, traza.
-3. **Ejecutar**. El log muestra cada paso (✓ / ✗). Al terminar se abre la evidencia.
+| Archivo / carpeta | Uso |
+|---|---|
+| `Iniciar panel.command` / `.bat` | Abrir el panel sin terminal |
+| `INSTALAR.md` | Esta guía |
+| `docs/` | Arquitectura, Android TV, traza de red, agentes |
+| `features/` | Suites y tickets en Gherkin |
+| `smoke/`, `ui/`, `agent/`, `knowledge/` | Motor, panel, analista y base de conocimiento |
+| `.env.example` | Plantilla de variables (sin secretos) |
+| `evidencias/` | Vacía al inicio; aquí caen tus corridas |
 
-Etiquetas útiles en el Gherkin: `@NI-5` (ticket), `@region:NI`, `@androidtv` / `@vidaa`. Ver `features/tickets/README.md`.
-
-Pasos disponibles: pestaña **Ayuda** o `knowledge/pasos.json`. Si un ticket necesita un paso que no existe, avisar para agregarlo a la biblioteca.
-
-## 6. Encontrar evidencia
-
-Pestaña **Evidencias**: filtrar por región, plataforma, ticket, resultado o texto. Cada corrida muestra:
-
-- región elegida y la que respondió la app,
-- cada escenario con su resultado (en tickets: "falla reproducida" / "no se reprodujo"),
-- capturas, video, traza (`trace.pftrace` se abre en https://ui.perfetto.dev), logcat o HAR, y métricas (carga de nodos, frames lentos, crashes).
-
-En disco: `evidencias/<REGIÓN>/<plataforma-versión>/<fecha>/<hora_feature>/`, con `resumen.md` listo para copiar al ticket.
-
-Para el texto del ticket: en cada escenario, **Redactar análisis (agente)** genera el párrafo "Análisis de traza" con las cifras de la evidencia (botón **Copiar párrafo**). Si la región de la app no coincidió con la de la VPN, el veredicto sale como "no concluyente". Ver `docs/AGENTES.md`.
-
-## 7. Compartir resultados
-
-- Para un ticket: copiar el `resumen.md` de la corrida y adjuntar la carpeta del escenario (capturas, video, traza).
-- Para enviar todo: comprimir la carpeta de la región o del día dentro de `evidencias/`.
-- Para que otra persona tenga el robot: `npm run empaquetar` genera `dist/qa-claro-tv-AAAAMMDD.zip` (sin evidencias ni contraseñas).
+**No pongas contraseñas en features, capturas ni zips de evidencia.** Las cuentas van solo en el panel o en tu `.env` local.

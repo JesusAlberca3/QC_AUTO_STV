@@ -44,4 +44,20 @@ test('normalizeTarget completa puertos según la plataforma', () => {
   assert.strictEqual(normalizeTarget('androidtv', ''), '');
   assert.strictEqual(normalizeTarget('vidaa', '192.168.2.7'), 'http://192.168.2.7:9226');
   assert.strictEqual(normalizeTarget('vidaa', 'http://192.168.2.7:9226/'), 'http://192.168.2.7:9226');
+  assert.strictEqual(normalizeTarget('webos', '192.168.1.40'), 'http://192.168.1.40:9998');
+  assert.strictEqual(normalizeTarget('webos', 'http://192.168.1.40:9998/'), 'http://192.168.1.40:9998');
+});
+
+test('validateGherkin acepta un feature webOS con DevTools', () => {
+  const text = `# language: es
+Característica: webOS
+  Antecedentes:
+    Dado que el DevTools de la TV está disponible en el puerto 9998
+    Y la página de Claro Video está abierta
+  Escenario: Menú
+    Cuando navego al menú "Películas"
+`;
+  const result = validateGherkin(text, 'webos');
+  assert.strictEqual(result.ok, true);
+  assert.strictEqual(result.escenarios, 1);
 });

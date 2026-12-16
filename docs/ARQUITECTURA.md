@@ -47,19 +47,19 @@ La ejecución es **código fijo** (biblioteca de pasos con expresiones regulares
 
 Cada plataforma implementa lo mismo; el resto del código no sabe en qué TV corre.
 
-| Método | VIDAA (`vidaa.js`) | Android TV (`androidtv.js`) |
-|---|---|---|
-| `connect()` / `close()` / `describe()` | Playwright `connectOverCDP` a `TV_CDP` | `adb connect`, propiedades del dispositivo |
-| `openPage()` | Pestaña de Claro Video | Paquete instalado (`com.amx.atv`) |
-| `pressKey(nombre)` | `Input.dispatchKeyEvent` | `input keyevent` (DPAD, CHANNEL_DOWN, etc.) |
-| `typeText()` / `fill()` | `Input.insertText` | `input text` + teclado en pantalla |
-| `screenText()` / `readScreen()` | DOM (`innerText`) | `uiautomator dump` → nodos con texto, foco, id, posición |
-| `screenshot()` | `Page.captureScreenshot` | `screencap` |
-| Traza | `trace.json` (DevTools) + `network.har` | `trace.pftrace` (Perfetto) + `logcat.txt` |
-| Video | screencast CDP → `video.webm` | `screenrecord` → `video-N.mp4` |
-| Métricas extra | reproducción por píxeles y red | frames lentos (`gfxinfo`), arranque en frío, crashes/ANR, estado del player |
+| Método | VIDAA (`vidaa.js`) | webOS (`webos.js`) | Android TV (`androidtv.js`) |
+|---|---|---|---|
+| `connect()` / `close()` / `describe()` | Playwright `connectOverCDP` a `TV_CDP` (:9226) | Igual, puerto **9998** | `adb connect`, propiedades del dispositivo |
+| `openPage()` | Pestaña de Claro Video | Pestaña Claro / única página del inspector | Paquete instalado (`com.amx.atv`) |
+| `pressKey(nombre)` | `Input.dispatchKeyEvent` | Igual (hereda VIDAA) | `input keyevent` (DPAD, CHANNEL_DOWN, etc.) |
+| `typeText()` / `fill()` | `Input.insertText` | Igual | `input text` + teclado en pantalla |
+| `screenText()` / `readScreen()` | DOM (`innerText`) | DOM | `uiautomator dump` → nodos con texto, foco, id, posición |
+| `screenshot()` | `Page.captureScreenshot` | Igual | `screencap` |
+| Traza | `trace.json` (DevTools) + `network.har` | Igual (CDP) | `trace.pftrace` (Perfetto) + `logcat.txt` |
+| Video | screencast CDP → `video.webm` | Igual (paso o VIDEO) | `screenrecord` → `video-N.mp4` |
+| Métricas extra | reproducción por píxeles y red | Pendiente de validar en TV | frames lentos (`gfxinfo`), arranque en frío, crashes/ANR, estado del player |
 
-Para agregar una plataforma (Tizen, webOS, Roku…): crear `smoke/drivers/<plataforma>.js` con este contrato, registrarlo en `smoke/drivers/index.js`, y si la app no es web, un `smoke/screens/<plataforma>.js` con los selectores. Ver `docs/PROPUESTA_REGIONES_SO.md`.
+Para agregar una plataforma (Tizen, Roku…): crear `smoke/drivers/<plataforma>.js` con este contrato, registrarlo en `smoke/drivers/index.js`, y si la app no es web, un `smoke/screens/<plataforma>.js` con los selectores. Ver `docs/PROPUESTA_REGIONES_SO.md` y `docs/WEBOS.md`.
 
 ## Flujo de una corrida
 

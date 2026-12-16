@@ -96,6 +96,20 @@ node ui\\server.js
 pause
 `;
 
+const LINUX_LAUNCHER = `#!/bin/bash
+# Abrir el panel en Linux. Requiere Node.js 20+ y, para Android TV, adb.
+# Para LG webOS: Developer Mode + .ipk de desarrollo; inspector en :9998 (ver docs/WEBOS.md).
+set -e
+cd "$(dirname "$0")"
+export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+command -v node >/dev/null || { echo "Falta Node.js 20 o superior: https://nodejs.org"; exit 1; }
+[ -d node_modules ] || npm ci --omit=dev
+[ -f .env ] || cp .env.example .env
+PORT=$(grep -E '^UI_PORT=' .env 2>/dev/null | cut -d= -f2); PORT=\${PORT:-8080}
+(sleep 2; (command -v xdg-open >/dev/null && xdg-open "http://localhost:$PORT") || true) &
+exec node ui/server.js
+`;
+
 function zip() {
   const out = path.join(DIST, `${NAME}.zip`);
   if (fs.existsSync(out)) fs.rmSync(out);
@@ -116,6 +130,36 @@ function main() {
   fs.copyFileSync(path.join(ROOT, 'docs', 'GUIA_EQUIPO.md'), path.join(STAGE, 'INSTALAR.md'));
   fs.writeFileSync(path.join(STAGE, 'Iniciar panel.command'), MAC_LAUNCHER, { mode: 0o755 });
   fs.writeFileSync(path.join(STAGE, 'Iniciar panel.bat'), WIN_LAUNCHER.replace(/\n/g, '\r\n'));
+  fs.writeFileSync(path.join(STAGE, 'Iniciar panel.sh'), LINUX_LAUNCHER, { mode: 0o755 });
+  fs.writeFileSync(
+    path.join(STAGE, 'LINUX.md'),
+    `# Linux — QA Claro TV
+
+## Zip (Node en el host)
+
+\`\`\`bash
+unzip qa-claro-tv-*.zip && cd qa-claro-tv-*
+chmod +x "Iniciar panel.sh"
+./"Iniciar panel.sh"
+\`\`\`
+
+Abre http://localhost:8080. Para LG webOS: tipo **LG webOS**, \`http://IP:9998\`, ver \`docs/WEBOS.md\` e \`INSTALAR.md\`.
+
+Requisitos: Node.js 20+, misma LAN que la TV. Android: adb. LG: Developer Mode + .ipk de desarrollo.
+
+## Docker (recomendado en Linux con TV física)
+
+\`\`\`bash
+gunzip -c qa-claro-tv-*-linux.tar.gz | docker load
+# En la carpeta del proyecto (o la del zip, que trae docker-compose.yml):
+cp -n .env.example .env   # editar PLATFORM, TV_CDP, TV_USER, TV_PASSWORD…
+mkdir -p evidencias .android-keys
+docker compose up
+\`\`\`
+
+\`network_mode: host\` hace que el contenedor vea la TV en la LAN (puertos 5555 / 9226 / 9998).
+`
+  );
 
   const leaks = scanForSecrets(STAGE, secrets());
   if (leaks.length) {
@@ -126,7 +170,7 @@ function main() {
   const size = (fs.statSync(out).size / 1024 / 1024).toFixed(1);
   console.log(`Paquete: ${path.relative(ROOT, out)} (${size} MB, versión ${pkg.version})`);
   console.log(`Carpeta sin comprimir: ${path.relative(ROOT, STAGE)}`);
-  console.log('Incluye: código, features, base de conocimiento, docs, lanzadores "Iniciar panel" (Mac y Windows) e INSTALAR.md');
+  console.log('Incluye: código, features, base de conocimiento, docs, lanzadores Mac/Windows/Linux, LINUX.md e INSTALAR.md');
   console.log('No incluye: node_modules, evidencias, artifacts, .env, journal, llaves de adb');
 }
 

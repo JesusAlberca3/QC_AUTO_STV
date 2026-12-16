@@ -148,6 +148,8 @@ test('createDriver elige plataforma por nombre', () => {
   assert.strictEqual(platformName('Android-TV'), 'androidtv');
   assert.strictEqual(createDriver('androidtv').platform, 'androidtv');
   assert.strictEqual(createDriver('hisense').platform, 'vidaa');
+  assert.strictEqual(createDriver('webos').platform, 'webos');
+  assert.strictEqual(createDriver('lg').platform, 'webos');
   assert.strictEqual(createDriver().platform, 'vidaa');
   assert.throws(() => createDriver('roku'), /Plataforma desconocida/);
 });

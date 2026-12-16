@@ -12,7 +12,7 @@ const REGION_NAMES = {
   ecuador: 'EC', guatemala: 'GT', honduras: 'HN', mexico: 'MX', nicaragua: 'NI', panama: 'PA', peru: 'PE',
   puertorico: 'PR', paraguay: 'PY', elsalvador: 'SV', salvador: 'SV', uruguay: 'UY'
 };
-const PLATFORM_LABEL = { vidaa: 'Hisense VIDAA', androidtv: 'Android TV' };
+const PLATFORM_LABEL = { vidaa: 'Hisense VIDAA', androidtv: 'Android TV', webos: 'LG webOS' };
 const STATUS = { passed: 'OK', failed: 'FALLO', blocked: 'NO-CONCLUYENTE', pending: 'PENDIENTE', skipped: 'OMITIDO' };
 
 function slug(value, max = 40) {

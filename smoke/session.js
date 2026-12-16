@@ -184,13 +184,17 @@ class TvSession {
   get endpoint() { return this.driver.endpoint; }
   get version() { return this.driver.version; }
 
+  isDomPlatform() {
+    return this.platform === 'vidaa' || this.platform === 'webos';
+  }
+
   async connect(port) {
     const version = await this.driver.connect(port);
     const { target, browser } = this.driver.describe();
     this.catalog.cdp = target;
     this.catalog.browser = browser;
     if (!this.loggedConnection) {
-      console.log(`${this.platform === 'vidaa' ? 'DevTools' : 'Dispositivo'} ${browser} en ${target}`);
+      console.log(`${this.isDomPlatform() ? 'DevTools' : 'Dispositivo'} ${browser} en ${target}`);
       this.loggedConnection = true;
     }
     return version;
@@ -240,8 +244,8 @@ class TvSession {
   }
 
   requirePage() {
-    if (this.platform !== 'vidaa') {
-      throw Object.assign(new Error(`Este paso lee el DOM de VIDAA y todavía no está portado a ${this.platform}`), { pending: true });
+    if (!this.isDomPlatform()) {
+      throw Object.assign(new Error(`Este paso lee el DOM (VIDAA/webOS) y todavía no está portado a ${this.platform}`), { pending: true });
     }
     if (!this.page) {
       throw new Error('No hay página de Claro Video abierta en la TV');
@@ -366,7 +370,7 @@ class TvSession {
 
   async stepShot(index, text) {
     if (!this.endpoint || !this.dir || process.env.STEP_SHOTS === '0') return null;
-    if (this.platform === 'vidaa' && !this.cdp) return null;
+    if (this.isDomPlatform() && !this.cdp) return null;
     const shot = await this.driver.screenshot({ format: 'jpeg', quality: 70 });
     const name = `${String(index).padStart(2, '0')}-${slug(text).slice(0, 40) || 'paso'}.${shot.ext}`;
     await fs.mkdir(path.join(this.dir, 'pasos'), { recursive: true });
@@ -375,7 +379,7 @@ class TvSession {
   }
 
   async namedShot(name) {
-    if (this.platform === 'vidaa') this.requirePage();
+    if (this.isDomPlatform()) this.requirePage();
     this.shots += 1;
     const shot = await this.driver.screenshot({ format: 'png' });
     const file = `captura-${String(this.shots).padStart(2, '0')}-${slug(name) || 'captura'}.${shot.ext}`;
@@ -1240,7 +1244,7 @@ class TvSession {
     if (keys[name] === undefined) {
       throw new Error(`Tecla desconocida "${name}". Usa: ${Object.keys(keys).join(', ')}`);
     }
-    if (this.platform === 'vidaa' ? !this.cdp : !this.endpoint) await this.openPage();
+    if (this.isDomPlatform() ? !this.cdp : !this.endpoint) await this.openPage();
     if (this.journal) await this.journal.keyBefore(this, name);
     const from = await snapshot(this);
     if (this.pendingKey) {
