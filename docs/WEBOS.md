@@ -45,8 +45,23 @@ npm run webos:smoke
 node smoke/run.js features/webos --plataforma=webos
 ```
 
-Features de ejemplo: `features/webos/00-acceso.feature`, `features/webos/01-menu.feature`.  
-Etiqueta Gherkin: `@webos` o `@lg`.
+Suite en `features/webos/` (misma cobertura base que VIDAA):
+
+| Feature | Contenido |
+|---|---|
+| `00-acceso` | Login inválido / login + perfil + tutorial |
+| `01-menu` | Humo de navegación por menús |
+| `01-home` | Home, nodos del menú, ficha en Series |
+| `02-peliculas` | Sección Películas y fichas |
+| `03-claro-tv` | Live player y sintonía |
+| `05-buscador` | Buscador |
+| `06-vod` | Reproducción VOD |
+| `08-renta` | Renta (requiere cuenta con método de pago) |
+
+Etiqueta Gherkin: `@webos` o `@lg`.  
+Antecedentes: `Dado que el DevTools de la TV está disponible` **sin puerto fijo** — usa la dirección del panel / `TV_CDP` (`:9998` o `localhost:PUERTO` de `ares-inspect`).
+
+Orden sugerido: `00-acceso` → resto (home asume sesión en `#/home`).
 
 ## Cómo funciona
 
