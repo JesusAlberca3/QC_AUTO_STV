@@ -34,6 +34,18 @@ test('suggest elige la VPN por región y ambiente del Gherkin', () => {
   assert.equal(suggest(vpns, 'NI', 'PROD'), null);
 });
 
+test('vpnKey / findIn igualan guiones, espacios y espacios finales', () => {
+  const { vpnKey, findIn, parseList: parse } = require('./vpn');
+  assert.equal(vpnKey('ECUADOR_BERC '), vpnKey('ECUADOR BERC'));
+  assert.equal(vpnKey('ECUADOR_BERC'), vpnKey('ecuador-berc'));
+  const vpns = parse(`* (Connected)      5E9BE8C3-B2EE-4D1F-813E-821000C4F5A4 PPP --> L2TP       "ECUADOR_BERC "                 [PPP:L2TP]
+`);
+  assert.equal(vpns[0].region, 'EC');
+  assert.equal(vpns[0].ambiente, 'BERC');
+  assert.equal(findIn(vpns, 'ECUADOR BERC').nombre, 'ECUADOR_BERC ');
+  assert.equal(findIn(vpns, 'ECUADOR_BERC').nombre, 'ECUADOR_BERC ');
+});
+
 test('parsePppdStart lee la hora de arranque del pppd de esa VPN', () => {
   const { parsePppdStart } = require('./vpn');
   const ps = [

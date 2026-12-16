@@ -19,6 +19,22 @@ function scutil(args, timeout = 10000) {
   });
 }
 
+// Iguala "ECUADOR_BERC ", "ECUADOR_BERC" y "ECUADOR BERC" al buscar.
+function vpnKey(nombre) {
+  return String(nombre || '')
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\s_-]+/g, '_')
+    .toUpperCase();
+}
+
+function findIn(vpns, nombre) {
+  const key = vpnKey(nombre);
+  if (!key) return null;
+  return vpns.find((item) => vpnKey(item.nombre) === key) || null;
+}
+
 // Línea de "scutil --nc list":
 // * (Disconnected)   2A97274E-…-588C PPP --> L2TP       "PE_PROD"      [PPP:L2TP]
 function parseList(output) {
@@ -26,18 +42,20 @@ function parseList(output) {
   for (const line of String(output).split('\n')) {
     const match = line.match(/^\s*\*?\s*\(([^)]+)\)\s+([0-9A-F-]{36})\s+.*?"([^"]+)"\s+\[([^\]]+)\]/i);
     if (!match || !VPN_TYPE.test(match[4])) continue;
+    // nombre tal cual en scutil (puede traer espacio al final); los comandos nc usan ese string.
     const nombre = match[3];
-    const prefix = nombre.trim().match(/^([A-Za-z]{2})(?=[\s_-])/);
-    const country = nombre.trim().match(/^([A-Za-zÁÉÍÓÚáéíóú]+)[\s_-]+/);
+    const label = nombre.trim();
+    const prefix = label.match(/^([A-Za-z]{2})(?=[\s_-])/);
+    const country = label.match(/^([A-Za-zÁÉÍÓÚáéíóú]+)[\s_-]+/);
     const countryCode = country && REGION_NAMES[country[1].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()];
     let region = null;
     let ambiente = '';
     if (prefix && REGIONS.includes(prefix[1].toUpperCase())) {
       region = prefix[1].toUpperCase();
-      ambiente = nombre.trim().slice(2).replace(/^[\s_-]+/, '').toUpperCase();
+      ambiente = label.slice(2).replace(/^[\s_-]+/, '').toUpperCase();
     } else if (countryCode) {
       region = countryCode;
-      ambiente = nombre.trim().slice(country[0].length).toUpperCase();
+      ambiente = label.slice(country[0].length).replace(/^[\s_-]+/, '').toUpperCase();
     }
     vpns.push({
       nombre,
@@ -80,7 +98,7 @@ async function status(nombre) {
 async function find(nombre) {
   const { soportado, vpns, mensaje } = await list();
   if (!soportado) throw Object.assign(new Error(mensaje), { status: 400 });
-  const vpn = vpns.find((item) => item.nombre === nombre);
+  const vpn = findIn(vpns, nombre);
   if (!vpn) throw Object.assign(new Error(`No existe la VPN "${nombre}" en esta Mac`), { status: 400 });
   return { vpn, vpns };
 }
@@ -100,28 +118,30 @@ function startAsUser(nombre) {
 
 async function connect(nombre, { timeoutMs = 45000 } = {}) {
   const { vpn, vpns } = await find(nombre);
-  for (const other of vpns.filter((item) => item.conectada && item.nombre !== nombre)) {
+  const real = vpn.nombre; // nombre exacto en scutil (p. ej. con espacio final)
+  for (const other of vpns.filter((item) => item.conectada && vpnKey(item.nombre) !== vpnKey(real))) {
     await scutil(['--nc', 'stop', other.nombre]).catch(() => {});
   }
-  if (!vpn.conectada) await startAsUser(nombre).catch(() => scutil(['--nc', 'start', nombre]));
+  if (!vpn.conectada) await startAsUser(real).catch(() => scutil(['--nc', 'start', real]));
   const started = Date.now();
-  let last = await status(nombre);
+  let last = await status(real);
   while (!last.conectada && Date.now() - started < timeoutMs) {
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    last = await status(nombre);
+    last = await status(real);
     if (last.estado === 'desconectada' && Date.now() - started > 8000) break;
   }
   if (!last.conectada) {
-    throw Object.assign(new Error(`La VPN ${nombre} quedó ${last.estado}${last.causa ? ` (causa ${last.causa})` : ''}. Revisa usuario, contraseña o secreto compartido en Ajustes > VPN`), { status: 502 });
+    throw Object.assign(new Error(`La VPN ${real.trim()} quedó ${last.estado}${last.causa ? ` (causa ${last.causa})` : ''}. Revisa usuario, contraseña o secreto compartido en Ajustes > VPN`), { status: 502 });
   }
   return list();
 }
 
 async function disconnect(nombre) {
-  await find(nombre);
-  await scutil(['--nc', 'stop', nombre]);
+  const { vpn } = await find(nombre);
+  const real = vpn.nombre;
+  await scutil(['--nc', 'stop', real]);
   const started = Date.now();
-  while ((await status(nombre)).conectada && Date.now() - started < 15000) {
+  while ((await status(real)).conectada && Date.now() - started < 15000) {
     await new Promise((resolve) => setTimeout(resolve, 700));
   }
   return list();
@@ -166,4 +186,19 @@ async function connected() {
   }
 }
 
-module.exports = { SALIDA_PRUEBAS, connected, connectedSince, parsePppdStart, routeInterface, parseList, suggest, supported, list, status, connect, disconnect };
+module.exports = {
+  SALIDA_PRUEBAS,
+  connected,
+  connectedSince,
+  parsePppdStart,
+  routeInterface,
+  parseList,
+  findIn,
+  vpnKey,
+  suggest,
+  supported,
+  list,
+  status,
+  connect,
+  disconnect
+};

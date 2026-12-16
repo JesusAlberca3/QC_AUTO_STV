@@ -55,7 +55,8 @@ async function ensure({ nombre, region, ambiente, sinVpn = false, log = console.
     return new VpnGuard({ nombre: null, region, manual: true });
   }
   const { vpns } = await vpn.list();
-  let target = nombre ? vpns.find((item) => item.nombre === nombre) : null;
+  const matchVpn = (wanted) => vpns.find((item) => vpn.vpnKey(item.nombre) === vpn.vpnKey(wanted));
+  let target = nombre ? matchVpn(nombre) : null;
   if (nombre && !target) throw new Error(`No existe la VPN "${nombre}" en esta Mac`);
   if (!target) {
     const connected = vpns.filter((item) => item.conectada);
@@ -79,7 +80,7 @@ async function ensure({ nombre, region, ambiente, sinVpn = false, log = console.
     log(`VPN: conectando ${target.nombre}…`);
     await vpn.connect(target.nombre);
   }
-  const after = (await vpn.list()).vpns.find((item) => item.nombre === target.nombre);
+  const after = (await vpn.list()).vpns.find((item) => vpn.vpnKey(item.nombre) === vpn.vpnKey(target.nombre));
   if (!after?.conectada) throw new Error(`La VPN ${target.nombre} no quedó conectada`);
   const iface = await vpn.routeInterface();
   if (iface && !/^(ppp|utun|ipsec|tun)/i.test(iface)) {
