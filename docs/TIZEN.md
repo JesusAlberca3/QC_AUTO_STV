@@ -85,8 +85,9 @@ Antecedentes: `Dado que el DevTools de la TV está disponible` — usa `TV_CDP` 
 
 ## Cómo funciona
 
-- Driver: `smoke/drivers/tizen.js` (extiende VIDAA).
-- Playwright: `chromium.connectOverCDP(TV_CDP, { noDefaults: true })`.
+- Driver: `smoke/drivers/tizen.js` (extiende VIDAA en teclas/capturas).
+- **Sin Playwright**: Tizen 5.5 trae Chrome 69 y `connectOverCDP` no ve ninguna pestaña ("Pestañas: (ninguna)"). El driver habla CDP directo por WebSocket (`smoke/drivers/raw-cdp.js`): lista `/json/list`, elige la página de Claro y expone `evaluate`, `url`, `screenshot` y la sesión CDP para HAR/traza/teclas.
+- El código que se evalúa en la TV se reescribe para Chrome 69 (`?.` → equivalente) y se inyectan `Object.fromEntries`, `replaceAll`, `at`, `matchAll`.
 - Menús: `knowledge/menus.js` unifica **Claro TV / TV en vivo / Canales** según región.
 - Traza de red/DevTools: una sola captura desde que abre la app hasta el fin de la suite (`beginRunCapture` / `endRunCapture`).
 - Evidencia: `evidencias/<REGIÓN>/tizen-<versión>/<fecha>/...`

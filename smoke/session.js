@@ -1187,6 +1187,7 @@ class TvSession {
 
   async assertUrlIncludes(fragment) {
     this.requirePage();
+    if (this.page.refreshUrl) await this.page.refreshUrl().catch(() => {});
     const url = this.page.url();
     if (!url.includes(fragment)) {
       throw new Error(`La dirección no contiene "${fragment}". Está en ${url}`);
