@@ -10,6 +10,8 @@ const path = require('path');
 const { execFile } = require('child_process');
 
 const APP_HINT = /claro|amx|clarovideo|telmex/i;
+// App de desarrollo de Claro Video en la TV de laboratorio (se cambia con TIZEN_APP_ID o el 2.º argumento).
+const DEFAULT_APP_ID = 'L9xI0aMnPB.ClaroVideo';
 
 function sdbPath() {
   if (process.env.SDB) return process.env.SDB;
@@ -48,7 +50,7 @@ function parseApps(text) {
 
 async function main() {
   const target = process.argv[2] || process.env.TIZEN_TV || '';
-  let appId = process.argv[3] || process.env.TIZEN_APP_ID || '';
+  let appId = process.argv[3] || process.env.TIZEN_APP_ID || DEFAULT_APP_ID;
   const localPort = Number(process.argv[4] || process.env.TIZEN_CDP_PORT || 9998);
   if (!target) {
     console.log('Uso: node scripts/tizen-conectar.js IP[:26101] [appId] [puertoLocal=9998]');

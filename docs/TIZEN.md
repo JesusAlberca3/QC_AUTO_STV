@@ -37,6 +37,17 @@ npm run tizen:conectar -- 192.168.1.50:26101 ABCDE12345.ClaroVideo   # si hay va
 # imprime: http://127.0.0.1:9998  → ponlo en el panel (Samsung Tizen) o en TV_CDP
 ```
 
+Equivale a hacer a mano (hotspot compartido con la TV → `sdb connect` → debug → forward):
+
+```bash
+~/tizen-studio/tools/sdb connect 192.168.2.9:26101
+~/tizen-studio/tools/sdb shell 0 debug L9xI0aMnPB.ClaroVideo   # → "... debug 1 port: 33562" (cambia cada vez)
+~/tizen-studio/tools/sdb forward tcp:9998 tcp:33562             # el puerto de arriba
+# TV_CDP=http://127.0.0.1:9998
+```
+
+El `appId` por defecto del script es `L9xI0aMnPB.ClaroVideo`; cámbialo con el 2.º argumento o `TIZEN_APP_ID`.
+
 Si `sdb` no está en el PATH: `SDB=~/tizen-studio/tools/sdb npm run tizen:conectar -- IP:26101` (en Windows `C:\tizen-studio\tools\sdb.exe`).
 
 4. Comprueba DevTools: `http://127.0.0.1:PUERTO/json/version` (el puerto lo muestra el lanzamiento debug / `sdb forward`).
