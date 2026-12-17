@@ -46,6 +46,8 @@ test('normalizeTarget completa puertos según la plataforma', () => {
   assert.strictEqual(normalizeTarget('vidaa', 'http://192.168.2.7:9226/'), 'http://192.168.2.7:9226');
   assert.strictEqual(normalizeTarget('webos', '192.168.1.40'), 'http://192.168.1.40:9998');
   assert.strictEqual(normalizeTarget('webos', 'http://192.168.1.40:9998/'), 'http://192.168.1.40:9998');
+  assert.strictEqual(normalizeTarget('tizen', '127.0.0.1'), 'http://127.0.0.1:9998');
+  assert.strictEqual(normalizeTarget('tizen', 'http://127.0.0.1:9222/'), 'http://127.0.0.1:9222');
 });
 
 test('validateGherkin acepta un feature webOS con DevTools', () => {

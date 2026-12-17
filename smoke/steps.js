@@ -1,10 +1,10 @@
 const { loginEmail } = require('./account');
 
 // Plataformas donde el paso funciona. Sin "on", el paso lee el DOM (VIDAA / webOS).
-const DOM = ['vidaa', 'webos'];
-const BOTH = ['vidaa', 'androidtv', 'webos'];
+const DOM = ['vidaa', 'webos', 'tizen'];
+const BOTH = ['vidaa', 'androidtv', 'webos', 'tizen'];
 const ANDROID = ['androidtv'];
-const CDP_OR_ANDROID_FIRST_PROFILE = ['androidtv', 'vidaa', 'webos'];
+const CDP_OR_ANDROID_FIRST_PROFILE = ['androidtv', 'vidaa', 'webos', 'tizen'];
 
 const steps = [
   {
@@ -281,7 +281,7 @@ function hasConnectStep(steps, platform) {
   if (platform === 'androidtv') {
     return steps.some((step) => /dispositivo Android TV está conectado/i.test(step.text));
   }
-  if (platform === 'vidaa' || platform === 'webos') {
+  if (platform === 'vidaa' || platform === 'webos' || platform === 'tizen') {
     return steps.some((step) => /DevTools de la TV está disponible/i.test(step.text));
   }
   return false;

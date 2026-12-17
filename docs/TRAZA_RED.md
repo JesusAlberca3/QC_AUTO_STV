@@ -1,21 +1,29 @@
 # Traza de red (.har y .chls) y video
 
-Cada escenario en Android TV deja en su carpeta de evidencia:
+La traza de **red / DevTools / ADB (Perfetto)** cubre **toda la suite**: desde que se abre la app hasta que termina el último escenario. Así el HAR no queda vacío por reinicios entre casos. Las **capturas de pantalla** siguen por escenario (`EVIDENCE=fallos` o `todo` en el panel).
+
+En la carpeta de la **corrida** (staging de evidencia):
 
 | Archivo | Qué es |
 |---|---|
-| `network.har` | Traza de red en HAR 1.2 (se abre en Charles, Chrome DevTools, etc.) |
-| `network.chls` | La misma traza en formato Charles (se convierte del HAR con `charles convert`) |
-| `video-1.mp4`, `video-2.mp4`… | Grabación de pantalla (`adb shell screenrecord`) en segmentos de 3 min |
-| `trace.pftrace`, `logcat.txt` | Traza de rendimiento y log del dispositivo |
+| `network.har` | Traza de red de toda la suite (HAR 1.2: Charles, Chrome DevTools, etc.) |
+| `network.chls` | La misma traza en formato Charles (`charles convert`) |
+| `trace.json` / `trace.pftrace`, `logcat.txt` | DevTools (VIDAA/webOS/Tizen) o Perfetto+logcat (Android) de toda la suite |
+
+Por escenario (si aplica):
+
+| Archivo | Qué es |
+|---|---|
+| `video-1.mp4`… | Grabación de pantalla del escenario (`VIDEO=0` la apaga) |
+| capturas `.png` | Según `EVIDENCE` |
 
 ## Cómo se captura
 
-1. El robot levanta un proxy local (`smoke/net-capture.js`, puerto `NET_CAPTURE_PORT`, por defecto 8899).
-2. Configura el proxy global del dispositivo: `adb shell settings put global http_proxy <host>:<puerto>`.
-   Emulador: `10.0.2.2`. TV física: la IP del Mac en la misma subred.
-3. Al terminar (o con Ctrl+C / error) se limpia: `adb shell settings put global http_proxy :0`.
-   También se limpia al iniciar cada corrida. Si algo queda colgado, ejecútalo a mano.
+1. Al inicio de la corrida (`beginRunCapture`) se abre la app y se arranca proxy / traza.
+2. Android: proxy local (`smoke/net-capture.js`, `NET_CAPTURE_PORT` ≈ 8899) + `adb shell settings put global http_proxy`.
+   Emulador: `10.0.2.2`. TV física: IP del Mac en la misma subred.
+3. Al final (`endRunCapture`) se guarda HAR/traza en la carpeta de la corrida y se limpia el proxy (`http_proxy :0`).
+   También se limpia al iniciar si quedó colgado de otra sesión.
 
 El robot **no** usa Charles como proxy: Charles activa el proxy del sistema macOS (127.0.0.1:8888) y deja
 sin red al Mac si se cierra mal. Charles solo se usa para convertir HAR → `.chls`.

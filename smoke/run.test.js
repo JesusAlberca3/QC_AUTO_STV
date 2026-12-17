@@ -36,7 +36,7 @@ test('scenarioPlan decide antes de tocar la TV qué escenarios se pueden ejecuta
 
   const other = scenarioPlan(FEATURE, samsung, 'androidtv');
   assert.equal(other.status, 'skipped');
-  assert.match(other.reason, /Samsung Tizen.*no hay driver/);
+  assert.match(other.reason, /Escenario de Samsung Tizen; esta corrida es Android TV/);
 });
 
 test('classifyFailure: solo una verificación fallida o un cierre de la app cuentan como falla', () => {

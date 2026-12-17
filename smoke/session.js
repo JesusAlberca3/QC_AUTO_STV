@@ -185,19 +185,32 @@ class TvSession {
   get version() { return this.driver.version; }
 
   isDomPlatform() {
-    return this.platform === 'vidaa' || this.platform === 'webos';
+    return this.platform === 'vidaa' || this.platform === 'webos' || this.platform === 'tizen';
   }
 
   async connect(port) {
-    const version = await this.driver.connect(port);
-    const { target, browser } = this.driver.describe();
-    this.catalog.cdp = target;
-    this.catalog.browser = browser;
-    if (!this.loggedConnection) {
-      console.log(`${this.isDomPlatform() ? 'DevTools' : 'Dispositivo'} ${browser} en ${target}`);
-      this.loggedConnection = true;
+    let lastError;
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      try {
+        const version = await this.driver.connect(port);
+        const { target, browser } = this.driver.describe();
+        this.catalog.cdp = target;
+        this.catalog.browser = browser;
+        if (!this.loggedConnection) {
+          console.log(`${this.isDomPlatform() ? 'DevTools' : 'Dispositivo'} ${browser} en ${target}`);
+          this.loggedConnection = true;
+        }
+        return version;
+      } catch (error) {
+        lastError = error;
+        if (attempt < 3) {
+          console.log(`aviso: conexión intento ${attempt}/3 falló (${error.message}); reintento…`);
+          await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
+          if (typeof this.driver.close === 'function') await this.driver.close().catch(() => {});
+        }
+      }
     }
-    return version;
+    throw lastError;
   }
 
   async openPage() {
@@ -252,6 +265,83 @@ class TvSession {
     }
   }
 
+  // Una sola traza de red/rendimiento desde que abre la app hasta el fin de la suite (no por escenario).
+  async beginRunCapture() {
+    this.suiteCapture = true;
+    if (!this.endpoint) await this.connect().catch(() => {});
+    if (this.screens) {
+      await this.openApp().catch(() => {});
+      await this.startNetCapture({ clear: false });
+      await this.startTrace().catch(() => {});
+      console.log('Traza de corrida: red (.har/.chls) y Perfetto desde la apertura de la app hasta el final de la suite');
+      return;
+    }
+    await this.openPage().catch(() => {});
+    await this.startTrace().catch(() => {});
+    console.log('Traza de corrida: HAR/DevTools desde la apertura de la app hasta el final de la suite');
+  }
+
+  async endRunCapture(dir) {
+    if (!dir) return null;
+    await fs.mkdir(dir, { recursive: true });
+    const out = { network: null, trace: null, logcat: null };
+    if (this.net) {
+      try {
+        const saved = await this.net.save(dir);
+        out.network = {
+          har: saved.har ? path.basename(saved.har) : null,
+          chls: saved.chls ? path.basename(saved.chls) : null,
+          chlsError: saved.chlsError || null,
+          entries: saved.entries
+        };
+        console.log(`Traza de red de la suite: ${out.network.entries || 0} entradas → ${out.network.har || '—'}`);
+      } catch (error) {
+        out.network = { error: error.message };
+      }
+      await this.net.stop().catch(() => {});
+      this.net = null;
+      await this.driver.setProxy(null).catch(() => {});
+    }
+    if (this.har) {
+      try {
+        const log = await this.har.stop();
+        const harPath = path.join(dir, 'network.har');
+        await writeHar(harPath, log);
+        out.network = { har: 'network.har', entries: log.entries?.length || 0 };
+        if (process.env.CHARLES !== '0') {
+          try {
+            await harToChls(harPath);
+            out.network.chls = 'network.chls';
+          } catch (chlsError) {
+            out.network.chlsError = chlsError.message;
+          }
+        }
+        console.log(`Traza de red de la suite: ${out.network.entries} entradas → network.har`);
+      } catch (error) {
+        out.network = { error: error.message };
+      }
+      this.har = null;
+    }
+    if (this.screens && this.androidTrace) {
+      this.androidTrace = false;
+      const traced = await this.driver.stopTrace(dir).catch((error) => ({ error: error.message }));
+      out.trace = traced.trace ? path.basename(traced.trace) : null;
+      out.logcat = traced.logcat ? path.basename(traced.logcat) : null;
+      out.traceError = traced.error || null;
+    }
+    if (this.trace) {
+      const traceResult = await this.stopTrace().catch(() => null);
+      if (traceResult?.events?.length) {
+        const tracePath = path.join(dir, 'trace.json');
+        await writeChromeTrace(tracePath, traceResult.events);
+        out.trace = 'trace.json';
+      }
+    }
+    this.suiteCapture = false;
+    this.runCapture = out;
+    return out;
+  }
+
   async beginScenario(name, dir) {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     this.scenario = name;
@@ -266,19 +356,23 @@ class TvSession {
     this.pendingKey = null;
     this.repeats.beginScenario(name);
     await fs.mkdir(this.dir, { recursive: true });
+    // Red/traza de rendimiento: a nivel de suite (beginRunCapture). Aquí solo video/capturas del escenario.
     if (this.screens) {
-      this.androidTrace = false;
-      await this.startNetCapture();
-      await this.startTrace().catch(() => {});
-      // En Android el video de pantalla va siempre (VIDEO=0 lo apaga); en VIDAA sigue siendo opcional (VIDEO=1)
+      if (!this.suiteCapture) {
+        this.androidTrace = false;
+        await this.startNetCapture({ clear: true });
+        await this.startTrace().catch(() => {});
+      }
       if (process.env.VIDEO !== '0') {
         await this.startRecording().catch((error) => console.log(`      aviso: no pude iniciar el video de pantalla: ${error.message}`));
       }
+    } else if (!this.suiteCapture) {
+      await this.startTrace().catch(() => {});
     }
   }
 
-  // Traza de red (.har y .chls): proxy local anotando el tráfico de la TV. Se apaga con NET_CAPTURE=0.
-  async startNetCapture() {
+  // Traza de red (.har y .chls): proxy local. En modo suite no se limpia entre escenarios.
+  async startNetCapture({ clear = true } = {}) {
     if (!this.screens || process.env.NET_CAPTURE === '0') return;
     if (!this.endpoint) await this.connect();
     if (this.netWarning) return;
@@ -294,7 +388,7 @@ class TvSession {
       await this.driver.setProxy(`${host}:${this.net.port}`);
       this.registerProxyCleanup();
     }
-    this.net.clear();
+    if (clear) this.net.clear();
   }
 
   // Si el proceso se corta, la TV no se puede quedar apuntando a un proxy que ya no existe.
@@ -431,10 +525,15 @@ class TvSession {
   async goToMenu(name) {
     if (this.screens) return this.screens.goToMenu(name);
     this.requirePage();
-    const wanted = norm(name);
+    const { resolveMenuName } = require('../knowledge/menus');
     const labels = await this.page.evaluate((nav) =>
       [...document.querySelectorAll(nav)].map((el) => String(el.innerText || '').trim() || el.querySelector('img')?.alt || '')
     , NAV_SELECTOR);
+    const resolved = resolveMenuName(name, labels, { region: process.env.REGION, platform: this.platform });
+    if (!resolved) {
+      throw new Error(`No hay menú "${name}" (ni alias Claro TV / TV en vivo / Canales…). Menús: ${labels.filter(Boolean).join(', ')}`);
+    }
+    const wanted = norm(resolved);
     const target = labels.findIndex((label) => norm(label) === wanted);
     if (target < 0) {
       throw new Error(`No hay menú "${name}". Menús: ${labels.filter(Boolean).join(', ')}`);
@@ -1656,10 +1755,12 @@ class TvSession {
   async assertMenu(label) {
     if (this.screens) return this.screens.assertMenu(label);
     this.requirePage();
+    const { resolveMenuName } = require('../knowledge/menus');
     const labels = await this.page.evaluate((nav) =>
       [...document.querySelectorAll(nav)].map((el) => String(el.innerText || '').trim() || el.querySelector('img')?.alt || '').filter(Boolean)
     , NAV_SELECTOR);
-    if (!labels.some((item) => norm(item) === norm(label))) {
+    const resolved = resolveMenuName(label, labels, { region: process.env.REGION, platform: this.platform });
+    if (!resolved) {
       throw new Error(`El menú principal no tiene "${label}". Tiene: ${labels.join(', ')}`);
     }
   }
@@ -1674,13 +1775,16 @@ class TvSession {
 
   async finishScenario({ status, error, steps }) {
     await this.flushKey();
-    const traceResult = await this.stopTrace().catch((stopError) => ({
-      events: [],
-      partial: true,
-      error: stopError.message,
-      dataLossOccurred: false,
-      categories: config.categories
-    }));
+    // En modo suite la traza de rendimiento/red sigue hasta endRunCapture.
+    const traceResult = this.suiteCapture
+      ? { events: [], partial: false, error: null, dataLossOccurred: false, categories: config.categories }
+      : await this.stopTrace().catch((stopError) => ({
+        events: [],
+        partial: true,
+        error: stopError.message,
+        dataLossOccurred: false,
+        categories: config.categories
+      }));
 
     let observation = this.observation;
     let observationError = null;
@@ -1724,13 +1828,15 @@ class TvSession {
       android.crashes = await this.driver.crashes().catch(() => null);
       android.tutorial = this.tutorial || null;
       android.menuTimes = this.menuTimes || null;
-      if (this.net) {
+      if (this.net && !this.suiteCapture) {
         const saved = await this.net.save(this.dir).catch((netError) => ({ error: netError.message }));
         android.network = saved.error
           ? { error: saved.error }
           : { har: path.basename(saved.har), chls: saved.chls ? path.basename(saved.chls) : null, chlsError: saved.chlsError, entries: saved.entries };
+      } else if (this.suiteCapture) {
+        android.network = { suite: true, note: 'network.har de toda la suite está en la carpeta de la corrida' };
       }
-      if (this.androidTrace) {
+      if (this.androidTrace && !this.suiteCapture) {
         this.androidTrace = false;
         const traced = await this.driver.stopTrace(this.dir);
         android.trace = traced.trace ? path.basename(traced.trace) : null;
@@ -1758,7 +1864,7 @@ class TvSession {
     let harPath = null;
     let chlsPath = null;
     let chlsErrorText = null;
-    if (this.har) {
+    if (this.har && !this.suiteCapture) {
       const har = this.har;
       this.har = null;
       try {
@@ -1779,6 +1885,8 @@ class TvSession {
       } catch (harError) {
         network = { error: harError.message };
       }
+    } else if (this.suiteCapture) {
+      network = { suite: true };
     }
 
     let tracePath = null;

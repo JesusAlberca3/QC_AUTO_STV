@@ -6,7 +6,7 @@ const { runStep, missingOn } = require('./steps');
 const { applyAccount } = require('./account');
 const { RunEvidence } = require('./evidence');
 
-// Uso: node smoke/run.js <feature o carpeta> [--plataforma=androidtv|vidaa|webos] [--region=NI] [--vpn=NI_OPE] [--apk=ruta] [--sin-vpn] [--sin-reinstalar]
+// Uso: node smoke/run.js <feature o carpeta> [--plataforma=androidtv|vidaa|webos|tizen] [--region=NI] [--vpn=NI_OPE] [--apk=ruta] [--sin-vpn] [--sin-reinstalar]
 function parseArgs(argv) {
   const options = { target: null };
   for (const arg of argv) {
@@ -170,12 +170,14 @@ function inferPlatform(options, target, features) {
     if (['androidtv', 'android'].includes(name)) return 'androidtv';
     if (['vidaa', 'hisense'].includes(name)) return 'vidaa';
     if (['webos', 'lg'].includes(name)) return 'webos';
+    if (['tizen', 'samsung'].includes(name)) return 'tizen';
     return null;
   };
   return pick(options.platform)
     || pick(process.env.PLATFORM)
     || (/[\\/]androidtv([\\/]|$)/i.test(target) ? 'androidtv' : null)
     || (/[\\/]webos([\\/]|$)/i.test(target) ? 'webos' : null)
+    || (/[\\/]tizen([\\/]|$)/i.test(target) ? 'tizen' : null)
     || features.map((feature) => tagInfo(feature.tags).platform).find(Boolean)
     || 'vidaa';
 }
@@ -203,9 +205,9 @@ async function prepareApp({ guard, apk, skip }) {
 
 async function main() {
   if (process.argv.slice(2).some((arg) => ['--help', '-h', '--ayuda'].includes(arg))) {
-    console.log('Uso: node smoke/run.js <feature o carpeta> [--plataforma=androidtv|vidaa|webos] [--region=NI] [--vpn=NI_OPE] [--apk=ruta] [--sin-vpn] [--sin-reinstalar]');
+    console.log('Uso: node smoke/run.js <feature o carpeta> [--plataforma=androidtv|vidaa|webos|tizen] [--region=NI] [--vpn=NI_OPE] [--apk=ruta] [--sin-vpn] [--sin-reinstalar]');
     console.log('Orden: primero la VPN de la región (se conecta sola), luego el APK se desinstala e instala de nuevo (Android), luego la prueba.');
-    console.log('Variables: EVIDENCE=todo (captura de cada paso) | EVIDENCE=fallos (solo fallos), VIDEO=0 (sin video en Android), NET_CAPTURE=0 (sin .har/.chls), TRACE=0, TV_VPN, ANDROID_APK, TV_USER, TV_PASSWORD, TV_PAGO=1|0');
+    console.log('Variables: EVIDENCE=todo|fallos, VIDEO=0, NET_CAPTURE=0, TRACE=0, TV_VPN, ANDROID_APK, TV_USER, TV_PASSWORD, TV_PAGO=1|0. Traza de red/DevTools: una por suite (desde abrir app hasta el final).');
     return;
   }
   const options = parseArgs(process.argv.slice(2));
@@ -245,6 +247,9 @@ async function main() {
     process.env.TV_PAGO === '1' ? 'con método de pago' : process.env.TV_PAGO === '0' ? 'sin método de pago' : ''
   ].filter(Boolean).join(' · ');
   console.log(`Plataforma ${platform}${region ? ` · región ${region}` : ''}${accountLine ? ` · ${accountLine}` : ''}`);
+
+  // Red + traza desde que la app está lista hasta el último escenario (una sola captura de suite).
+  await session.beginRunCapture().catch((error) => console.log(`aviso: no pude iniciar la traza de corrida: ${error.message}`));
 
   const summary = [];
   let failed = 0;
@@ -299,6 +304,7 @@ async function main() {
       version = version || session.screens.version || (await session.driver.appInfo().catch(() => null))?.versionName || null;
       device = session.driver.describe().device?.model || device;
     }
+    await session.endRunCapture(evidence.staging).catch((error) => console.log(`aviso: traza de suite: ${error.message}`));
     await session.disconnect();
     guard.stop();
     const record = evidence.finalize({ version, device });

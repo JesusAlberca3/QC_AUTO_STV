@@ -139,7 +139,7 @@ function withPhases(steps) {
 
 const REGIONS = ['AR', 'BR', 'CL', 'CO', 'CR', 'DO', 'EC', 'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'PY', 'SV', 'UY'];
 const PLATFORM_LABEL = { androidtv: 'Android TV', vidaa: 'Hisense VIDAA', tizen: 'Samsung Tizen', webos: 'LG webOS' };
-const SUPPORTED_PLATFORMS = ['androidtv', 'vidaa', 'webos'];
+const SUPPORTED_PLATFORMS = ['androidtv', 'vidaa', 'webos', 'tizen'];
 const PLATFORM_TAGS = [
   ['androidtv', /^(androidtv|android|adtv|atv)$/i],
   ['vidaa', /^(vidaa|hisense)$/i],

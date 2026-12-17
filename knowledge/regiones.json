@@ -26,6 +26,12 @@
       "id": "tutorial-intermitente",
       "texto": "El video del tutorial de la primera vez es intermitente en cualquier región: a veces no carga (spinner con el botón ACEPTAR sin verse) y otras se reproduce unos segundos.",
       "analisis": false
+    },
+    {
+      "id": "menus-alias-vivo",
+      "texto": "El nodo de TV en vivo cambia de nombre según región y build: 'Claro TV', 'TV en vivo' o 'Canales'. El robot los trata como el mismo menú (knowledge/menus.js).",
+      "analisis": true,
+      "cuando": "en vivo|canales|claro tv|vivo|canal|zapping"
     }
   ],
   "regiones": {
@@ -46,6 +52,10 @@
       ],
       "plataformas": {
         "androidtv": {
+          "aliases": {
+            "live": ["Canales", "TV en vivo", "Claro TV"],
+            "home": ["Inicio", "Catálogo"]
+          },
           "menus": [
             "Inicio",
             "Películas",
@@ -101,6 +111,10 @@
       ],
       "plataformas": {
         "androidtv": {
+          "aliases": {
+            "live": ["TV en vivo", "Claro TV", "Canales"],
+            "home": ["Catálogo", "Inicio"]
+          },
           "menus": [
             "Catálogo",
             "Películas",
@@ -113,9 +127,9 @@
           "comportamientos": [
             {
               "id": "pe-atv-menus",
-              "texto": "En Perú el menú de Android TV no tiene Inicio. Son Catálogo, Películas, Series, Alquiler, Premium, TV en vivo y Mis contenidos, más tres pestañas solo de imagen sin texto accesible (Claro Sports, Kids y el perfil). La barra se desplaza: las pestañas fuera de pantalla no existen en la jerarquía hasta llegar a ellas con las flechas, por eso el robot las recorre.",
+              "texto": "En Perú el menú de Android TV no tiene Inicio. Son Catálogo, Películas, Series, Alquiler, Premium, TV en vivo y Mis contenidos, más tres pestañas solo de imagen sin texto accesible (Claro Sports, Kids y el perfil). La barra se desplaza: las pestañas fuera de pantalla no existen en la jerarquía hasta llegar a ellas con las flechas, por eso el robot las recorre. 'Claro TV'/'Canales' en un feature se resuelven a 'TV en vivo'.",
               "analisis": true,
-              "cuando": "menú|menu|navego|nodo|pestaña"
+              "cuando": "menú|menu|navego|nodo|pestaña|claro tv|canales"
             },
             {
               "id": "pe-atv-cuenta-sin-vpn",

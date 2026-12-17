@@ -258,16 +258,24 @@ class AndroidTvDriver {
 
   async connect() {
     if (this.device) return this.version;
-    if (/:\d+$/.test(this.serial)) {
-      await new Promise((resolve) => execFile(this.adb, ['connect', this.serial], { timeout: 10000 }, () => resolve()));
+    const tryConnect = () => new Promise((resolve) => {
+      if (!/:\d+$/.test(this.serial || '')) return resolve();
+      execFile(this.adb, ['connect', this.serial], { timeout: 12000 }, () => resolve());
+    });
+    await tryConnect();
+    let ready = (await this.devices()).filter((item) => item.state === 'device');
+    // ADB por red a veces tarda en pasar de "offline" a "device".
+    for (let attempt = 0; attempt < 3 && this.serial && !ready.some((item) => item.serial === this.serial); attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 1200 * (attempt + 1)));
+      await tryConnect();
+      ready = (await this.devices()).filter((item) => item.state === 'device');
     }
-    const ready = (await this.devices()).filter((item) => item.state === 'device');
     if (!this.serial) {
       if (!ready.length) throw new Error('No hay dispositivos Android conectados (adb devices vacío). Abre el emulador o haz adb connect IP:5555');
       if (ready.length > 1) throw new Error(`Hay varios dispositivos (${ready.map((d) => d.serial).join(', ')}). Define ANDROID_SERIAL`);
       this.serial = ready[0].serial;
     } else if (!ready.some((item) => item.serial === this.serial)) {
-      throw new Error(`El dispositivo ${this.serial} no está listo en adb`);
+      throw new Error(`El dispositivo ${this.serial} no está listo en adb (¿Depuración por red activa? adb connect ${this.serial})`);
     }
     const props = await this.shell('getprop');
     const prop = (name) => (props.match(new RegExp(`\\[${name.replace(/\./g, '\\.')}\\]: \\[([^\\]]*)\\]`)) || [])[1] || '';

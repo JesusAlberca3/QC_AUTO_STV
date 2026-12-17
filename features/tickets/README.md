@@ -15,7 +15,7 @@ Es el contrato con quien escriba el Gherkin (persona o agente).
 | `@ticket:CV-1234` / `@jira:CV-1234` | escenario | Clave del ticket en Jira. Va en la carpeta de evidencia y en el índice |
 | `@NI-5` | escenario | Formato corto anterior: la región sale del prefijo (NI) |
 | `@region:PE` | característica | Región de la corrida si no se elige otra en el panel o con `--region=` |
-| `@androidtv` (`@adtv`, `@atv`), `@vidaa` (`@hisense`), `@samsung` (`@tizen`), `@lg` (`@webos`) | característica o escenario | Plataforma. Un escenario de otra plataforma se omite; Samsung y LG aún no tienen driver |
+| `@androidtv` (`@adtv`, `@atv`), `@vidaa` (`@hisense`), `@samsung` (`@tizen`), `@lg` (`@webos`) | característica o escenario | Plataforma. Un escenario de otra plataforma se omite. Drivers: VIDAA, Android TV, webOS, Tizen (Tizen Studio + certificados en la PC) |
 | `@origen:operacion` | característica | El problema lo reportó Operación: si no se replica, el reporte dice "no se replicó en QC; Operación sí lo reportó" |
 | `@ambiente:PROD` | característica | Ambiente donde se reportó (también sirve para elegir la VPN, p. ej. `PE_PROD`) |
 | `@version:3.11.0` | característica | Versión reportada |

@@ -387,15 +387,20 @@ class AndroidTvScreens {
   }
 
   async goToMenu(name) {
+    const { resolveMenuName } = require('../../knowledge/menus');
     let state = await this.waitScreen(['home'], 5000, 'la home').catch(() => null);
     if (!state) state = await this.backToHome();
     for (let i = 0; i < 10 && !/home_tabs_top_menu_\d+$/.test(state.focused?.id || ''); i += 1) {
       await this.key('ArrowUp');
       state = await this.state();
     }
-    const wanted = norm(name);
+    const region = process.env.REGION || null;
+    const matchLabel = (label) => {
+      const resolved = resolveMenuName(name, [label, ...tabs(state.nodes).map((tab) => tab.label)], { region, platform: 'androidtv' });
+      return resolved && norm(label) === norm(resolved);
+    };
     let list = tabs(state.nodes);
-    let target = list.find((tab) => norm(tab.label) === wanted);
+    let target = list.find((tab) => matchLabel(tab.label));
     // La barra de pestañas se desplaza: las que no caben no están en la jerarquía hasta llegar a ellas.
     const seen = new Set(list.map((tab) => tab.label).filter(Boolean));
     for (const direction of ['ArrowRight', 'ArrowLeft']) {
@@ -406,12 +411,13 @@ class AndroidTvScreens {
         if (!/home_tabs_top_menu_\d+$/.test(state.focused?.id || '') || state.focused?.id === before) break;
         list = tabs(state.nodes);
         list.forEach((tab) => tab.label && seen.add(tab.label));
-        target = list.find((tab) => norm(tab.label) === wanted);
+        const resolved = resolveMenuName(name, [...seen], { region, platform: 'androidtv' });
+        target = resolved ? list.find((tab) => norm(tab.label) === norm(resolved)) : null;
       }
     }
     if (!target) {
       const unnamed = list.length - list.filter((tab) => tab.label).length;
-      throw new Error(`El menú no tiene "${name}". Con texto: ${[...seen].join(', ')}${unnamed ? `; pestañas solo con imagen (sin descripción accesible)` : ''}`);
+      throw new Error(`El menú no tiene "${name}" (ni un alias: Claro TV / TV en vivo / Canales…). Con texto: ${[...seen].join(', ')}${unnamed ? `; pestañas solo con imagen (sin descripción accesible)` : ''}`);
     }
     await this.focusNode((node) => node.id === target.container.id, `la pestaña ${target.label}`);
     const started = Date.now();
@@ -473,8 +479,10 @@ class AndroidTvScreens {
   }
 
   async assertMenu(label) {
+    const { resolveMenuName } = require('../../knowledge/menus');
     const labels = await this.menuLabels();
-    if (!labels.some((item) => norm(item) === norm(label))) {
+    const resolved = resolveMenuName(label, labels, { region: process.env.REGION, platform: 'androidtv' });
+    if (!resolved) {
       throw new Error(`El menú principal no tiene "${label}". Tiene: ${labels.join(', ')}`);
     }
   }

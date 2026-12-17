@@ -35,6 +35,7 @@ function defaultFeatures() {
   const plataforma = tv.getTarget().plataforma;
   if (plataforma === 'androidtv') return 'features/androidtv';
   if (plataforma === 'webos') return 'features/webos';
+  if (plataforma === 'tizen') return 'features/tizen';
   return 'features';
 }
 
@@ -229,7 +230,9 @@ function features() {
     ...listFiles('features/androidtv', isFeature).map(tag('androidtv')),
     ...listFiles('features/panel/androidtv', isFeature).map(tag('androidtv')),
     ...listFiles('features/webos', isFeature).map(tag('webos')),
-    ...listFiles('features/panel/webos', isFeature).map(tag('webos'))
+    ...listFiles('features/panel/webos', isFeature).map(tag('webos')),
+    ...listFiles('features/tizen', isFeature).map(tag('tizen')),
+    ...listFiles('features/panel/tizen', isFeature).map(tag('tizen'))
   ];
 }
 

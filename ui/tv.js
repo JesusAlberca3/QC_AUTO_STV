@@ -13,7 +13,8 @@ const STATE_FILE = path.join(config.root, '.panel-tv.json');
 const PLATFORMS = {
   vidaa: { label: 'Hisense VIDAA', port: 9226 },
   androidtv: { label: 'Android TV', port: 5555 },
-  webos: { label: 'LG webOS', port: 9998 }
+  webos: { label: 'LG webOS', port: 9998 },
+  tizen: { label: 'Samsung Tizen', port: 9998 }
 };
 
 function platformOf(value) {
@@ -21,6 +22,7 @@ function platformOf(value) {
   if (name === 'hisense' || name === 'vidaa') return 'vidaa';
   if (name === 'android' || name === 'androidtv') return 'androidtv';
   if (name === 'lg' || name === 'webos') return 'webos';
+  if (name === 'samsung' || name === 'tizen') return 'tizen';
   return null;
 }
 
@@ -29,6 +31,7 @@ function defaults() {
   let destino = '';
   if (plataforma === 'androidtv') destino = process.env.ANDROID_SERIAL || '';
   else if (plataforma === 'webos') destino = process.env.TV_CDP || 'http://192.168.2.7:9998';
+  else if (plataforma === 'tizen') destino = process.env.TV_CDP || 'http://127.0.0.1:9998';
   else destino = config.resolveCdp();
   return {
     plataforma,
@@ -62,12 +65,12 @@ let current = (() => {
 
 function normalizeTarget(plataforma, destino) {
   const raw = String(destino || '').trim();
-  if (plataforma === 'vidaa' || plataforma === 'webos') {
+  if (plataforma === 'vidaa' || plataforma === 'webos' || plataforma === 'tizen') {
     const port = PLATFORMS[plataforma].port;
     if (!raw) {
-      return plataforma === 'webos'
-        ? (process.env.TV_CDP || `http://192.168.2.7:${port}`)
-        : config.resolveCdp();
+      if (plataforma === 'webos') return process.env.TV_CDP || `http://192.168.2.7:${port}`;
+      if (plataforma === 'tizen') return process.env.TV_CDP || `http://127.0.0.1:${port}`;
+      return config.resolveCdp();
     }
     const withScheme = /^https?:\/\//.test(raw) ? raw : `http://${raw}`;
     const url = new URL(withScheme);
@@ -86,7 +89,7 @@ function getTarget() {
 
 function setTarget({ plataforma, destino, region, apk, vpn }) {
   const platform = platformOf(plataforma);
-  if (!platform) throw Object.assign(new Error('Tipo de TV desconocido: usa vidaa, androidtv o webos'), { status: 400 });
+  if (!platform) throw Object.assign(new Error('Tipo de TV desconocido: usa vidaa, androidtv, webos o tizen'), { status: 400 });
   if (region && !regionOf(region)) throw Object.assign(new Error(`Región desconocida: ${region}`), { status: 400 });
   current = {
     plataforma: platform,
@@ -134,8 +137,16 @@ async function cdpStatus(plataforma, endpoint) {
     if (!page && plataforma === 'webos') {
       tv.warning = 'DevTools responde; abre la app Claro Video (.ipk de desarrollo) en la TV';
     }
+    if (!page && plataforma === 'tizen') {
+      tv.warning = 'DevTools responde; lanza la app .wgt en modo debug (sdb) y usa el puerto reenviado';
+    }
   } catch (error) {
-    tv.error = error.message;
+    const hint = plataforma === 'webos'
+      ? ' Si usas ares-inspect, prueba http://127.0.0.1:PUERTO en vez de la IP:9998 de la TV.'
+      : plataforma === 'tizen'
+        ? ' En Tizen el inspector suele quedar en localhost tras sdb forward / "Debug as".'
+        : '';
+    tv.error = `${error.message}${hint}`;
   }
   return tv;
 }
@@ -145,26 +156,33 @@ let androidCache = null;
 async function androidStatus(serial, busy) {
   if (busy && androidCache && androidCache.serial === serial) return { ...androidCache.tv, cached: true };
   const tv = { plataforma: 'androidtv', endpoint: serial || '(único dispositivo de adb)', ok: false, app: null, browser: null };
-  try {
-    const driver = new AndroidTvDriver({ serial });
-    await driver.connect();
-    const { device } = driver.describe();
-    tv.ok = true;
-    tv.browser = `${device.manufacturer} ${device.model} · Android ${device.android}${device.emulator ? ' (emulador)' : ''}`;
-    tv.device = device;
-    const info = await driver.appInfo().catch(() => null);
-    if (info) {
-      tv.version = info.versionName;
-      tv.app = (await driver.isRunning().catch(() => false)) ? `Claro ${info.versionName} abierta` : `Claro ${info.versionName} (cerrada)`;
-    } else {
-      tv.app = null;
-      tv.error = 'La app de Claro Video no está instalada';
+  let lastError = null;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const driver = new AndroidTvDriver({ serial });
+      await driver.connect();
+      const { device } = driver.describe();
+      tv.ok = true;
+      tv.browser = `${device.manufacturer} ${device.model} · Android ${device.android}${device.emulator ? ' (emulador)' : ''}`;
+      tv.device = device;
+      const info = await driver.appInfo().catch(() => null);
+      if (info) {
+        tv.version = info.versionName;
+        tv.app = (await driver.isRunning().catch(() => false)) ? `Claro ${info.versionName} abierta` : `Claro ${info.versionName} (cerrada)`;
+      } else {
+        tv.app = null;
+        tv.error = 'La app de Claro Video no está instalada';
+      }
+      const skew = await driver.clockSkewSeconds().catch(() => 0);
+      if (Math.abs(skew) > 300) tv.warning = `Reloj desfasado ${(Math.abs(skew) / 86400).toFixed(1)} días: la app fallará por HTTPS`;
+      lastError = null;
+      break;
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 1200 * attempt));
     }
-    const skew = await driver.clockSkewSeconds().catch(() => 0);
-    if (Math.abs(skew) > 300) tv.warning = `Reloj desfasado ${(Math.abs(skew) / 86400).toFixed(1)} días: la app fallará por HTTPS`;
-  } catch (error) {
-    tv.error = error.message;
   }
+  if (lastError) tv.error = lastError.message;
   androidCache = { serial, tv };
   return tv;
 }
@@ -225,14 +243,16 @@ async function scan({ timeoutMs = 400, concurrency = 96 } = {}) {
   const results = [];
   for (const item of found) {
     const result = { ip: item.host, puerto: item.port, plataforma: item.plataforma, interfaz: item.subnet.interfaz };
-    if (item.plataforma === 'vidaa' || item.plataforma === 'webos') {
+    if (item.plataforma === 'vidaa' || item.plataforma === 'webos' || item.plataforma === 'tizen') {
       try {
         const version = await (await fetch(`http://${item.host}:${item.port}/json/version`, { signal: AbortSignal.timeout(2000) })).json();
         result.detalle = version.Browser || 'DevTools';
       } catch {
         result.detalle = item.plataforma === 'webos'
           ? 'puerto 9998 abierto (¿inspector webOS?)'
-          : 'puerto 9226 abierto (sin DevTools)';
+          : item.plataforma === 'tizen'
+            ? 'puerto 9998 abierto (¿inspector Tizen / sdb forward?)'
+            : 'puerto 9226 abierto (sin DevTools)';
       }
       result.destino = `http://${item.host}:${item.port}`;
     } else {
@@ -308,6 +328,9 @@ function validateGherkin(text, plataforma = current.plataforma) {
         ? 'Falta el paso de conexión: agrega "Dado que el dispositivo Android TV está conectado" y "Y la app de Claro Video está abierta" (en Antecedentes)'
         : 'Falta el paso de conexión: agrega "Dado que el DevTools de la TV está disponible" y "Y la página de Claro Video está abierta" (en Antecedentes)'
     );
+  }
+  if (plataforma === 'tizen') {
+    result.avisos.push('Samsung Tizen requiere Tizen Studio + certificado de dispositivo en esta PC (sdb). Ver docs/TIZEN.md');
   }
   result.ok = result.ejecutables > 0 && !result.avisos.some((item) => item.includes('es de'));
   return result;

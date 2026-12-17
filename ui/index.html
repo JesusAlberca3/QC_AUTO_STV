@@ -111,7 +111,7 @@
     <h2>TV de prueba</h2>
     <div class="conn">
       <div><label>Tipo de TV</label>
-        <select id="plataforma"><option value="vidaa">Hisense VIDAA</option><option value="androidtv">Android TV</option><option value="webos">LG webOS</option></select></div>
+        <select id="plataforma"><option value="vidaa">Hisense VIDAA</option><option value="androidtv">Android TV</option><option value="webos">LG webOS</option><option value="tizen">Samsung Tizen</option></select></div>
       <div><label>Dirección</label><input id="destino" placeholder="http://192.168.x.x:9226"></div>
       <div><label>Región (VPN)</label><select id="region"></select></div>
       <div id="apk-wrap"><label>APK de la app (se borra y reinstala en cada prueba)</label><input id="apk" placeholder="/Users/…/Downloads/3.11.0_ADR_TV.apk"></div>
@@ -157,7 +157,7 @@
           <option value="kb">Reconstruir base de conocimiento</option>
         </select>
         <div id="opt-gherkin">
-          <label>Gherkin · etiquetas: <code>@NI-5</code> ticket, <code>@region:NI</code>, <code>@androidtv</code> / <code>@webos</code> / <code>@vidaa</code>. El inicio de sesión usa la cuenta de prueba de arriba.</label>
+          <label>Gherkin · etiquetas: <code>@NI-5</code> ticket, <code>@region:NI</code>, <code>@androidtv</code> / <code>@webos</code> / <code>@tizen</code> / <code>@vidaa</code>. El inicio de sesión usa la cuenta de prueba de arriba.</label>
           <textarea id="gherkin" class="code" spellcheck="false"></textarea>
           <div class="row" style="margin-top:8px">
             <button id="abrir-gherkin" class="small ghost">Abrir archivo .feature…</button>
@@ -196,7 +196,7 @@
     <div class="card">
       <div class="filters">
         <div><label>Región</label><select id="f-region"><option value="">Todas</option></select></div>
-        <div><label>Plataforma</label><select id="f-plataforma"><option value="">Todas</option><option value="androidtv">Android TV</option><option value="vidaa">Hisense VIDAA</option><option value="webos">LG webOS</option></select></div>
+        <div><label>Plataforma</label><select id="f-plataforma"><option value="">Todas</option><option value="androidtv">Android TV</option><option value="vidaa">Hisense VIDAA</option><option value="webos">LG webOS</option><option value="tizen">Samsung Tizen</option></select></div>
         <div><label>Ticket</label><input id="f-ticket" placeholder="NI-5"></div>
         <div><label>Resultado</label><select id="f-estado"><option value="">Todos</option><option value="fallos">Con falla (se replicó)</option><option value="ok">Todo OK</option><option value="noconcluyentes">No concluyentes</option><option value="pendientes">Pendientes de automatizar</option><option value="region">Región no coincide</option></select></div>
         <div><label>Buscar</label><input id="f-q" placeholder="feature, escenario o versión"></div>
@@ -242,7 +242,7 @@ let token = localStorage.getItem('uiToken') || '';
 let platform = 'vidaa';
 let featureList = [];
 let cuentaConfigurada = false;
-const PLATFORM_LABEL = { vidaa: 'Hisense VIDAA', androidtv: 'Android TV', webos: 'LG webOS', ambas: 'Ambas' };
+const PLATFORM_LABEL = { vidaa: 'Hisense VIDAA', androidtv: 'Android TV', webos: 'LG webOS', tizen: 'Samsung Tizen', ambas: 'Ambas' };
 
 const api = async (url, options = {}) => {
   const response = await fetch(url, { ...options, headers: { 'Content-Type': 'application/json', 'x-token': token, ...(options.headers || {}) } });
@@ -295,6 +295,22 @@ Característica: Acceso en LG webOS
     Cuando navego al menú "Películas"
     Y tomo una captura "peliculas"
 `,
+  tizen: `# language: es
+@region:MX @tizen
+Característica: Acceso en Samsung Tizen
+
+  Antecedentes:
+    Dado que el DevTools de la TV está disponible
+    Y la página de Claro Video está abierta
+
+  Escenario: Inicio de sesión y menú
+    Cuando inicio sesión con "correo@dominio.com"
+    Y entro con el primer perfil
+    Y paso el tutorial si aparece
+    Entonces la ruta contiene "#/home"
+    Cuando navego al menú "Claro TV"
+    Y tomo una captura "vivo"
+`,
   vidaa: `# language: es
 @region:AR @vidaa
 Característica: Navegación básica en Hisense
@@ -337,8 +353,10 @@ function applyPlatform(value) {
   $('destino').placeholder = value === 'androidtv'
     ? '192.168.x.x:5555 · emulator-5554 · vacío = único dispositivo'
     : value === 'webos'
-      ? 'http://192.168.x.x:9998'
-      : 'http://192.168.x.x:9226';
+      ? 'http://192.168.x.x:9998 · o localhost de ares-inspect'
+      : value === 'tizen'
+        ? 'http://127.0.0.1:PUERTO · sdb / Debug as (Tizen Studio)'
+        : 'http://192.168.x.x:9226';
   [...$('tipo').options].forEach((o) => { o.hidden = Boolean(o.dataset.solo) && o.dataset.solo !== value; });
   if ($('tipo').selectedOptions[0]?.hidden) $('tipo').value = 'gherkin';
   $('opt-video').hidden = value !== 'androidtv';
@@ -529,7 +547,10 @@ async function loadFeatures() {
 }
 
 function renderFeatures() {
-  const all = platform === 'androidtv' ? 'features/androidtv' : platform === 'webos' ? 'features/webos' : 'features';
+  const all = platform === 'androidtv' ? 'features/androidtv'
+    : platform === 'webos' ? 'features/webos'
+      : platform === 'tizen' ? 'features/tizen'
+        : 'features';
   const groups = {};
   for (const f of featureList.filter((item) => item.plataforma === platform || item.plataforma === 'ambas')) {
     const group = f.ticket ? `Tickets ${f.region}` : f.path.includes('/panel/') ? 'Pegados desde el panel' : PLATFORM_LABEL[f.plataforma];
