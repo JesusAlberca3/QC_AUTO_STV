@@ -29,6 +29,16 @@ sdb devices
 # Lanzar en modo debug — el Studio abre un puerto CDP en localhost
 ```
 
+**Importante:** el puerto `26101` de `sdb connect IP:26101` es solo del puente sdb. El robot necesita el puerto de **depuración de la app** (CDP), que se abre al lanzar la app en modo debug y se reenvía a localhost. Eso lo hace el script:
+
+```bash
+npm run tizen:conectar -- 192.168.1.50:26101            # busca la app Claro, la lanza en debug y hace sdb forward
+npm run tizen:conectar -- 192.168.1.50:26101 ABCDE12345.ClaroVideo   # si hay varias apps o no la encuentra
+# imprime: http://127.0.0.1:9998  → ponlo en el panel (Samsung Tizen) o en TV_CDP
+```
+
+Si `sdb` no está en el PATH: `SDB=~/tizen-studio/tools/sdb npm run tizen:conectar -- IP:26101` (en Windows `C:\tizen-studio\tools\sdb.exe`).
+
 4. Comprueba DevTools: `http://127.0.0.1:PUERTO/json/version` (el puerto lo muestra el lanzamiento debug / `sdb forward`).
 
 ## Correr con el robot

@@ -28,6 +28,7 @@
     "webos:smoke": "node smoke/run.js features/webos --plataforma=webos",
     "webos:acceso": "node smoke/run.js features/webos/00-acceso.feature --plataforma=webos",
     "webos:home": "node smoke/run.js features/webos/01-home.feature --plataforma=webos",
+    "tizen:conectar": "node scripts/tizen-conectar.js",
     "tizen:smoke": "node smoke/run.js features/tizen --plataforma=tizen",
     "tizen:acceso": "node smoke/run.js features/tizen/00-acceso.feature --plataforma=tizen",
     "tizen:home": "node smoke/run.js features/tizen/01-home.feature --plataforma=tizen",
