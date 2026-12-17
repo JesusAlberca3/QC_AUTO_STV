@@ -31,9 +31,14 @@ class TizenDriver extends VidaaDriver {
     } catch (error) {
       throw new Error(`No hay DevTools en ${endpoint}. ${error.message}. ¿Corriste npm run tizen:conectar (sdb forward)?`);
     }
+    // "Tizen 5.5" / "Tizen 9.0" sale del User-Agent; sirve para el reporte y para saber si el Chrome es viejo.
+    const tizen = (String(version['User-Agent'] || '').match(/Tizen\s+([\d.]+)/i) || [])[1] || '';
+    const chrome = Number((String(version.Browser || '').match(/Chrome\/(\d+)/) || [])[1]) || 0;
+    this.tizenVersion = tizen;
+    this.legacy = chrome > 0 && chrome < 80;
     this.endpoint = endpoint;
-    this.version = version;
-    return version;
+    this.version = { ...version, Browser: `${tizen ? `Tizen ${tizen} · ` : ''}${version.Browser || ''}`.trim() };
+    return this.version;
   }
 
   async targets() {
@@ -63,7 +68,7 @@ class TizenDriver extends VidaaDriver {
 
     this.raw = await new RawCdpSession(wsUrl).open();
     this.cdp = this.raw;
-    this.page = await new RawPage(this.raw, target).init();
+    this.page = await new RawPage(this.raw, target, { legacy: this.legacy !== false }).init();
     return this.page;
   }
 

@@ -197,9 +197,11 @@ class RawCdpSession extends EventEmitter {
 }
 
 class RawPage {
-  constructor(session, target) {
+  // legacy: Chrome < 80 (Tizen 5.x/6.x): reescribe "?." e inyecta polyfills. En Tizen 7+/9 se manda el código tal cual.
+  constructor(session, target, { legacy = true } = {}) {
     this.session = session;
     this.target = target;
+    this.legacy = legacy;
     this.currentUrl = target.url || '';
     this.timeout = 8000;
   }
@@ -207,8 +209,10 @@ class RawPage {
   async init() {
     await this.session.send('Page.enable').catch(() => {});
     await this.session.send('Runtime.enable').catch(() => {});
-    await this.session.send('Page.addScriptToEvaluateOnNewDocument', { source: POLYFILLS }).catch(() => {});
-    await this.session.send('Runtime.evaluate', { expression: POLYFILLS }).catch(() => {});
+    if (this.legacy) {
+      await this.session.send('Page.addScriptToEvaluateOnNewDocument', { source: POLYFILLS }).catch(() => {});
+      await this.session.send('Runtime.evaluate', { expression: POLYFILLS }).catch(() => {});
+    }
     this.session.on('Page.frameNavigated', (params) => {
       if (params.frame && !params.frame.parentId) this.currentUrl = params.frame.url;
     });
@@ -233,7 +237,7 @@ class RawPage {
 
   async evaluate(fn, arg) {
     const body = typeof fn === 'function' ? fn.toString() : String(fn);
-    const code = downlevelOptionalChaining(body);
+    const code = this.legacy ? downlevelOptionalChaining(body) : body;
     const expression = typeof fn === 'function'
       ? `(${code})(${arg === undefined ? 'undefined' : JSON.stringify(arg)})`
       : code;
